@@ -108,9 +108,6 @@ p{margin:0} .sub{color:var(--sub)} .small{font-size:.875rem}
 .bul{display:grid;gap:1.25rem}
 .bul-cover{display:block;border:0;padding:0;background:var(--soft);border-radius:var(--r-ctl);overflow:hidden;width:100%;box-shadow:0 1px 2px rgba(23,38,94,.12),0 10px 24px -12px rgba(23,38,94,.35)}
 .bul-cover img{display:block;width:100%;height:auto}
-.leaf-row{display:flex;gap:.875rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -1.25rem;padding:.25rem 1.25rem 1.5rem;scroll-padding:0 1.25rem;touch-action:pan-x pan-y;scrollbar-width:none}
-.leaf-row::-webkit-scrollbar{display:none}
-.leaf-row .bul-cover{flex:none;width:min(82%,26rem);scroll-snap-align:start;align-self:flex-start;min-height:12rem}
 .notice{list-style:none;margin:0;padding:0}.notice li{padding:.875rem 0;border-top:1px solid var(--line)}.notice li:first-child{border:0}
 .notice p{white-space:pre-line;color:var(--sub)}
 .viewer{position:fixed;inset:0;z-index:1100;background:#10162e;display:flex;flex-direction:column;padding-top:var(--sat);padding-bottom:var(--sab)}
@@ -234,7 +231,7 @@ p{margin:0} .sub{color:var(--sub)} .small{font-size:.875rem}
 /* ---------- 태블릿과 PC ---------- */
 @media(min-width:768px){
   .page{padding-top:2.25rem}
-  .bul{grid-template-columns:17rem 1fr;gap:3rem}
+  .bul{grid-template-columns:1.25fr 1fr;gap:3.5rem}
   .two{display:grid;grid-template-columns:1.15fr 1fr;gap:3rem}
   .cols{column-count:2;column-gap:3rem}.cols>li{break-inside:avoid}
   .cols>li+li{border-top:0}.cols>li{border-bottom:1px solid var(--line)}
@@ -276,15 +273,15 @@ h1,h2,.brand b,.wk b,.disp{font-family:Paperlogy,"SUIT Variable",sans-serif;font
 .btn{--bs-btn-padding-x:1.375rem;border-radius:99px}
 .appbar{border-bottom-color:transparent}
 .scrolled .appbar{border-bottom-color:var(--line)}
-/* 떠 있는 하단 메뉴 (스크롤해도 그 자리) */
-.tabbar{position:absolute;left:50%;translate:-50% 0;bottom:calc(.625rem + var(--sab));width:min(26rem,calc(100% - 1.5rem));padding:.25rem;border:1px solid rgba(20,57,44,.1);border-radius:99px;background:rgba(255,255,255,.86);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 8px 28px -8px rgba(13,42,32,.35)}
-.tabbar a{height:3.25rem;border-radius:99px;font-size:.75rem;transition:background .2s,color .2s}
-.tabbar svg{display:none}
-.tabbar [aria-current]{background:var(--navy);color:#fff}
-#view{padding-bottom:0}
-.page{padding-bottom:7.5rem}.foot{padding-bottom:7.5rem}
-.mini{position:absolute;left:50%;translate:-50% 0;bottom:calc(4.875rem + var(--sab));width:min(26rem,calc(100% - 1.5rem));border-radius:1.25rem;box-shadow:0 8px 28px -8px rgba(13,42,32,.5)}
-.toast-area{bottom:calc(5.25rem + var(--sab))}.has-mini .toast-area{bottom:calc(9.25rem + var(--sab))}
+/* 하단 메뉴: 화면 아래에 붙은 막대. 고른 메뉴는 채운 그림과 굵은 글자로 구분 */
+.tabbar{border-top:1px solid var(--line);background:#fff}
+.tabbar a{color:#66756d;gap:.1875rem;font-size:.75rem;font-weight:600;-webkit-tap-highlight-color:transparent}
+.tabbar i{font-size:1.4375rem;line-height:1;transition:transform .16s var(--ease)}
+.tabbar a:active i{transform:scale(.88)}
+.tabbar svg,.tabbar .on{display:none}
+.tabbar [aria-current]{color:var(--navy);font-weight:800}
+.tabbar [aria-current] .on{display:block}.tabbar [aria-current] .off{display:none}
+.page{padding-bottom:3rem}.foot{padding-bottom:2.5rem}
 /* 첫 화면 */
 .hero{background:var(--blush);color:var(--ink);overflow:hidden;position:relative}
 .hero-in{position:relative;padding-top:1.75rem}
@@ -358,9 +355,45 @@ h1,h2,.brand b,.wk b,.disp{font-family:Paperlogy,"SUIT Variable",sans-serif;font
   .wk li{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;min-height:15rem;padding:1.125rem 1rem;border-radius:1.25rem}
   .wk .sun{padding:1.125rem 1.25rem}.wk .sun b{font-size:2.5rem}.wk b{font-size:1.375rem;margin-top:auto;white-space:normal;line-height:1.2}
   .wk .dawnonly{padding:1.125rem .875rem}.wk .dawnonly b{font-size:1.0625rem}
-  .tabbar{display:none}.page,.foot{padding-bottom:4rem}.mini{bottom:1.25rem}.toast-area{bottom:1.5rem}.has-mini .toast-area{bottom:6rem}.topnav [aria-current]{color:#fff;background:var(--navy)}.topnav a{border-radius:99px}.topnav svg{display:none}}
+  .tabbar{display:none}.page,.foot{padding-bottom:4rem}.topnav [aria-current]{color:#fff;background:var(--navy)}.topnav a{border-radius:99px}.topnav svg{display:none}}
 @media(min-width:992px) and (max-width:1120px){.topnav a{padding:.5rem .6rem;font-size:.9375rem}}
 @media(max-height:460px) and (max-width:991px){.tabbar a{height:2.75rem}}
+/* 전체 메뉴 */
+.m-find{display:flex;align-items:center;gap:.625rem;background:var(--soft);border-radius:var(--r-ctl);min-height:3.25rem;padding:0 1rem;color:var(--sub);text-decoration:none;margin-bottom:1.75rem}
+.page .m-h{font-family:"SUIT Variable",sans-serif;font-size:.9375rem;font-weight:700;letter-spacing:0;color:var(--sub);margin:0 0 .25rem}
+.m-sec{margin-bottom:2rem}
+.m-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:1.25rem}
+.m-list a{display:flex;align-items:center;min-height:3.5rem;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:1.125rem;letter-spacing:-.02em}
+.m-list a:active{color:var(--coral-deep)}
+.m-apps{list-style:none;margin:.75rem 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.25rem}
+.m-apps a{display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center;color:var(--ink);text-decoration:none;font-size:.8125rem;font-weight:600;line-height:1.3}
+.m-apps i{display:grid;place-items:center;width:3.25rem;height:3.25rem;border-radius:1rem;background:var(--navy);color:#fff;font-size:1.375rem}
+.m-foot{display:grid;grid-template-columns:1fr 1fr;gap:.625rem}
+[data-size="3"] .m-apps{grid-template-columns:repeat(3,1fr);row-gap:1rem}
+@media(max-width:350px){.m-apps{grid-template-columns:repeat(3,1fr);row-gap:1rem}.m-list a{font-size:1rem}}
+@media(min-width:768px){.m-list{grid-template-columns:repeat(3,1fr)}}
+/* 주보 게시판 */
+.now-b{font-style:normal;font-family:"SUIT Variable",sans-serif;font-size:.8125rem;font-weight:700;letter-spacing:0;background:var(--ginkgo);color:#2a2005;border-radius:99px;padding:.125rem .5rem;vertical-align:middle;white-space:nowrap}
+.bd{border-top:2px solid var(--navy);margin-top:1.25rem}.bd ol{list-style:none;margin:0;padding:0}.bd-h{display:none}
+.bd a{display:grid;grid-template-columns:1fr auto;gap:.125rem .75rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.bd a:active{background:var(--soft)}.bd .no{display:none}.bd b{font-size:1.125rem}.bd .se{grid-column:1/-1;grid-row:2;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bd time{color:var(--sub);font-size:.875rem;font-variant-numeric:tabular-nums}
+.bd-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem;margin-top:3rem;align-items:center}.bd-nav>:first-child{justify-self:start}.bd-nav>:last-child{justify-self:end}.bd-nav .btn{--bs-btn-padding-x:1rem}
+@media(min-width:768px){.bd-h,.bd a{display:grid;grid-template-columns:3.5rem 14rem 1fr 7rem;gap:1rem}.bd-h{padding:.625rem 0;border-bottom:1px solid var(--line);color:var(--sub);font-size:.9375rem;font-weight:600}.bd-h span:first-child,.bd .no{text-align:center}.bd .no{display:block;color:var(--sub)}.bd .se{grid-column:auto;grid-row:auto}.bd-h span:last-child,.bd time{text-align:right}.bd a:hover b{text-decoration:underline}}
+/* 주보: 글자로 옮긴 예배 순서 */
+.ord{margin-top:2rem}.ord-h{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-bottom:2px solid var(--navy);padding-bottom:.625rem}
+.page .ord-h h2,.ord-h h2{margin:0;font-size:1.375rem}.ord-h span{color:var(--sub);font-size:.9375rem;font-weight:600;text-align:right}
+.ord table{width:100%;border-collapse:collapse}
+.ord td,.ord th{padding:.75rem 0;border-bottom:1px solid var(--line);vertical-align:baseline;text-align:left;line-height:1.45}
+.ord th{width:6rem;font-weight:600;color:var(--sub);padding-right:.75rem}.ord .by{text-align:right;padding-left:.75rem;white-space:nowrap}
+.ord .word td{font-weight:800;font-size:1.125rem}.ord .word .by{font-weight:500;font-size:1rem}
+.ord sup{color:var(--coral-deep);font-size:.875em;top:-.15em;margin-left:.125rem}
+.ord-side{display:grid;gap:0 2.5rem}
+.ord-side .ord-h{border-bottom-width:1px;border-color:var(--navy)}.ord-side .ord-h h2{font-size:1.1875rem}
+.ord-side td,.ord-side th{padding:.5rem 0}.ord-side th{width:4.5rem}
+.leaf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.875rem}
+.leaf-grid .bul-cover{min-height:8rem;align-self:start}
+@media(min-width:768px){.ord-side{grid-template-columns:1fr 1fr}.leaf-grid{grid-template-columns:repeat(auto-fill,minmax(13rem,1fr))}}
+@media(min-width:992px){.bul .ord{margin-top:0}}
 </style>
 </head>
 <body>
@@ -544,31 +577,31 @@ h1,h2,.brand b,.wk b,.disp{font-family:Paperlogy,"SUIT Variable",sans-serif;font
  ],
  "apps": [
   {
-   "name": "큐티노트 ver2",
+   "name": "큐티노트 ver2", "short": "큐티노트",
    "icon": "pencil-square",
    "desc": "로그인 없이 쓰는 큐티노트",
    "url": "https://tarrypotter.github.io/QT/"
   },
   {
-   "name": "설교 말씀 암송",
+   "name": "설교 말씀 암송", "short": "말씀 암송",
    "icon": "book",
    "desc": "한영 구절을 네 단계로 외우기",
    "url": "https://tarrypotter.github.io/recite/"
   },
   {
-   "name": "60구절 말씀하루",
+   "name": "60구절 말씀하루", "short": "60구절",
    "icon": "calendar-check",
    "desc": "하루 한 구절씩 외우기",
    "url": "https://tarrypotter.github.io/BMA/"
   },
   {
-   "name": "카페 주문",
+   "name": "카페 주문", "short": "카페 주문",
    "icon": "cup-hot",
    "desc": "미리 주문하고 바로 받기",
    "url": "https://tarrypotter.github.io/cafe/"
   },
   {
-   "name": "실 예약",
+   "name": "실 예약", "short": "실 예약",
    "icon": "door-open",
    "desc": "세종과 자성성전 모임 공간 예약",
    "url": "https://sejong-room.joripspace.run/"
@@ -794,13 +827,24 @@ const VISION=[['성부 하나님','주권을 인정하는 공동체'],['성자 �
 const visionHtml=`<ul class="say">${VISION.map(x=>`<li><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ul>`;
 const mottoHtml=`<section class="bulletin">${ORBIT}<div class="wrap"><h2>2026년 표어</h2><p class="martys" lang="el">Μάρτυς</p><p class="verse">오직 성령이 너희에게 임하시면 너희가 권능을 받고 예루살렘과 온 유대와 사마리아와 땅 끝까지 이르러 내 증인이 되리라 하시니라</p><p class="mt-2">사도행전 1장 8절</p></div></section>`;
 const newsHtml=b=>b.news?.length?`<ul class="notice">${b.news.map(x=>`<li><h3>${esc(x.title)}</h3>${x.body?`<p>${esc(x.body)}</p>`:''}</li>`).join('')}</ul>`:'';
+/* 예배 순서: 관리자가 적은 글을 표로. 앞의 *는 일어서는 순서 */
+const ordRows=o=>(o.rows||[]).filter(r=>r.v||r.by).map(r=>{const st=/^\*/.test(r.k),k=r.k.replace(/^\*\s*/,''),w=k==='제목'||(k==='설교'&&r.v);
+  return `<tr${w?' class="word"':''}><th scope="row">${esc(k)}${st?'<sup>*</sup>':''}</th>${r.v&&r.by?`<td>${esc(r.v)}</td><td class="by">${esc(r.by)}</td>`:r.v?`<td colspan="2">${esc(r.v)}</td>`:`<td></td><td class="by">${esc(r.by)}</td>`}</tr>`}).join('');
+const ordHtml=(o,b)=>{const t=ordRows(o),d=b&&orderDay(o,b);return t?`<section class="ord"><div class="ord-h"><h2>${esc(o.name)}${d===today()?' <em class="now-b">오늘</em>':''}</h2><span>${d?`${dS(d)} ${d===b.date?'주일':W1[new Date(d).getUTCDay()].slice(0,1)}, `:''}${esc(d?o.info.replace(/^[일월화수목금토]\s+/,''):o.info)}</span></div><table>${t}</table>${/<sup>/.test(t)?'<p class="sub small mt-2">* 표는 일어나 주시기 바랍니다.</p>':''}</section>`:''};
+/* 주보는 주일부터 토요일까지 한 주의 정보입니다 */
+const addD=(d,n)=>iso(new Date(Date.parse(d)+n*DAY)),today=()=>iso(kst());
+const thisWeek=b=>b.date<=today()&&today()<=addD(b.date,6);
+const nowBul=()=>bulletins?.find(b=>b.date<=today())||bulletins?.at(-1);
+const orderDay=(o,b)=>{const n=o.name,f=/주일/.test(n)?0:/수요/.test(n)?3:/목요/.test(n)?4:/금요/.test(n)?5:/토요|대학처/.test(n)?6:/성탄/.test(n)?[0,1,2,3,4,5,6].find(i=>addD(b.date,i).endsWith('12-25')):null;return f==null?null:addD(b.date,f)};
+const sermonIn=b=>{const o=(b.orders||[]).find(o=>/주일/.test(o.name)),r=o?.rows?.find(r=>r.k==='설교');return r?.v||sermonOf(b.date)?.t||''};
+const orders=b=>(Array.isArray(b.orders)?b.orders:[]).filter(o=>ordRows(o));
 /* 주보 날짜부터 한 주 동안의 말씀: 큐티노트에 올라온 목록과 맞춰 보여 줍니다 */
 const weekWords=b=>{const end=iso(new Date(Date.parse(b.date)+6*DAY));return sermons.filter(s=>s.d>=b.date&&s.d<=end).reverse()};
 
 /* ===== 화면 ===== */
 const P={};
 P.home=()=>{
-  const h=kst().getUTCHours(),night=h>=18||h<6,b=bulletins?.[0];
+  const h=kst().getUTCHours(),night=h>=18||h<6,b=nowBul();
   return{html:`
   <section class="hero"><div class="wrap hero-in"><h1 tabindex="-1"><span class="yr">2026년 표어</span><span class="martys" lang="el">Μάρτυς</span></h1><p class="verse">오직 성령이 너희에게 임하시면 너희가 권능을 받고 예루살렘과 온 유대와 사마리아와 땅 끝까지 이르러 내 증인이 되리라 하시니라</p><p class="vref">사도행전 1장 8절</p>
     <div class="hero-act"><a class="btn btn-main" href="#/visit">처음 오시는 분</a><a class="btn btn-ring" href="#/campus">오시는 길</a></div>
@@ -811,7 +855,7 @@ P.home=()=>{
   <section class="sec tint"><div class="wrap"><div class="sec-head"><h2>세종월드교회는</h2><a href="#/about">교회 소개</a></div><p class="lead2">기독교한국침례회에 속한 교회입니다. 세종, 대전, 제주 세 성전에서 함께 예배하며 다음 세 가지를 붙듭니다.</p>${visionHtml}</div></section>
   <section class="sec"><div class="wrap"><div class="sec-head"><h2>최근 설교</h2><a href="#/word">설교 모두 보기</a></div>
     <div class="shelf">${past().slice(0,5).map((s,i)=>`<a href="#/word/${s.d}"><span class="thumb">${face(s,i?'mq':'hq')}</span><h3>${esc(s.t)}</h3><p class="sub small">${esc(s.r)}<br>${dS(s.d)} ${esc(s.s)}${s.a&&!s.v?', 음성':''}</p></a>`).join('')}</div></div></section>
-  ${b?`<section class="sec tint"><div class="wrap"><div class="sec-head"><h2>${dS(b.date)} 주보</h2><a href="#/bulletin">주보 보기</a></div><div class="bul">${b.count?`<div>${leaf(b,0)}</div>`:''}<div><h3>교회 소식</h3>${newsHtml({news:(b.news||[]).slice(0,5)})||'<p class="sub">주보 그림에서 자세한 내용을 보실 수 있습니다.</p>'}</div></div></div></section>`:''}
+  ${b?`<section class="sec tint"><div class="wrap"><div class="sec-head"><h2>${thisWeek(b)?'이번 주 주보':dS(b.date)+' 주보'}</h2><a href="#/bulletin/${b.date}">주보 보기</a></div><div class="bul">${orders(b).length?ordHtml(orders(b)[0],b):b.count?`<div style="max-width:20rem">${leaf(b,0)}</div>`:''}<div>${b.news?.length?`<h3>교회 소식</h3>${newsHtml({news:b.news.slice(0,5)})}`:`<h3 class="mb-2">이 주의 말씀</h3>${weekWords(b).slice(0,4).map(sRow).join('')||'<p class="sub">주보 화면에서 자세한 내용을 보실 수 있습니다.</p>'}`}</div></div></div></section>`:''}
   <section class="sec"><div class="wrap"><div class="sec-head"><h2>처음 오시나요?</h2><a href="#/visit">자세히 보기</a></div>
     <ol class="steps across"><li><h3>주일 오전 11시까지 3층으로</h3><p class="sub">엘리베이터를 타고 3층 대예배실로 오세요. 찬양은 15분 전에 시작합니다.</p></li><li><h3>아이는 부서 예배로</h3><p class="sub">유아부는 4층, 유년부와 초등부는 2층에서 같은 시간에 예배합니다.</p></li><li><h3>예배 후 새가족반으로</h3><p class="sub">교회와 신앙의 기본을 다섯 번에 걸쳐 함께 배웁니다.</p></li></ol></div></section>
   <section class="sec tint"><div class="wrap"><div class="sec-head"><h2>오시는 길</h2></div><div class="camp3">${D.campuses.map(campusHtml).join('')}</div></div></section>
@@ -855,15 +899,22 @@ function sermonPage(d){
 /* 본문 말씀: 설교 말씀 암송의 목록에서 가져옵니다 */
 function drawScripture(){const el=$('#scr',view);if(!el)return;const s=sermonOf(route()[1]),x=s&&scripture.get(s.d);const same=x&&x.ref.replace(/\s/g,'')===s.r.replace(/\s/g,'');el.innerHTML=same?`<h2>본문 말씀</h2><p class="scr">${esc(x.ko)}</p><p class="sub small mt-2">${esc(x.ref)}, 개역개정</p>`:''}
 
+let boardN=10;
 P.bulletin=d=>{
-  const b=d?bulletins?.find(x=>x.date===d):bulletins?.[0];
-  if(!b)return{title:'주보',html:`<div class="page"><h1 tabindex="-1">주보</h1><div class="empty mt-3"><h3>${bulletins?(d?'이 날짜의 주보가 없습니다':'주보를 준비하고 있습니다'):bulErr?'주보를 불러오지 못했습니다':'주보를 불러오는 중입니다'}</h3><p class="sub">${bulletins?'새 주보가 올라오면 이곳에서 바로 볼 수 있습니다.':bulErr?'인터넷 연결을 확인하고 다시 열어 주세요.':'잠시만 기다려 주세요.'}</p></div></div>`};
-  const w=weekWords(b),old=bulletins.filter(x=>x!==b),[y]=b.date.split('-');
-  return{title:'주보',html:`<div class="page"><h1 tabindex="-1">${y}년 ${dS(b.date)} 주보</h1>${b.count?`<p class="lead">그림을 누르면 크게 볼 수 있습니다.</p><div class="leaf-row">${Array.from({length:b.count},(_,n)=>leaf(b,n)).join('')}</div>`:''}
-  ${b.news?.length?`<h2 class="mt-3">교회 소식</h2>${newsHtml(b)}`:''}
+  if(!d)return board();
+  const b=bulletins?.find(x=>x.date===d);
+  if(!b)return{title:'주보',html:`<div class="page"><h1 tabindex="-1">주보</h1>${bulState('이 주의 주보가 없습니다')}<p class="mt-3"><a class="btn btn-sub" href="#/bulletin">목록</a></p></div>`};
+  const w=weekWords(b),[main,...side]=orders(b),i=bulletins.indexOf(b),newer=bulletins[i-1],older=bulletins[i+1];
+  return{title:'주보',html:`<div class="page"><h1 tabindex="-1">${dS(b.date)} 주보</h1><p class="lead">${thisWeek(b)?'<em class="now-b">이번 주</em> ':''}${b.date.slice(0,4)}년 ${dS(b.date)}부터 ${dS(addD(b.date,6))}까지</p>
+  ${main?ordHtml(main,b):''}${side.length?`<div class="ord-side">${side.map(o=>ordHtml(o,b)).join('')}</div>`:''}
+  ${b.news?.length?`<h2>교회 소식</h2>${newsHtml(b)}`:''}
   ${w.length?`<h2>이 주의 말씀</h2>${w.map(sRow).join('')}`:''}
-  ${old.length?`<h2>다른 주보</h2><ul class="rows">${old.map(x=>rowA('#/bulletin/'+x.date,'newspaper',`${x.date.slice(0,4)}년 ${dS(x.date)}`,(x.news||[]).slice(0,3).map(n=>n.title).join(', '))).join('')}</ul>`:''}</div>`,init:loadLeaves};
+  ${b.count?`<h2>주보 원본</h2><p class="sub mb-3">누르면 크게 볼 수 있습니다.</p><div class="leaf-grid">${Array.from({length:b.count},(_,n)=>leaf(b,n)).join('')}</div>`:''}
+  <nav class="bd-nav" aria-label="다른 주보">${older?`<a class="btn btn-sub" href="#/bulletin/${older.date}">${ic('chevron-left')}이전 주</a>`:'<span></span>'}<a class="btn btn-main" href="#/bulletin">목록</a>${newer?`<a class="btn btn-sub" href="#/bulletin/${newer.date}">다음 주${ic('chevron-right')}</a>`:'<span></span>'}</nav></div>`,init:loadLeaves};
 };
+const bulState=t=>`<div class="empty mt-3"><h3>${bulletins?t:bulErr?'주보를 불러오지 못했습니다':'주보를 불러오는 중입니다'}</h3><p class="sub">${bulletins?'새 주보가 올라오면 이곳에서 바로 볼 수 있습니다.':bulErr?'인터넷 연결을 확인하고 다시 열어 주세요.':'잠시만 기다려 주세요.'}</p></div>`;
+/* 게시판: 한 주에 한 줄 */
+const board=()=>{const l=bulletins||[];return{title:'주보',html:`<div class="page"><h1 tabindex="-1">주보</h1><p class="lead">한 주의 예배 순서와 교회 소식입니다.</p>${l.length?`<div class="bd"><div class="bd-h" aria-hidden="true"><span>번호</span><span>제목</span><span>주일 설교</span><span>날짜</span></div><ol>${l.slice(0,boardN).map((b,i)=>`<li><a href="#/bulletin/${b.date}"><span class="no">${l.length-i}</span><b>${dS(b.date)} 주보${thisWeek(b)?' <em class="now-b">이번 주</em>':''}</b><span class="se">${esc(sermonIn(b))}</span><time datetime="${b.date}">${b.date.replaceAll('-','.')}</time></a></li>`).join('')}</ol></div>${l.length>boardN?'<button class="btn btn-sub w-100 mt-3" id="bdMore">더 보기</button>':''}`:bulState('주보를 준비하고 있습니다')}</div>`,init(){$('#bdMore')?.addEventListener('click',()=>{boardN+=20;render(true)})}}};
 
 P.groups=()=>({title:'부서 안내',html:`<div class="page"><h1 tabindex="-1">부서 안내</h1><p class="lead">유아부터 어르신까지 부서별로 예배하고 모입니다.</p><ul class="grp">${D.groups.map(gHtml).join('')}</ul>
   <h2>교회학교</h2><ul class="rows">${[['유치부','5세부터 7세까지입니다. 아이들 눈높이에 맞춰 함께 만들며 하나님을 알아갑니다.'],['유초등부','찬양과 율동, 공과 교육으로 예배하고, 매주 큐티지로 가정예배를 돕습니다.'],['청소년부','예수 그리스도의 사랑받는 제자로 자라도록 돕습니다.'],['청년대학부','강한 영성과 탁월한 지성으로 세상 속에서 신앙을 실천합니다.']].map(x=>`<li class="py-3"><h3>${x[0]}</h3><p class="sub">${x[1]}</p></li>`).join('')}</ul>
@@ -888,12 +939,15 @@ P.floors=(f='3')=>{if(!D.floors[f])f='3';
   return{title:'층별 안내',html:`<div class="page"><h1 tabindex="-1">층별 안내</h1><p class="lead">세종성전입니다. 가려는 층을 눌러 보세요.</p><div class="lift"><div class="lift-panel" role="group" aria-label="층 고르기"><div class="led" id="led">${led(f)}</div>${[5,4,3,2,1].map(n=>`<button data-f="${n}" aria-pressed="${n==f}" aria-label="${n}층">${n}</button>`).join('')}</div><div id="rooms" aria-live="polite">${rooms(f)}</div></div></div>`,
   init(){$$('.lift-panel button').forEach(b=>b.onclick=()=>{$$('.lift-panel button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#led').innerHTML=led(b.dataset.f);$('#rooms').innerHTML=rooms(b.dataset.f);history.replaceState(null,'','#/floors/'+b.dataset.f);stack[stack.length-1]='#/floors/'+b.dataset.f})}}};
 
-P.more=()=>({title:'전체',html:`<div class="page"><h1 tabindex="-1">전체 메뉴</h1>
-  <h2 class="mt-4">교회 안내</h2><ul class="rows">${rowA('#/about','house-heart','교회 소개','비전, 표어, 섬기는 분들')}${rowA('#/visit','person-plus','처음 오시는 분','주일 순서와 새가족반')}${rowA('#/campus','geo-alt','오시는 길','세종, 대전, 제주')}${rowA('#/floors/3','building','층별 안내','세종성전 1층부터 5층까지')}</ul>
-  <h2>부서와 사역</h2><ul class="rows">${rowA('#/groups','people','부서 안내','예배와 모임 시간, 교회학교')}${rowA('#/train','mortarboard','교육과 훈련','제자훈련, 사역훈련')}${rowA('#/mission','globe-asia-australia','선교','국내선교와 해외선교')}</ul>
-  <h2>교회 앱</h2><ul class="rows">${D.apps.map(x=>rowA(x.url,x.icon,x.name,x.desc,1)).join('')}</ul>
-  <h2>화면</h2><p class="mb-2">글자 크기</p><div class="seg" role="group" aria-label="글자 크기">${[['1','보통'],['2','크게'],['3','아주 크게']].map(([v,t])=>`<button data-size-to="${v}" aria-pressed="${cfg.size===v}">${t}</button>`).join('')}</div><ul class="rows">${rowA('#/install','phone','홈 화면에 추가','교회 아이콘으로 바로 열기')}</ul></div>`,
-  init(){$$('[data-size-to]',view).forEach(b=>b.onclick=()=>{setCfg('size',b.dataset.sizeTo);$$('[data-size-to]',view).forEach(x=>x.setAttribute('aria-pressed',x===b))})}});
+P.more=()=>{const L=(t,x)=>`<section class="m-sec"><h2 class="m-h">${t}</h2><ul class="m-list">${x.map(v=>`<li><a href="#/${v[0]}">${v[1]}</a></li>`).join('')}</ul></section>`;return{title:'전체',html:`<div class="page"><h1 tabindex="-1">전체 메뉴</h1>
+  <a class="m-find" href="#/search">${ic('search')}설교, 장소, 부서 찾기</a>
+  ${L('교회 안내',[['about','교회 소개'],['visit','처음 오시는 분'],['campus','오시는 길'],['floors/3','층별 안내']])}
+  ${L('예배와 말씀',[['worship','예배 시간'],['word','설교'],['bulletin','주보']])}
+  ${L('부서와 사역',[['groups','부서 안내'],['train','교육과 훈련'],['mission','선교']])}
+  <section class="m-sec"><h2 class="m-h">교회 앱</h2><ul class="m-apps">${D.apps.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${ic(x.icon)}<span>${esc(x.short||x.name)}</span></a></li>`).join('')}</ul></section>
+  <section class="m-sec"><h2 class="m-h mb-2">글자 크기</h2><div class="seg" role="group" aria-label="글자 크기">${[['1','보통'],['2','크게'],['3','아주 크게']].map(([v,t])=>`<button data-size-to="${v}" aria-pressed="${cfg.size===v}">${t}</button>`).join('')}</div></section>
+  <div class="m-foot"><a class="btn btn-sub" href="tel:${D.tel}">${ic('telephone')}전화하기</a><a class="btn btn-sub" href="#/install">${ic('phone')}앱으로 설치</a></div></div>`,
+  init(){$$('[data-size-to]',view).forEach(b=>b.onclick=()=>{setCfg('size',b.dataset.sizeTo);$$('[data-size-to]',view).forEach(x=>x.setAttribute('aria-pressed',x===b))})}}};
 
 P.search=()=>({title:'검색',html:`<div class="page"><h1 class="visually-hidden" tabindex="-1">검색</h1><div class="search-in">${ic('search')}<input class="form-control" id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="말씀과 메뉴 검색" placeholder="예: 마태복음, 새가족, 디올실"></div><div id="qr" aria-live="polite"></div></div>`,
   init(){const menu=[['예배 시간 새벽 주일 수요 목요 금요 토요','예배 안내','#/worship'],['오시는 길 주소 지도 버스 대전 제주 세종 자성','오시는 길','#/campus'],['처음 새가족 등록','처음 오시는 분','#/visit'],['부서 시간 유아부 유년부 초등부 중등부 고등부 대학처 청년부 장년부 소망부 교회학교 유치부 청소년 청년','부서 안내','#/groups'],['주보 소식 광고','주보','#/bulletin'],['교회 소개 비전 표어 목사 전도사 장로 섬기는','교회 소개','#/about'],['제자훈련 사역훈련 직분자 목장 교육','교육과 훈련','#/train'],['선교','선교','#/mission'],['앱 설치 홈 화면 글자 크기','전체 메뉴','#/more'],...Object.entries(D.floors).flatMap(([f,r])=>r.map(x=>[x[0],`${x[0]}, ${f}층`,'#/floors/'+f]))];
@@ -906,8 +960,8 @@ P.search=()=>({title:'검색',html:`<div class="page"><h1 class="visually-hidden
 P.none=()=>({title:'화면 없음',html:`<div class="page"><h1 tabindex="-1">찾는 화면이 없습니다</h1><p class="lead">주소가 바뀌었을 수 있습니다.</p><a class="btn btn-main" href="#/home">홈으로 가기</a></div>`});
 
 /* ===== 메뉴와 이동 ===== */
-const TABS=[['home','house','홈'],['worship','clock','예배'],['word','play-btn','설교'],['bulletin','newspaper','주보'],['more','grid','전체']];
-$('#tabbar').innerHTML=TABS.map(t=>`<a href="#/${t[0]}" data-tab="${t[0]}">${ic(t[1])}<span>${t[2]}</span>${ARC}</a>`).join('');
+const TABS=[['home','house','홈'],['worship','clock','예배'],['word','play-btn','설교'],['bulletin','file-text','주보'],['more','grid','전체']];
+$('#tabbar').innerHTML=TABS.map(t=>`<a href="#/${t[0]}" data-tab="${t[0]}"><span class="off">${ic(t[1])}</span><span class="on">${ic(t[1]+'-fill')}</span><span>${t[2]}</span></a>`).join('');
 /* PC 메뉴: 넓은 화면에서는 다른 교회 홈페이지처럼 내용별로 나눕니다 */
 const TOP=[['about','교회 소개',['mission']],['worship','예배 안내',['floors']],['word','설교',[]],['bulletin','주보',[]],['groups','부서와 교육',['train']],['visit','처음 오시는 분',[]],['campus','오시는 길',[]],['more','전체',['install','search']]];
 $('#topnav').innerHTML=TOP.map(t=>`<a href="#/${t[0]}" data-top="${t[0]}">${t[1]}${ARC}</a>`).join('');
