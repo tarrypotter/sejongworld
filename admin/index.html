@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>관리자 | 세종월드교회</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14392c">
+<link rel="icon" href="../icons/icon-32.png">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<style>
+@font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2) format("woff2")}
+:root{--g:#14392c;--soft:#eef3ef;--line:#d9e2dc;--sub:#52635a;--coral:#b9432b}
+[hidden]{display:none!important}
+body{font-family:"SUIT Variable",-apple-system,"Apple SD Gothic Neo",sans-serif;color:#14241d;word-break:keep-all}
+h1,h2{font-family:Paperlogy,"SUIT Variable",sans-serif;font-weight:800;letter-spacing:-.035em}
+h1{font-size:2rem}h2{font-size:1.375rem}
+main{max-width:44rem;margin:auto;padding:1.25rem 1.25rem 6rem}
+.top{background:var(--g);color:#fff}.top>div{max-width:44rem;margin:auto;padding:.625rem 1.25rem;display:flex;align-items:center;gap:.5rem;min-height:3.5rem}
+.top a,.top button{color:#fff;text-decoration:none;font-weight:600;background:none;border:0;min-height:2.75rem;padding:0 .5rem;display:flex;align-items:center}
+.btn{border-radius:99px;font-weight:700;min-height:2.875rem;padding:.5rem 1.25rem;display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
+.btn-m{background:var(--g);color:#fff!important;border:0}.btn-m:hover{background:#0d2a20}.btn-m:disabled{background:var(--g);opacity:.55}
+.btn-s{background:var(--soft);border:0}.btn-s:hover{background:var(--line)}
+.btn-x{color:var(--coral);background:#fbeae6;border:0}
+.form-control{border:1.5px solid var(--line);border-radius:.875rem;padding:.75rem .875rem;font-size:1rem}
+.form-control:focus{border-color:var(--g);box-shadow:none}
+.form-label{font-weight:700;margin-bottom:.25rem}
+.tabs{display:flex;gap:.25rem;background:var(--soft);padding:.25rem;border-radius:99px;margin:1.25rem 0}
+.tabs button{flex:1;border:0;background:none;border-radius:99px;min-height:2.75rem;font-weight:700;color:var(--sub)}
+.tabs [aria-selected=true]{background:var(--g);color:#fff}
+.box{background:var(--soft);border-radius:1.5rem;padding:1.25rem}
+.warn{background:#f8dcd6;border-radius:1.25rem;padding:1rem 1.25rem;margin-top:1rem}
+.msg{color:var(--coral);font-weight:600;min-height:1.5rem;margin:.5rem 0}
+.drop{border:2px dashed #9fb5a8;border-radius:1.25rem;padding:1.5rem;text-align:center;display:block;cursor:pointer}
+.drop.on{background:var(--soft)}.drop:focus-within{outline:3px solid #f3c24d}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr));gap:.75rem;margin-top:1rem}
+.pages figure{margin:0;background:var(--soft);border-radius:.875rem;overflow:hidden}.pages img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block}
+.pages figcaption{display:flex;justify-content:space-between;align-items:center;padding-left:.625rem}.pages button{border:0;background:none;min-width:2.5rem;height:2.5rem}
+.news{border-top:1px solid var(--line);padding:1rem 0}
+.list{list-style:none;padding:0;margin:0}.list li{display:flex;align-items:center;gap:.5rem;padding:.75rem 0;border-top:1px solid var(--line)}.list li:first-child{border:0}.list span{flex:1;min-width:0}
+.tb{display:grid;grid-template-columns:6.5rem 8.5rem 1fr;gap:.5rem;align-items:center;margin-bottom:.5rem}
+@media(max-width:480px){.tb{grid-template-columns:1fr 1.2fr}.tb>b{grid-column:1/-1;margin-top:.75rem}}
+#toast{position:fixed;left:50%;translate:-50% 0;bottom:1.5rem;background:#0d2a20;color:#fff;padding:.875rem 1.25rem;border-radius:1rem;font-weight:600;z-index:2000;max-width:calc(100% - 2rem);width:max-content}
+:focus-visible{outline:3px solid #f3c24d;outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="top"><div><b class="me-auto">세종월드교회 관리자</b><a href="../">홈페이지</a><button id="out" hidden>로그아웃</button></div></header>
+<main>
+  <p id="wait" class="pt-4">불러오는 중입니다.</p>
+
+  <form id="login" class="pt-4" hidden autocomplete="on">
+    <h1>관리자 로그인</h1><p class="text-secondary">교회 관리자만 들어올 수 있습니다.</p>
+    <label class="form-label mt-3" for="uid">아이디</label><input class="form-control" id="uid" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label class="form-label mt-3" for="upw">비밀번호</label><input class="form-control" id="upw" name="password" type="password" autocomplete="current-password" required>
+    <p class="msg" id="loginMsg" role="alert"></p><button class="btn btn-m w-100" id="loginBtn">로그인</button>
+  </form>
+
+  <section id="first" class="pt-4" hidden>
+    <h1>비밀번호를 바꿔 주세요</h1><p>지금은 처음 정한 비밀번호입니다. 다른 사람이 짐작하기 쉬워 주보를 바꾸거나 지울 수 있습니다.</p>
+    <div class="d-grid gap-2 mt-4"><button class="btn btn-m" id="nowBtn">지금 변경하기</button><button class="btn btn-s" id="laterBtn">나중에 변경하기</button></div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="warn" id="weak" hidden><b>아직 처음 비밀번호를 쓰고 있습니다.</b><br><button class="btn btn-m mt-2" id="weakBtn">지금 변경하기</button></div>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="bul" aria-selected="true">주보</button><button role="tab" data-tab="time" aria-selected="false">예배 시간</button><button role="tab" data-tab="pw" aria-selected="false">비밀번호</button></div>
+
+    <section id="t-bul">
+      <form id="bulForm">
+        <h2 id="bulTitle">새 주보 올리기</h2>
+        <label class="form-label mt-3" for="day">주보 날짜</label><input class="form-control" type="date" id="day" required>
+        <p class="form-label mt-3">주보 그림</p>
+        <label class="drop" id="drop"><i class="bi bi-image fs-3" aria-hidden="true"></i><br><b>사진이나 PDF 고르기</b><br><span class="text-secondary small">여러 장을 한 번에 고를 수 있습니다. 12쪽까지.</span><input type="file" id="files" accept="image/*,application/pdf" multiple class="visually-hidden"></label>
+        <div class="pages" id="pages"></div>
+        <h2 class="mt-4">교회 소식</h2><p class="text-secondary mb-1">주보의 광고를 적으면 홈페이지에 글로 나옵니다. 비워 두어도 됩니다.</p>
+        <div id="news"></div><button type="button" class="btn btn-s" id="addNews"><i class="bi bi-plus-lg" aria-hidden="true"></i>소식 추가</button>
+        <p class="msg" id="bulMsg" role="alert"></p>
+        <div class="d-flex gap-2"><button class="btn btn-m flex-fill" id="saveBul">홈페이지에 올리기</button><button type="button" class="btn btn-s" id="resetBul" hidden>취소</button></div>
+      </form>
+      <h2 class="mt-5">올린 주보</h2><ul class="list" id="bulList"></ul>
+    </section>
+
+    <form id="t-time" hidden>
+      <h2>예배 시간</h2><p class="text-secondary">시간과 장소를 바꾸면 홈페이지에 바로 반영됩니다.</p><div id="svc"></div>
+      <h2 class="mt-4">부서 예배</h2><div id="gw"></div><h2 class="mt-4">부서 모임</h2><div id="gm"></div>
+      <p class="msg" id="timeMsg" role="alert"></p><button class="btn btn-m w-100" id="saveTime">저장하기</button>
+    </form>
+
+    <form id="t-pw" hidden>
+      <h2>비밀번호 변경</h2><input type="text" autocomplete="username" value="admin" hidden>
+      <label class="form-label mt-3" for="p0">지금 비밀번호</label><input class="form-control" type="password" id="p0" autocomplete="current-password" required>
+      <label class="form-label mt-3" for="p1">새 비밀번호</label><input class="form-control" type="password" id="p1" autocomplete="new-password" minlength="8" required aria-describedby="p1h"><p class="text-secondary small mt-1" id="p1h">8자 이상, 글자와 숫자를 섞어 주세요.</p>
+      <label class="form-label mt-2" for="p2">새 비밀번호 한 번 더</label><input class="form-control" type="password" id="p2" autocomplete="new-password" required>
+      <p class="msg" id="pwMsg" role="alert"></p><button class="btn btn-m w-100">변경하기</button>
+    </form>
+  </section>
+</main>
+<div id="toast" role="status" hidden></div>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js';
+import {getAuth,connectAuthEmulator,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js';
+import {getFirestore,connectFirestoreEmulator,doc,getDoc,getDocs,setDoc,deleteDoc,collection,query,orderBy,limit,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore-lite.js';
+const app=initializeApp({apiKey:'AIzaSyCvBd9XHyWfGCFZcPPbpt4lvFnRh3it8Q4',authDomain:'sejongworld-church.firebaseapp.com',projectId:'sejongworld-church',appId:'1:632161463305:web:27c20481121a21be5a9cd8'});
+const auth=getAuth(app),db=getFirestore(app);
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&sessionStorage.emu){connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});connectFirestoreEmulator(db,'127.0.0.1',8180)}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3500)};
+
+/* ---- 로그인: 아이디 admin 하나뿐입니다. 권한은 firestore.rules가 서버에서 한 번 더 확인합니다 ---- */
+const MAIL='admin@sejongworld-church.firebaseapp.com',FIRST='0000',WEAK='sejongworld.admin.first';
+const key=p=>p+'#sejongworld'; /* Firebase는 6자 이상만 받아서 뒤에 붙입니다 */
+const show=id=>['wait','login','first','app'].forEach(x=>$('#'+x).hidden=x!==id);
+const errKo=e=>({'auth/too-many-requests':'여러 번 틀려 잠시 막혔습니다. 몇 분 뒤 다시 해 주세요.','auth/network-request-failed':'인터넷 연결을 확인해 주세요.','permission-denied':'권한이 없습니다. 다시 로그인해 주세요.','auth/requires-recent-login':'로그아웃한 뒤 다시 로그인하고 바꿔 주세요.'}[e?.code]||'처리하지 못했습니다. 잠시 뒤 다시 해 주세요.');
+let ask=false,busy=false;
+onAuthStateChanged(auth,async u=>{if(busy)return;$('#out').hidden=!u;if(!u)return show('login');
+  try{await getDoc(doc(db,'admin/check'))}catch(e){if(e.code==='permission-denied'){await signOut(auth);$('#loginMsg').textContent='관리자 계정이 아닙니다.';return}}
+  $('#weak').hidden=!localStorage[WEAK];if(ask){ask=false;show('first')}else show('app');start()});
+$('#login').onsubmit=async e=>{e.preventDefault();const id=$('#uid').value.trim().toLowerCase(),pw=$('#upw').value,m=$('#loginMsg'),b=$('#loginBtn');m.textContent='';
+  if(id!=='admin'){m.textContent='아이디나 비밀번호가 맞지 않습니다.';return}
+  b.disabled=true;ask=pw===FIRST;
+  try{
+    try{await signInWithEmailAndPassword(auth,MAIL,key(pw))}
+    catch(x){/* 아직 관리자 계정이 없을 때, 처음 비밀번호로 한 번만 만들어집니다 */
+      if(pw!==FIRST||!['auth/invalid-credential','auth/user-not-found','auth/invalid-login-credentials'].includes(x.code))throw x;
+      try{await createUserWithEmailAndPassword(auth,MAIL,key(pw))}catch(y){throw y.code==='auth/email-already-in-use'?x:y}}
+    if(pw===FIRST)localStorage[WEAK]='1';else delete localStorage[WEAK];$('#weak').hidden=pw!==FIRST;$('#upw').value='';
+  }catch(x){ask=false;m.textContent=/invalid|user-not-found|wrong-password/.test(x.code)?'아이디나 비밀번호가 맞지 않습니다.':errKo(x)}
+  b.disabled=false};
+$('#out').onclick=()=>signOut(auth);
+const tab=t=>{show('app');$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));for(const x of['bul','time','pw'])$('#t-'+x).hidden=x!==t};
+$$('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+$('#nowBtn').onclick=$('#weakBtn').onclick=()=>{tab('pw');$('#p0').focus()};$('#laterBtn').onclick=()=>tab('bul');
+$('#t-pw').onsubmit=async e=>{e.preventDefault();const a=$('#p0').value,n=$('#p1').value,m=$('#pwMsg');m.textContent='';
+  if(n!==$('#p2').value)return m.textContent='새 비밀번호 두 개가 서로 다릅니다.';
+  if(n.length<8||!/\d/.test(n)||!/\D/.test(n))return m.textContent='8자 이상, 글자와 숫자를 섞어 주세요.';
+  if(n===a)return m.textContent='지금과 다른 비밀번호를 써 주세요.';
+  try{await reauthenticateWithCredential(auth.currentUser,EmailAuthProvider.credential(MAIL,key(a)));await updatePassword(auth.currentUser,key(n));delete localStorage[WEAK];$('#weak').hidden=true;e.target.reset();toast('비밀번호를 바꿨습니다');tab('bul')}
+  catch(x){m.textContent=/invalid|wrong-password/.test(x.code)?'지금 비밀번호가 맞지 않습니다.':errKo(x)}};
+
+/* ---- 주보 ---- */
+let pages=[],editing=null,list=[];
+const kst=()=>new Date(Date.now()+324e5),iso=d=>d.toISOString().slice(0,10);
+const nextSun=()=>{const d=kst();d.setUTCDate(d.getUTCDate()+(7-d.getUTCDay())%7);return iso(d)};
+const LIMIT=900000;
+/* 문서 하나가 1MB를 넘을 수 없어 글자가 읽히는 크기에서 용량을 맞춥니다 */
+function shrink(src,w,h){const c=document.createElement('canvas');for(const max of[2200,1900,1600,1300,1000]){const k=Math.min(1,max/Math.max(w,h));c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(src,0,0,c.width,c.height);for(const q of[.86,.76,.66]){const u=c.toDataURL('image/jpeg',q);if(u.length<LIMIT)return u}}throw Error('big')}
+async function readFile(f){
+  if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){const B='https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.394/',P=await import(B+'build/pdf.min.mjs');
+    const w=URL.createObjectURL(new Blob([`import '${B}build/pdf.worker.min.mjs'`],{type:'text/javascript'}));P.GlobalWorkerOptions.workerPort=new Worker(w,{type:'module'});
+    const pdf=await P.getDocument({data:await f.arrayBuffer(),cMapUrl:B+'cmaps/',cMapPacked:true,standardFontDataUrl:B+'standard_fonts/'}).promise,out=[];
+    for(let n=1;n<=Math.min(12,pdf.numPages);n++){const p=await pdf.getPage(n),v0=p.getViewport({scale:1}),v=p.getViewport({scale:2200/Math.max(v0.width,v0.height)}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;await p.render({canvas:c,canvasContext:c.getContext('2d'),viewport:v}).promise;out.push(shrink(c,c.width,c.height))}return out}
+  const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();return[shrink(i,i.naturalWidth,i.naturalHeight)]}finally{URL.revokeObjectURL(u)}}
+async function addFiles(fs){const m=$('#bulMsg');m.textContent='그림을 준비하고 있습니다.';const bad=[];for(const f of fs){try{pages.push(...await readFile(f))}catch(e){console.error(e);bad.push(f.name)}}
+  if(pages.length>12){pages.length=12;bad.push('12쪽이 넘는 부분')}m.textContent=bad.length?`읽지 못했습니다: ${bad.join(', ')}`:'';drawPages()}
+function drawPages(){$('#pages').innerHTML=pages.map((p,i)=>`<figure><img src="${p}" alt="${i+1}쪽"><figcaption>${i+1}쪽<span><button type="button" data-up="${i}" aria-label="${i+1}쪽을 앞으로" ${i?'':'disabled'}><i class="bi bi-arrow-left"></i></button><button type="button" data-rm="${i}" aria-label="${i+1}쪽 빼기"><i class="bi bi-x-lg"></i></button></span></figcaption></figure>`).join('')}
+$('#pages').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rm)pages.splice(+b.dataset.rm,1);else{const i=+b.dataset.up;[pages[i-1],pages[i]]=[pages[i],pages[i-1]]}drawPages()};
+$('#files').onchange=e=>{const f=[...e.target.files];e.target.value='';addFiles(f)};
+for(const t of['dragover','dragleave','drop'])$('#drop').addEventListener(t,e=>{e.preventDefault();$('#drop').classList.toggle('on',t==='dragover');if(t==='drop')addFiles([...e.dataTransfer.files])});
+const newsRow=(x={})=>{const d=document.createElement('div');d.className='news';d.innerHTML=`<input class="form-control mb-2" data-n="title" maxlength="80" placeholder="제목 (예: 성탄절예배)" aria-label="소식 제목" value="${esc(x.title)}"><textarea class="form-control" data-n="body" rows="2" maxlength="1500" placeholder="내용 (날짜, 시간, 장소)" aria-label="소식 내용">${esc(x.body)}</textarea><button type="button" class="btn btn-x mt-2" data-del>이 소식 빼기</button>`;d.querySelector('[data-del]').onclick=()=>d.remove();$('#news').append(d);return d};
+$('#addNews').onclick=()=>{if($$('.news').length>=40)return toast('소식은 40개까지 적을 수 있습니다');newsRow().querySelector('input').focus()};
+function resetForm(){editing=null;pages=[];drawPages();$('#news').innerHTML='';$('#day').value=nextSun();$('#day').readOnly=false;$('#bulTitle').textContent='새 주보 올리기';$('#saveBul').textContent='홈페이지에 올리기';$('#resetBul').hidden=true;$('#bulMsg').textContent=''}
+$('#resetBul').onclick=resetForm;
+const ko=d=>{const[y,m,x]=d.split('-');return `${y}년 ${+m}월 ${+x}일`};
+async function loadList(){const s=await getDocs(query(collection(db,'bulletins'),orderBy('date','desc'),limit(60)));list=s.docs.map(d=>d.data());$('#bulList').innerHTML=list.length?list.map(b=>`<li><span><b>${ko(b.date)}</b><br><span class="text-secondary small">그림 ${b.count}쪽, 소식 ${b.news.length}개</span></span><button class="btn btn-s" data-edit="${b.date}">고치기</button><button class="btn btn-x" data-kill="${b.date}">삭제</button></li>`).join(''):'<li>아직 올린 주보가 없습니다.</li>'}
+const pdoc=(b,n)=>doc(db,`bulletins/${b.date}/pages/${b.ver}-${n}`);
+$('#bulForm').onsubmit=async e=>{e.preventDefault();const m=$('#bulMsg'),b=$('#saveBul'),date=$('#day').value,news=$$('.news').map(r=>({title:r.querySelector('[data-n=title]').value.trim(),body:r.querySelector('[data-n=body]').value.trim()})).filter(x=>x.title||x.body).map(x=>x.title?x:{title:x.body.split('\n')[0].slice(0,80),body:x.body.split('\n').slice(1).join('\n')});
+  if(!pages.length&&!news.length)return m.textContent='주보 그림을 고르거나 소식을 적어 주세요.';
+  const old=list.find(x=>x.date===date);if(old&&editing!==date&&!confirm(`${ko(date)} 주보가 이미 있습니다. 새 것으로 바꿀까요?`))return;
+  b.disabled=true;const cur={date,ver:Date.now().toString(36),count:pages.length,news};
+  try{for(let i=0;i<pages.length;i++){m.textContent=`올리는 중입니다. ${i+1} / ${pages.length}쪽`;await setDoc(pdoc(cur,i),{data:pages[i]})}
+    await setDoc(doc(db,'bulletins',date),{...cur,updatedAt:serverTimestamp()});
+    if(old)await Promise.allSettled(Array.from({length:old.count},(_,i)=>deleteDoc(pdoc(old,i))));
+    resetForm();toast('홈페이지에 올렸습니다');await loadList();$('#bulTitle').scrollIntoView()}
+  catch(x){console.error(x);m.textContent=errKo(x)}b.disabled=false};
+$('#bulList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const x=list.find(v=>v.date===(b.dataset.edit||b.dataset.kill));if(!x)return;
+  if(b.dataset.kill){if(!confirm(`${ko(x.date)} 주보를 삭제할까요? 되돌릴 수 없습니다.`))return;try{await deleteDoc(doc(db,'bulletins',x.date));await Promise.allSettled(Array.from({length:x.count},(_,i)=>deleteDoc(pdoc(x,i))));if(editing===x.date)resetForm();toast('삭제했습니다');await loadList()}catch(y){toast(errKo(y))}return}
+  b.disabled=true;try{const ps=await Promise.all(Array.from({length:x.count},(_,i)=>getDoc(pdoc(x,i))));resetForm();editing=x.date;pages=ps.map(p=>p.data()?.data).filter(Boolean);drawPages();x.news.forEach(newsRow);$('#day').value=x.date;$('#day').readOnly=true;$('#bulTitle').textContent=`${ko(x.date)} 주보 고치기`;$('#saveBul').textContent='고친 내용 올리기';$('#resetBul').hidden=false;$('#bulTitle').scrollIntoView({behavior:'smooth'})}catch(y){toast(errKo(y))}b.disabled=false};
+
+/* ---- 예배와 부서 시간: 기본값은 홈페이지(index.html)의 JSON에서 읽습니다 ---- */
+let info=null;const W=['주일','월','화','수','목','금','토'];
+const line=(label,x,k)=>`<div class="tb"><b>${esc(label)}</b><input class="form-control" type="time" required data-k="${k}.time" value="${esc(x.time)}" aria-label="${esc(label)} 시간"><input class="form-control" required maxlength="40" data-k="${k}.place" value="${esc(x.place)}" aria-label="${esc(label)} 장소"></div>`;
+async function loadInfo(){const t=await(await fetch('../index.html')).text(),j=JSON.parse(new DOMParser().parseFromString(t,'text/html').getElementById('data').textContent),s=await getDoc(doc(db,'site/info')),x=s.exists()?s.data():{};
+  info={services:x.services||j.services,groups:x.groups||j.groups};
+  $('#svc').innerHTML=info.services.map((v,i)=>line(`${v.name}${v.days.length>1?'':` (${W[v.days[0]]})`}`,v,`services.${i}`)).join('');
+  $('#gw').innerHTML=info.groups.map((g,i)=>g.worship?line(`${g.name} (${W[g.worship.day]})`,g.worship,`groups.${i}.worship`):'').join('');
+  $('#gm').innerHTML=info.groups.map((g,i)=>g.meet?line(`${g.name} (${W[g.meet.day]})`,g.meet,`groups.${i}.meet`):'').join('')}
+const ROOM={'중층예배실':4,'유아실 1':4,'유아실 2':4,'대예배실':3,'디올실':2,'몽블랑실':2,'구찌실':2,'에르메스실':2,'샤넬실':2,'입생로랑실':2};
+$('#t-time').onsubmit=async e=>{e.preventDefault();if(!info)return;const b=$('#saveTime');b.disabled=true;$('#timeMsg').textContent='';
+  $$('#t-time [data-k]').forEach(i=>{const p=i.dataset.k.split('.'),f=p.pop(),o=p.reduce((a,k)=>a[k],info);o[f]=i.value.trim();if(f==='place'&&p[0]==='groups'){if(ROOM[o.place])o.floor=ROOM[o.place];else delete o.floor}});
+  try{await setDoc(doc(db,'site/info'),info);toast('저장했습니다')}catch(x){$('#timeMsg').textContent=errKo(x)}b.disabled=false};
+let begun=false;
+function start(){if(begun)return;begun=true;resetForm();loadList().catch(e=>{$('#bulList').innerHTML=`<li>${errKo(e)}</li>`;begun=false});loadInfo().catch(e=>{console.error(e);$('#timeMsg').textContent='시간을 불러오지 못했습니다. 화면을 다시 열어 주세요.'})}
+</script>
+</body>
+</html>

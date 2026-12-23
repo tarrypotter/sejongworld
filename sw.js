@@ -1,5 +1,5 @@
 /* 세종월드교회: 한 번 열어 두면 인터넷이 없어도 화면이 뜹니다. 내 기록은 IndexedDB에 있어 여기서 다루지 않습니다. */
-const CACHE = 'sejongworld-v1';
+const CACHE = 'sejongworld-v2';
 const SHELL = ['./', './manifest.webmanifest', './icons/icon-32.png', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 const CDN = 'https://cdn.jsdelivr.net/';
 const LIBS = [
@@ -8,7 +8,8 @@ const LIBS = [
   CDN + 'npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css',
   CDN + 'npm/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff2?dd67030699838ea613ee6dbda90effa6',
   CDN + 'gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css',
-  CDN + 'gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.woff2'
+  CDN + 'gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.woff2',
+  CDN + 'gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2'
 ];
 const FEEDS = ['/recite/verses.json', '/captions/index.json'];
 
@@ -47,6 +48,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || req.headers.has('range')) return;
   const u = new URL(req.url), here = new URL(self.registration.scope);
   if (req.mode === 'navigate') { if (u.pathname === here.pathname || u.pathname === here.pathname + 'index.html') e.respondWith(fresh(req, './', 4000)); return; }
+  if (u.pathname.startsWith(here.pathname + 'admin/')) return; /* 관리자 화면은 저장하지 않습니다 */
+  if (u.hostname === 'firestore.googleapis.com') { if (u.pathname.includes('/documents/') && !req.headers.has('authorization')) e.respondWith(u.pathname.includes('/pages/') ? stored(req) : fresh(req, req.url, 6000)); return; }
   if (FEEDS.some(f => u.pathname.endsWith(f))) { e.respondWith(fresh(req, req.url, 6000)); return; }
   if (u.origin === here.origin && u.pathname.startsWith(here.pathname)) { e.respondWith(fresh(req, req.url, 4000)); return; }
   if (u.href.startsWith(CDN) || u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') e.respondWith(stored(req));

@@ -1,0 +1,7 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "pages", "fieldPath": "data", "indexes": [] },
+    { "collectionGroup": "bulletins", "fieldPath": "news", "indexes": [] }
+  ]
+}
