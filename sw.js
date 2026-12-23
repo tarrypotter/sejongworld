@@ -1,5 +1,5 @@
 /* 세종월드교회: 한 번 열어 두면 인터넷이 없어도 화면이 뜹니다. 내 기록은 IndexedDB에 있어 여기서 다루지 않습니다. */
-const CACHE = 'sejongworld-v3';
+const CACHE = 'sejongworld-v4';
 const SHELL = ['./', './manifest.webmanifest', './icons/icon-32.png', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 const CDN = 'https://cdn.jsdelivr.net/';
 const LIBS = [
