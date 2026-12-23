@@ -372,6 +372,20 @@ h1,h2,.brand b,.wk b,.disp{font-family:Paperlogy,"SUIT Variable",sans-serif;font
 [data-size="3"] .m-apps{grid-template-columns:repeat(3,1fr);row-gap:1rem}
 @media(max-width:350px){.m-apps{grid-template-columns:repeat(3,1fr);row-gap:1rem}.m-list a{font-size:1rem}}
 @media(min-width:768px){.m-list{grid-template-columns:repeat(3,1fr)}}
+/* 움직임: 들어갈 때는 오른쪽에서, 돌아올 때는 왼쪽에서. 위아래 막대는 제자리에 둡니다 */
+.appbar{view-transition-name:bar}.tabbar{view-transition-name:tabs}
+::view-transition-group(*){animation-duration:.3s;animation-timing-function:cubic-bezier(.22,.8,.3,1)}
+[data-dir=in]::view-transition-new(root),[data-dir=in]::view-transition-old(root),[data-dir=out]::view-transition-new(root),[data-dir=out]::view-transition-old(root){animation-duration:.3s;animation-timing-function:cubic-bezier(.22,.8,.3,1);mix-blend-mode:normal}
+[data-dir=in]::view-transition-new(root){animation-name:inR}[data-dir=in]::view-transition-old(root){animation-name:outL}
+[data-dir=out]::view-transition-new(root){animation-name:inL}[data-dir=out]::view-transition-old(root){animation-name:outR;z-index:1}
+@keyframes inR{from{transform:translateX(100%)}}@keyframes outL{to{transform:translateX(-24%);opacity:.4}}@keyframes inL{from{transform:translateX(-24%);opacity:.4}}@keyframes outR{to{transform:translateX(100%)}}
+@media(min-width:900px){[data-dir=in]::view-transition-new(root),[data-dir=in]::view-transition-old(root),[data-dir=out]::view-transition-new(root),[data-dir=out]::view-transition-old(root){animation-duration:.18s;animation-name:none}[data-dir]::view-transition-new(root){animation-name:fadeIn!important}@keyframes fadeIn{from{opacity:0}}}
+.tabbar [aria-current] .on{animation:tabpop .3s var(--ease)}@keyframes tabpop{from{transform:scale(.7)}60%{transform:scale(1.12)}}
+.icon-btn{transition:transform .12s var(--ease),background .12s}.icon-btn:active{transform:scale(.92)}
+.wk li,.short a,.srow,.bd a,.m-list a,.m-apps a{transition:transform .14s var(--ease),background .14s}
+.short a:active,.m-apps a:active{transform:scale(.95)}
+.skl{border-top:2px solid var(--navy);margin-top:1.25rem}.skl i{display:block;height:4.25rem;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--soft) 30%,#dfe8e2 50%,var(--soft) 70%) 0/300% 1.125rem no-repeat;background-position-y:center;animation:skl 1.3s linear infinite}@keyframes skl{from{background-position-x:100%}to{background-position-x:0}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* 주보 게시판 */
 .now-b{font-style:normal;font-family:"SUIT Variable",sans-serif;font-size:.8125rem;font-weight:700;letter-spacing:0;background:var(--ginkgo);color:#2a2005;border-radius:99px;padding:.125rem .5rem;vertical-align:middle;white-space:nowrap}
 .bd{border-top:2px solid var(--navy);margin-top:1.25rem}.bd ol{list-style:none;margin:0;padding:0}.bd-h{display:none}
@@ -792,8 +806,12 @@ const val=v=>v.stringValue??(v.integerValue!=null?+v.integerValue:v.arrayValue?(
 const fsGet=async(p,q='')=>{const r=await fetch(`${FS}${p}?key=${D.firebase.apiKey}${q}`,{signal:AbortSignal.timeout?.(12000)});if(r.status===404)return null;if(!r.ok)throw Error(r.status);return r.json()};
 const doc=x=>Object.fromEntries(Object.entries(x.fields||{}).map(([k,v])=>[k,val(v)]));
 let bulletins=null,bulErr=false;const pageCache=new Map();
+/* 관리자 화면의 미리보기: 같은 주소의 바깥 창이 보낸 주보만 받습니다 */
+let shown=false;
+addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||parent===window||e.data?.type!=='preview')return;const{b,pages}=e.data;if(!okDate(b?.date))return;shown=true;bulletins=[b];pages.forEach((p,n)=>{if(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p))pageCache.set(`${b.date}/pages/${b.ver}-${n}`,Promise.resolve(p))});render(true)});
 async function syncChurch(){
   const [b,i]=await Promise.allSettled([fsGet('bulletins','&orderBy=date%20desc&pageSize=60'),fsGet('site/info')]);
+  if(shown)return;
   if(b.status==='fulfilled'){bulletins=(b.value?.documents||[]).map(doc).filter(x=>okDate(x.date));bulErr=false}else bulErr=true;
   if(i.status==='fulfilled'&&i.value?.fields){const x=doc(i.value);for(const k of['services','groups'])if(Array.isArray(x[k])&&x[k].length)D[k]=x[k]}
   if(['home','bulletin','worship','groups'].includes(route()[0]))render(true);
@@ -920,7 +938,7 @@ P.bulletin=d=>{
   ${b.count?`<h2>주보 원본</h2><p class="sub mb-3">누르면 크게 볼 수 있습니다.</p><div class="leaf-grid">${Array.from({length:b.count},(_,n)=>leaf(b,n)).join('')}</div>`:''}
   <nav class="bd-nav" aria-label="다른 주보">${older?`<a class="btn btn-sub" href="#/bulletin/${older.date}">${ic('chevron-left')}이전 주</a>`:'<span></span>'}<a class="btn btn-main" href="#/bulletin">목록</a>${newer?`<a class="btn btn-sub" href="#/bulletin/${newer.date}">다음 주${ic('chevron-right')}</a>`:'<span></span>'}</nav></div>`,init:loadLeaves};
 };
-const bulState=t=>`<div class="empty mt-3"><h3>${bulletins?t:bulErr?'주보를 불러오지 못했습니다':'주보를 불러오는 중입니다'}</h3><p class="sub">${bulletins?'새 주보가 올라오면 이곳에서 바로 볼 수 있습니다.':bulErr?'인터넷 연결을 확인하고 다시 열어 주세요.':'잠시만 기다려 주세요.'}</p></div>`;
+const bulState=t=>!bulletins&&!bulErr?'<div class="skl" role="status" aria-label="주보를 불러오는 중입니다"><i></i><i></i><i></i><i></i></div>':`<div class="empty mt-3"><h3>${bulletins?t:bulErr?'주보를 불러오지 못했습니다':'주보를 불러오는 중입니다'}</h3><p class="sub">${bulletins?'새 주보가 올라오면 이곳에서 바로 볼 수 있습니다.':bulErr?'인터넷 연결을 확인하고 다시 열어 주세요.':'잠시만 기다려 주세요.'}</p></div>`;
 /* 게시판: 한 주에 한 줄 */
 const board=()=>{const l=bulletins||[];return{title:'주보',html:`<div class="page"><h1 tabindex="-1">주보</h1><p class="lead">한 주의 예배 순서와 교회 소식입니다.</p>${l.length?`<div class="bd"><div class="bd-h" aria-hidden="true"><span>번호</span><span>제목</span><span>주일 설교</span><span>날짜</span></div><ol>${l.slice(0,boardN).map((b,i)=>`<li><a href="#/bulletin/${b.date}"><span class="no">${l.length-i}</span><b>${dS(b.date)} 주보${thisWeek(b)?' <em class="now-b">이번 주</em>':''}</b><span class="se">${esc(sermonIn(b))}</span><time datetime="${b.date}">${b.date.replaceAll('-','.')}</time></a></li>`).join('')}</ol></div>${l.length>boardN?'<button class="btn btn-sub w-100 mt-3" id="bdMore">더 보기</button>':''}`:bulState('주보를 준비하고 있습니다')}</div>`,init(){$('#bdMore')?.addEventListener('click',()=>{boardN+=20;render(true)})}}};
 
@@ -999,9 +1017,10 @@ async function onRoute(first){
   if(i>0&&stack[i-1]===h){y=pos[i-1]||0;stack.pop();pos.length=i-1;anim=false}
   else{if(i>=0)pos[i]=lastY;stack.push(h)}
   const thumb=tapped;tapped=null;
-  if(thumb?.isConnected&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-    thumb.style.viewTransitionName='sermon';anim=false;
-    await document.startViewTransition(async()=>{thumb.style.viewTransitionName='';await render();view.scrollTop=y;const v=$('#vid');if(v)v.style.viewTransitionName='sermon'}).updateCallbackDone.catch(()=>{});
+  const roots=x=>TABS.some(t=>'#/'+t[0]===x),dir=!anim?'out':roots(h)?'side':'in';
+  if(!first&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&document.visibilityState==='visible'){
+    const morph=thumb?.isConnected;if(morph)thumb.style.viewTransitionName='sermon';document.documentElement.dataset.dir=morph?'morph':dir;anim=false;
+    const vt=document.startViewTransition(async()=>{if(morph)thumb.style.viewTransitionName='';await render();view.scrollTop=y;const v=morph&&$('#vid');if(v)v.style.viewTransitionName='sermon'});vt.ready.catch(()=>{});vt.finished.catch(()=>{});await vt.updateCallbackDone.catch(()=>{});
   }else await render();
   view.scrollTop=y;lastY=y;document.body.classList.toggle('scrolled',y>8);
   if(anim&&!first){view.firstElementChild?.classList.add('enter')}

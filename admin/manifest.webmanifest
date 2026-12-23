@@ -1,0 +1,21 @@
+{
+  "name": "세종월드교회 관리자",
+  "short_name": "교회 관리자",
+  "description": "주보와 예배 시간을 올리는 관리자 앱",
+  "id": "./",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "ko-KR",
+  "background_color": "#14392c",
+  "theme_color": "#14392c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "새 주보", "url": "./#/new", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "예배 시간", "url": "./#/time", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
