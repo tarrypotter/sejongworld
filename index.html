@@ -386,6 +386,9 @@ h1,h2,.brand b,.wk b,.disp{font-family:Paperlogy,"SUIT Variable",sans-serif;font
 .short a:active,.m-apps a:active{transform:scale(.95)}
 .skl{border-top:2px solid var(--navy);margin-top:1.25rem}.skl i{display:block;height:4.25rem;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--soft) 30%,#dfe8e2 50%,var(--soft) 70%) 0/300% 1.125rem no-repeat;background-position-y:center;animation:skl 1.3s linear infinite}@keyframes skl{from{background-position-x:100%}to{background-position-x:0}}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* 목회 일정, 계좌 */
+.mt-tb dl{margin:0}.mt-tb dl>div{display:flex;justify-content:space-between;gap:1rem;padding:.625rem 0;border-bottom:1px solid var(--line)}.mt-tb dt{font-weight:600}.mt-tb dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.acct{list-style:none;margin:0;padding:0;border-top:2px solid var(--navy)}.acct li{display:flex;align-items:center;gap:1rem;padding:.875rem 0;border-bottom:1px solid var(--line)}.acct span{flex:1;min-width:0;color:var(--sub)}.acct b{display:block;color:var(--ink);font-size:1.125rem;font-variant-numeric:tabular-nums}
 /* 주보 게시판 */
 .now-b{font-style:normal;font-family:"SUIT Variable",sans-serif;font-size:.8125rem;font-weight:700;letter-spacing:0;background:var(--ginkgo);color:#2a2005;border-radius:99px;padding:.125rem .5rem;vertical-align:middle;white-space:nowrap}
 .bd{border-top:2px solid var(--navy);margin-top:1.25rem}.bd ol{list-style:none;margin:0;padding:0}.bd-h{display:none}
@@ -628,7 +631,8 @@ h1,h2,.brand b,.wk b,.disp{font-family:Paperlogy,"SUIT Variable",sans-serif;font
  },
  "changes":[
   {"date": "2026-12-24", "name": "목요예배", "info": "오후 7:00 세종성전"},
-  {"date": "2026-12-25", "name": "성탄절예배", "info": "오전 11:00 세종성전"}
+  {"date": "2026-12-25", "name": "성탄절예배", "info": "오전 11:00 세종성전"},
+  {"date": "2026-12-31", "name": "송구영신예배", "info": "오후 7:00 세종성전"}
  ],
  "services":[
   {"name": "주일예배", "campus": "sejong", "days": [0], "time": "11:00", "len": 90, "place": "3층 대예배실", "note": "찬양은 15분 전에 시작합니다"},
@@ -861,7 +865,11 @@ const ordHtml=(o,b)=>{const t=ordRows(o),d=b&&orderDay(o,b);return t?`<section c
 const addD=(d,n)=>iso(new Date(Date.parse(d)+n*DAY)),today=()=>iso(kst());
 const thisWeek=b=>b.date<=today()&&today()<=addD(b.date,6);
 const nowBul=()=>bulletins?.find(b=>b.date<=today())||bulletins?.at(-1);
-const orderDay=(o,b)=>{const n=o.name,f=/주일/.test(n)?0:/수요/.test(n)?3:/목요/.test(n)?4:/금요/.test(n)?5:/토요|대학처/.test(n)?6:/성탄/.test(n)?[0,1,2,3,4,5,6].find(i=>addD(b.date,i).endsWith('12-25')):null;return f==null?null:addD(b.date,f)};
+const orderDay=(o,b)=>{const n=o.name,f=/주일/.test(n)?0:/수요/.test(n)?3:/목요/.test(n)?4:/금요/.test(n)?5:/토요|대학처/.test(n)?6:/성탄/.test(n)?[0,1,2,3,4,5,6].find(i=>addD(b.date,i).endsWith('12-25')):/송구영신|송년/.test(n)?[0,1,2,3,4,5,6].find(i=>addD(b.date,i).endsWith('12-31')):null;return f==null?null:addD(b.date,f)};
+/* 목회 일정: 일(3)은 셋째 주일 */
+const when=v=>String(v).replace(/^일\((\d)\)/,(m,n)=>`${['','첫째','둘째','셋째','넷째','다섯째'][n]||n+'번째'} 주일`).replace(/^일(?=\s)/,'주일').replace(/^월-토/,'월~토').replace(/^([월화수목금토])(?=\s)/,'$1요일');
+const meetHtml=b=>{const g=(b.meets||[]).filter(g=>g?.rows?.length);return g.length?`<h2>목회 일정</h2><div class="ord-side">${g.map(o=>`<section class="ord mt-tb"><div class="ord-h"><h2>${esc(o.name)}</h2></div><dl>${o.rows.map(r=>`<div><dt>${esc(r.k)}</dt><dd>${esc(when(r.v))}</dd></div>`).join('')}</dl></section>`).join('')}</div>`:''};
+const acctHtml=b=>b.accts?.length?`<h2>교회 계좌</h2><ul class="acct">${b.accts.map(x=>`<li><span>${esc(x.k)}<b>${esc(x.v)}</b>${esc(x.by)}</span><button class="btn btn-sub" data-copy="${esc(`${x.k} ${x.v} ${x.by}`.trim())}" aria-label="${esc(x.k)} 계좌번호 복사">복사</button></li>`).join('')}</ul>`:'';
 const sermonIn=b=>{const o=(b.orders||[]).find(o=>/주일/.test(o.name)),r=o?.rows?.find(r=>r.k==='설교');return r?.v||sermonOf(b.date)?.t||''};
 const orders=b=>(Array.isArray(b.orders)?b.orders:[]).filter(o=>ordRows(o));
 /* 주보 날짜부터 한 주 동안의 말씀: 큐티노트에 올라온 목록과 맞춰 보여 줍니다 */
@@ -935,6 +943,7 @@ P.bulletin=d=>{
   ${main?ordHtml(main,b):''}${side.length?`<div class="ord-side">${side.map(o=>ordHtml(o,b)).join('')}</div>`:''}
   ${b.news?.length?`<h2>교회 소식</h2>${newsHtml(b)}`:''}
   ${w.length?`<h2>이 주의 말씀</h2>${w.map(sRow).join('')}`:''}
+  ${meetHtml(b)}${acctHtml(b)}
   ${b.count?`<h2>주보 원본</h2><p class="sub mb-3">누르면 크게 볼 수 있습니다.</p><div class="leaf-grid">${Array.from({length:b.count},(_,n)=>leaf(b,n)).join('')}</div>`:''}
   <nav class="bd-nav" aria-label="다른 주보">${older?`<a class="btn btn-sub" href="#/bulletin/${older.date}">${ic('chevron-left')}이전 주</a>`:'<span></span>'}<a class="btn btn-main" href="#/bulletin">목록</a>${newer?`<a class="btn btn-sub" href="#/bulletin/${newer.date}">다음 주${ic('chevron-right')}</a>`:'<span></span>'}</nav></div>`,init:loadLeaves};
 };
