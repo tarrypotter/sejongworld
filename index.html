@@ -867,22 +867,41 @@ const val=v=>v.stringValue??(v.integerValue!=null?+v.integerValue:v.arrayValue?(
 const fsGet=async(p,q='')=>{const r=await fetch(`${FS}${p}?key=${D.firebase.apiKey}${q}`,{signal:AbortSignal.timeout?.(12000)});if(r.status===404)return null;if(!r.ok)throw Error(r.status);return r.json()};
 const doc=x=>Object.fromEntries(Object.entries(x.fields||{}).map(([k,v])=>[k,val(v)]));
 let bulletins=null,bulErr=false;const pageCache=new Map();
+/* 주보가 쌓여도 가볍게 열리도록 처음에는 최근 몇 개만 읽습니다. bulletins는 최근 것부터 빠짐없이 이어진 목록이고, more는 지난 주보가 더 있다는 표시입니다.
+   지난 주보는 목록에서 더 보거나(pull) 주소로 바로 열 때(pick)만 읽습니다. pick으로 읽은 것은 old에 둡니다: 없으면 null, 못 읽었으면 false */
+const FIRST=3,old=new Map(),near=new Map(),busy=new Set();let more=false,pulling=null,pullErr=false,total=null,counted=false;
+const bulOf=d=>bulletins?.find(x=>x.date===d)||old.get(d);
+const fsAsk=async(p,q)=>{const r=await fetch(`${FS.slice(0,-1)}:${p}?key=${D.firebase.apiKey}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(q),signal:AbortSignal.timeout?.(12000)});if(!r.ok)throw Error(r.status);return r.json()};
+const DATE={fieldPath:'date'},BULS=[{collectionId:'bulletins'}];
+/* 어느 날짜보다 앞(LESS_THAN)이나 뒤(GREATER_THAN)의 주보를 가까운 것부터 n개 */
+const bulBy=async(op,d,n,select)=>(await fsAsk('runQuery',{structuredQuery:{from:BULS,...(select&&{select}),where:{fieldFilter:{field:DATE,op,value:{stringValue:d}}},orderBy:[{field:DATE,direction:op==='LESS_THAN'?'DESCENDING':'ASCENDING'}],limit:n}})).filter(x=>x.document).map(x=>doc(x.document)).filter(x=>okDate(x.date));
+const redraw=()=>{const f=document.activeElement?.tagName==='H1';render(true).then(()=>f&&$('h1',view)?.focus({preventScroll:true}))};
+const onBul=d=>{const[p,x]=route();return p==='bulletin'&&(x||'')===d};
+/* 최근 주보: 다음 주 것을 미리 올려 두었어도 오늘까지의 주보가 하나는 나올 때까지 읽습니다 */
+async function newest(){const n=Math.max(FIRST,bulletins?.length||0),r=await fsGet('bulletins',`&orderBy=date%20desc&pageSize=${n}`),l=(r?.documents||[]).map(doc).filter(x=>okDate(x.date));let m=!!r?.nextPageToken||l.length>=n;
+  while(m&&l.length&&!l.some(b=>b.date<=today())){const x=await bulBy('LESS_THAN',l.at(-1).date,FIRST);l.push(...x);m=x.length===FIRST}return[l,m]}
+function pull(n){if(pulling||!more||shown)return pulling;const l=bulletins;return pulling=bulBy('LESS_THAN',l.at(-1).date,n).then(x=>{if(bulletins!==l)return;bulletins=l.concat(x);more=x.length===n;pullErr=false},()=>{pullErr=true}).finally(()=>{pulling=null})}
+async function pick(d){if(busy.has(d)||shown)return;busy.add(d);try{const r=await fsGet('bulletins/'+d);old.set(d,r?doc(r):null)}catch{old.set(d,false)}busy.delete(d);if(onBul(d))redraw()}
+/* 따로 연 지난 주보의 앞뒤 주: 날짜만 하나씩 묻습니다 */
+async function sides(d){if(near.has(d)||shown)return;near.set(d,{});try{const[[older],[newer]]=await Promise.all(['LESS_THAN','GREATER_THAN'].map(op=>bulBy(op,d,1,{fields:[DATE]})));near.set(d,{older,newer});if((older||newer)&&onBul(d))redraw()}catch{near.delete(d)}}
+/* 목록의 번호에 쓰는 전체 개수 */
+async function countAll(){if(counted||!more||shown)return;counted=true;try{const r=await fsAsk('runAggregationQuery',{structuredAggregationQuery:{structuredQuery:{from:BULS},aggregations:[{alias:'n',count:{}}]}});total=+r[0].result.aggregateFields.n.integerValue}catch{}}
 /* 관리자 화면의 미리보기: 같은 주소의 바깥 창이 보낸 주보만 받습니다 */
 let shown=false;
-addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||parent===window||e.data?.type!=='preview')return;const{b,pages}=e.data;if(!okDate(b?.date))return;shown=true;bulletins=[b];pages.forEach((p,n)=>{if(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p))pageCache.set(`${b.date}/pages/${b.ver}-${n}`,Promise.resolve(p))});render(true)});
+addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||parent===window||e.data?.type!=='preview')return;const{b,pages}=e.data;if(!okDate(b?.date))return;shown=true;bulletins=[b];more=false;pages.forEach((p,n)=>{if(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p))pageCache.set(`${b.date}/pages/${b.ver}-${n}`,Promise.resolve(p))});render(true)});
 async function syncChurch(){
-  const [b,i]=await Promise.allSettled([fsGet('bulletins','&orderBy=date%20desc&pageSize=60'),fsGet('site/info')]);
+  const [b,i]=await Promise.allSettled([newest(),fsGet('site/info')]);
   if(shown)return;
-  if(b.status==='fulfilled'){bulletins=(b.value?.documents||[]).map(doc).filter(x=>okDate(x.date));bulErr=false}else bulErr=true;
+  if(b.status==='fulfilled'){[bulletins,more]=b.value;bulErr=pullErr=counted=false;near.clear();for(const d of old.keys())if(!old.get(d)||!onBul(d))old.delete(d)}else bulErr=true;
   if(i.status==='fulfilled'&&i.value?.fields){const x=doc(i.value);for(const k of['services','groups'])if(Array.isArray(x[k])&&x[k].length)D[k]=x[k];posted=x.sermons&&typeof x.sermons==='object'&&!Array.isArray(x.sermons)?x.sermons:{};mix()}
   if(['home','bulletin','worship','groups'].includes(route()[0]))render(true);
 }
 /* 주보 그림은 문서 하나에 한 쪽씩 있습니다 */
 function pageOf(b,n){const k=`${b.date}/pages/${b.ver}-${n}`;if(!pageCache.has(k)){const p=fsGet('bulletins/'+k).then(r=>{const s=r&&doc(r).data;if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s||''))throw 0;return s});p.catch(()=>pageCache.delete(k));pageCache.set(k,p)}return pageCache.get(k)}
 const leaf=(b,n)=>`<button class="bul-cover" data-page="${n}" data-day="${b.date}" aria-label="주보 ${n+1}쪽 크게 보기"></button>`;
-function loadLeaves(){$$('[data-page]',view).forEach(el=>{const b=bulletins?.find(x=>x.date===el.dataset.day);if(!b||el.dataset.ok)return;el.dataset.ok=1;pageOf(b,+el.dataset.page).then(s=>{const i=new Image();i.alt=`${dS(b.date)} 주보 ${+el.dataset.page+1}쪽`;i.src=s;el.replaceChildren(i)},()=>{el.innerHTML='<span class="sub d-block p-3">그림을 불러오지 못했습니다</span>'})})}
+function loadLeaves(){$$('[data-page]',view).forEach(el=>{const b=bulOf(el.dataset.day);if(!b||el.dataset.ok)return;el.dataset.ok=1;pageOf(b,+el.dataset.page).then(s=>{const i=new Image();i.alt=`${dS(b.date)} 주보 ${+el.dataset.page+1}쪽`;i.src=s;el.replaceChildren(i)},()=>{el.innerHTML='<span class="sub d-block p-3">그림을 불러오지 못했습니다</span>'})})}
 /* 크게 보기 */
-document.addEventListener('click',async e=>{const el=e.target.closest('[data-page]');if(!el)return;const b=bulletins?.find(x=>x.date===el.dataset.day);if(!b)return;
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-page]');if(!el)return;const b=bulOf(el.dataset.day);if(!b)return;
   let n=+el.dataset.page,z=1;const v=document.createElement('div');v.className='viewer';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label','주보 크게 보기');
   v.innerHTML=`<div class="viewer-bar"><b class="me-auto"></b><button class="icon-btn" data-v="prev" aria-label="앞쪽">${ic('chevron-left')}</button><button class="icon-btn" data-v="next" aria-label="다음 쪽">${ic('chevron-right')}</button><button class="icon-btn" data-v="out" aria-label="작게">${ic('zoom-out')}</button><button class="icon-btn" data-v="in" aria-label="크게">${ic('zoom-in')}</button><button class="icon-btn" data-v="x" aria-label="닫기">${ic('x-lg')}</button></div><div class="viewer-in"><img alt=""></div>`;
   document.body.append(v);const img=$('img',v),box=$('.viewer-in',v);
@@ -989,20 +1008,23 @@ function drawScripture(){const el=$('#scr',view);if(!el)return;const s=sermonOf(
 let boardN=10;
 P.bulletin=d=>{
   if(!d)return board();
-  const b=bulletins?.find(x=>x.date===d);
-  if(!b)return{title:'주보',html:`<div class="page"><h1 tabindex="-1">주보</h1>${bulState('이 주의 주보가 없습니다')}<p class="mt-3"><a class="btn btn-sub" href="#/bulletin">목록</a></p></div>`};
-  const w=weekWords(b),[main,...side]=orders(b),i=bulletins.indexOf(b),newer=bulletins[i-1],older=bulletins[i+1];
+  const b=bulOf(d);
+  if(!b){const x=okDate(d)&&!shown?old.get(d):null,wait=!bulletins&&!bulErr;return{title:'주보',html:`<div class="page"><h1 tabindex="-1">주보</h1>${bulState('이 주의 주보가 없습니다',x===null?'none':x===false&&!busy.has(d)?'err':'load')}<p class="mt-3"><a class="btn btn-sub" href="#/bulletin">목록</a></p></div>`,init(){if(x===undefined&&!wait)pick(d);bulAgain()}}}
+  const w=weekWords(b),[main,...side]=orders(b),i=bulletins?bulletins.indexOf(b):-1,{newer,older}=i<0?near.get(d)||{}:{newer:bulletins[i-1],older:bulletins[i+1]};
   return{title:'주보',html:`<div class="page"><h1 tabindex="-1">${dS(b.date)} 주보</h1><p class="lead">${thisWeek(b)?'<em class="now-b">이번 주</em> ':''}${b.date.slice(0,4)}년 ${dS(b.date)}부터 ${dS(addD(b.date,6))}까지</p>
   ${main?ordHtml(main,b):''}${side.length?`<div class="ord-side">${side.map(o=>ordHtml(o,b)).join('')}</div>`:''}
   ${b.news?.length?`<h2>교회 소식</h2>${newsHtml(b)}`:''}
   ${w.length?`<h2>이 주의 말씀</h2>${w.map(sRow).join('')}`:''}
   ${meetHtml(b)}${acctHtml(b)}
   ${b.count?`<h2>주보 원본</h2><p class="sub mb-3">누르면 크게 볼 수 있습니다.</p><div class="leaf-grid">${Array.from({length:b.count},(_,n)=>leaf(b,n)).join('')}</div>`:''}
-  <nav class="bd-nav" aria-label="다른 주보">${older?`<a class="btn btn-sub" href="#/bulletin/${older.date}">${ic('chevron-left')}이전 주</a>`:'<span></span>'}<a class="btn btn-main" href="#/bulletin">목록</a>${newer?`<a class="btn btn-sub" href="#/bulletin/${newer.date}">다음 주${ic('chevron-right')}</a>`:'<span></span>'}</nav></div>`,init:loadLeaves};
+  <nav class="bd-nav" aria-label="다른 주보">${older?`<a class="btn btn-sub" href="#/bulletin/${older.date}">${ic('chevron-left')}이전 주</a>`:'<span></span>'}<a class="btn btn-main" href="#/bulletin">목록</a>${newer?`<a class="btn btn-sub" href="#/bulletin/${newer.date}">다음 주${ic('chevron-right')}</a>`:'<span></span>'}</nav></div>`,init(){loadLeaves();if(i<0)sides(d);else if(!older&&more&&!pullErr)pull(FIRST)?.then(()=>{if(!pullErr&&onBul(d))redraw()})}};
 };
-const bulState=t=>!bulletins&&!bulErr?'<div class="skl" role="status" aria-label="주보를 불러오는 중입니다"><i></i><i></i><i></i><i></i></div>':`<div class="empty mt-3"><h3>${bulletins?t:bulErr?'주보를 불러오지 못했습니다':'주보를 불러오는 중입니다'}</h3><p class="sub">${bulletins?'새 주보가 올라오면 이곳에서 바로 볼 수 있습니다.':bulErr?'인터넷 연결을 확인하고 다시 열어 주세요.':'잠시만 기다려 주세요.'}</p></div>`;
+const bulState=(t,s=bulletins?'none':bulErr?'err':'load')=>s==='load'?'<div class="skl" role="status" aria-label="주보를 불러오는 중입니다"><i></i><i></i><i></i><i></i></div>':`<div class="empty mt-3"><h3>${s==='none'?t:'주보를 불러오지 못했습니다'}</h3><p class="sub">${s==='none'?'새 주보가 올라오면 이곳에서 바로 볼 수 있습니다.':'인터넷 연결을 확인하고 다시 불러와 주세요.'}</p>${s==='err'?'<button class="btn btn-sub" id="bulAgain">다시 불러오기</button>':''}</div>`;
+const bulAgain=()=>$('#bulAgain',view)?.addEventListener('click',()=>{const d=route()[1];if(d)old.delete(d);if(!bulletins){bulErr=false;syncChurch()}render(true)});
 /* 게시판: 한 주에 한 줄 */
-const board=()=>{const l=bulletins||[];return{title:'주보',html:`<div class="page"><h1 tabindex="-1">주보</h1><p class="lead">한 주의 예배 순서와 교회 소식입니다.</p>${l.length?`<div class="bd"><div class="bd-h" aria-hidden="true"><span>번호</span><span>제목</span><span>주일 설교</span><span>날짜</span></div><ol>${l.slice(0,boardN).map((b,i)=>`<li><a href="#/bulletin/${b.date}"><span class="no">${l.length-i}</span><b>${dS(b.date)} 주보${thisWeek(b)?' <em class="now-b">이번 주</em>':''}</b><span class="se">${esc(sermonIn(b))}</span><time datetime="${b.date}">${b.date.replaceAll('-','.')}</time></a></li>`).join('')}</ol></div>${l.length>boardN?'<button class="btn btn-sub w-100 mt-3" id="bdMore">더 보기</button>':''}`:bulState('주보를 준비하고 있습니다')}</div>`,init(){$('#bdMore')?.addEventListener('click',()=>{boardN+=20;render(true)})}}};
+const board=()=>{const l=bulletins||[],n=more?total:l.length,lack=more&&l.length<Math.min(boardN,total||boardN),wait=lack&&!pullErr;return{title:'주보',html:`<div class="page"><h1 tabindex="-1">주보</h1><p class="lead">한 주의 예배 순서와 교회 소식입니다.</p>${l.length?`<div class="bd"><div class="bd-h" aria-hidden="true"><span>번호</span><span>제목</span><span>주일 설교</span><span>날짜</span></div><ol>${l.slice(0,boardN).map((b,i)=>`<li><a href="#/bulletin/${b.date}"><span class="no">${n?n-i:''}</span><b>${dS(b.date)} 주보${thisWeek(b)?' <em class="now-b">이번 주</em>':''}</b><span class="se">${esc(sermonIn(b))}</span><time datetime="${b.date}">${b.date.replaceAll('-','.')}</time></a></li>`).join('')}</ol></div>${l.length>boardN||more&&(n==null||n>boardN||lack)?`<button class="btn btn-sub w-100 mt-3" id="bdMore"${wait?' disabled':''}>${wait?'지난 주보를 불러오는 중입니다':'더 보기'}</button>`:''}`:bulState('주보를 준비하고 있습니다')}</div>`,init(){bulAgain();
+  $('#bdMore')?.addEventListener('click',()=>{if(lack)pullErr=false;else boardN+=20;render(true)});
+  if(wait||more&&!counted)Promise.all([wait&&pull(boardN-l.length),countAll()]).then(()=>{if(!onBul(''))return;if(wait&&pullErr)toast('지난 주보를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.');redraw()})}}};
 
 P.groups=()=>({title:'부서 안내',html:`<div class="page"><h1 tabindex="-1">부서 안내</h1><p class="lead">유아부터 어르신까지 부서별로 예배하고 모입니다.</p><ul class="grp">${D.groups.map(gHtml).join('')}</ul>
   <h2>교회학교</h2><ul class="rows">${[['유치부','5세부터 7세까지입니다. 아이들 눈높이에 맞춰 함께 만들며 하나님을 알아갑니다.'],['유초등부','찬양과 율동, 공과 교육으로 예배하고, 매주 큐티지로 가정예배를 돕습니다.'],['청소년부','예수 그리스도의 사랑받는 제자로 자라도록 돕습니다.'],['청년대학부','강한 영성과 탁월한 지성으로 세상 속에서 신앙을 실천합니다.']].map(x=>`<li class="py-3"><h3>${x[0]}</h3><p class="sub">${x[1]}</p></li>`).join('')}</ul>

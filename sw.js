@@ -45,6 +45,8 @@ async function stored(req) {
 
 self.addEventListener('fetch', e => {
   const req = e.request;
+  /* 지난 주보를 찾는 질문: 한 번 본 답은 인터넷이 없어도 다시 보여 줍니다 */
+  if (req.method === 'POST' && /^https:\/\/firestore\.googleapis\.com\/.*\/documents:run(Aggregation)?Query\?/.test(req.url) && !req.headers.has('authorization')) { const q = req.clone().text(); e.respondWith(q.then(t => fresh(req, `${req.url}&q=${encodeURIComponent(t)}`, 6000))); return; }
   if (req.method !== 'GET' || req.headers.has('range')) return;
   const u = new URL(req.url), here = new URL(self.registration.scope);
   if (req.mode === 'navigate') { if (u.pathname === here.pathname || u.pathname === here.pathname + 'index.html') e.respondWith(fresh(req, './', 4000)); return; }
