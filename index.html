@@ -140,14 +140,19 @@ p{margin:0} .sub{color:var(--sub)} .small{font-size:.875rem}
 .dawn-b{margin-top:auto;display:flex;gap:2cqw;font-size:5.4cqw;font-weight:700;width:100%}
 .dawn-b span{padding:.6cqw 2.8cqw;border-radius:99px;white-space:nowrap;background:rgba(243,220,164,.94);color:#1c2a5e}
 .dawn-b span+span{background:rgba(16,24,58,.7);color:#fff}
-/* 음성 재생기 */
-.player{background:var(--soft);border-radius:var(--r-box);padding:.875rem 1rem;margin-bottom:1.25rem}
-.player .ctl{display:flex;align-items:center;justify-content:space-between;gap:.25rem}
-.player .ctl button{min-width:3.25rem;height:3.25rem;border:0;background:none;color:var(--ink);border-radius:var(--r-ctl);font-weight:700;font-size:.9375rem;white-space:nowrap}
-.player .ctl .pp{width:3.75rem;height:3.75rem;border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:1.75rem;display:grid;place-items:center}
-.player input{width:100%;height:2rem;accent-color:var(--brand);display:block;touch-action:none}
-.player .tm{display:flex;justify-content:space-between;font-size:.8125rem;color:var(--sub);font-variant-numeric:tabular-nums}
-.mini{flex:none;display:flex;align-items:center;gap:.25rem;background:var(--navy-deep);color:#fff;padding:.25rem .5rem .25rem 1rem;z-index:5}
+/* 음성 재생기: 큐티노트 ver2의 모양과 색 */
+.player{--qn:#213266;--ql:#c9d2e4;--qm:#5b6072;display:grid;grid-template:"pp seek tm" "jp jp rt" / auto 1fr auto;gap:.5rem .75rem;align-items:center;margin-bottom:1.5rem}
+.player .pp{grid-area:pp;width:3.25rem;height:3.25rem;border:0;border-radius:50%;background:var(--qn);color:#fff;font-size:1.625rem;display:grid;place-items:center;transition:transform .12s var(--ease)}
+.player .pp:active{transform:scale(.94)}.player .pp .bi-play-fill{translate:.08em 0}
+.player input{grid-area:seek;width:100%;min-width:0;height:2.75rem;margin:0;accent-color:var(--qn);display:block;touch-action:none}
+.player output{grid-area:tm;font-size:.8125rem;color:var(--qm);font-variant-numeric:tabular-nums;white-space:nowrap}
+.player .jp{grid-area:jp;display:flex;gap:.375rem}
+.player .jb,.player select{border:1px solid var(--ql);background:#fff;color:var(--qn);border-radius:99px;height:2.75rem;min-width:3.25rem;padding:0 .875rem;font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.player .jb:active,.player .jb[aria-expanded=true]{background:#e6ebf6}
+.player select{grid-area:rt;padding:0 .625rem}
+.player .more{grid-column:1/-1;display:flex;gap:.375rem;flex-wrap:wrap}
+@media(min-width:640px){.player{grid-template:"pp jp seek tm rt" / auto auto 1fr auto auto}}
+.mini{flex:none;display:flex;align-items:center;gap:.25rem;background:linear-gradient(140deg,#273a71,#192752);color:#fff;padding:.25rem .5rem .25rem 1rem;z-index:5}
 .mini a{flex:1;min-width:0;color:#fff;text-decoration:none;padding:.375rem 0;line-height:1.3}
 .mini b,.mini span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mini span{font-size:.8125rem;opacity:.8}
 .mini .icon-btn{color:#fff}.mini .icon-btn:active{background:rgba(255,255,255,.14)}
@@ -731,15 +736,26 @@ const tKo=t=>{let[h,m]=t.split(':').map(Number);return `${h<12?'오전':'오후'
 const campus=id=>D.campuses.find(c=>c.id===id);
 
 /* ===== 설교 ===== */
-let sermons=D.sermons.slice();const scripture=new Map();
+let base=D.sermons.slice(),posted={},sermons=base;const scripture=new Map();
+const PASTOR='임헌규 담임목사';
 const okId=v=>/^[\w-]{11}$/.test(v||'')?v:undefined, okDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
 const qid=q=>/^[\w-]{3,40}$/.test(q||'')?q:undefined;
-const okAudio=u=>/^https:\/\/[\w.-]+\/[^\s"'<>]+\.(m4a|mp3)$/i.test(u||'')?u:undefined;
+const okAudio=u=>/^https:\/\/[\w.-]+\/[^\s"'<>]+\.(m4a|mp3|aac|wav|mp4)$/i.test(u||'')?u:undefined;
+/* 관리자 화면에서 올린 설교(site/info의 sermons)를 날짜마다 얹습니다. 같은 날짜면 관리자가 올린 것이 먼저입니다 */
+function mix(){
+  const d0=route(),was=d0[0]==='word'&&d0[1]?JSON.stringify(sermonOf(d0[1])||null):'',m=new Map(base.map(s=>[s.d,s]));
+  for(const[d,x]of Object.entries(posted)){if(!okDate(d)||!x||typeof x!=='object')continue;const v=okId(x.v),a=v?undefined:okAudio(x.a),o=m.get(d);if(!v&&!a)continue;
+    const str=(k,n)=>typeof x[k]==='string'&&x[k].trim()?x[k].trim().slice(0,n):'';
+    m.set(d,{d,t:str('t',80)||o?.t||'설교',r:str('r',60)||o?.r||'',s:str('s',20)||o?.s||WD[wd(d)].slice(0,2)+'예배',v,a,p:str('p',30),n:x.n>0?+x.n:undefined,...(o?.q&&{q:o.q}),...(v&&o?.v===v&&o.f&&{f:o.f})})}
+  sermons=[...m.values()].sort((x,y)=>y.d.localeCompare(x.d));
+  const[p,d]=route();if(p==='home'||p==='bulletin'||p==='word'&&!d)render(true);
+  else if(p==='word'&&JSON.stringify(sermonOf(d)||null)!==was&&!$('#vid iframe',view))render(true);
+}
 /* 외부 데이터(선택): 말씀 암송과 큐티노트의 공개 목록을 읽어 새 설교를 더합니다. 실패하면 내장 목록을 씁니다. */
 async function syncSermons(){
   const j=u=>fetch(u,{signal:AbortSignal.timeout?.(8000)}).then(r=>r.ok?r.json():Promise.reject());
   const [a,b]=await Promise.allSettled([j(D.feeds.verses),j(D.feeds.sermons).catch(()=>j(D.feeds.backup))]);
-  const m=new Map(sermons.map(s=>[s.d,{...s}])),clean=t=>String(t||'').replace(/\s+[ivx]+\s*(?=\(\d+\)$)/i,'').trim().slice(0,80);
+  const m=new Map(base.map(s=>[s.d,{...s}])),clean=t=>String(t||'').replace(/\s+[ivx]+\s*(?=\(\d+\)$)/i,'').trim().slice(0,80);
   let n=0;
   if(a.status==='fulfilled')for(const x of a.value?.items||[]){
     if(!okDate(x.date))continue;
@@ -756,13 +772,13 @@ async function syncSermons(){
       if(JSON.stringify(n2)!==JSON.stringify(o)){m.set(x.date,n2);n++}}
     else{m.set(x.date,{d:x.date,t:clean(x.title),r:String(x.passage||'').slice(0,60),s:['주일','월요','화요','수요','목요','금요','토요'][wd(x.date)]+'예배',v,a,q:qid(x.videoId)});n++}
   }
-  if(n){sermons=[...m.values()].sort((x,y)=>y.d.localeCompare(x.d));const p=route()[0];if(p==='home'||p==='bulletin'||p==='word'&&!route()[1])render(true)}
+  if(n){base=[...m.values()];mix()}
   drawScripture();
 }
 const isPast=s=>s.v||s.a||s.d<iso(kst());
 const past=()=>sermons.filter(isPast);
 const sermonOf=d=>sermons.find(s=>s.d===d);
-const dawn=s=>`<span class="dawn" aria-hidden="true"><span class="dawn-in"><span class="dawn-svc">${ic('mic-fill')} ${esc(s.s)}</span><span class="dawn-t ${s.t.length>8?'long':''}">${esc(s.t).replace(/\((?=\d+\)$)/,'\u2060(')}</span><span class="dawn-r">${esc(s.r)}</span><span class="dawn-b"><span>임헌규 담임목사</span><span>${+s.d.slice(5,7)}.${+s.d.slice(8)}</span></span></span></span>`;
+const dawn=s=>`<span class="dawn" aria-hidden="true"><span class="dawn-in"><span class="dawn-svc">${ic('mic-fill')} ${esc(s.s)}</span><span class="dawn-t ${s.t.length>8?'long':''}">${esc(s.t).replace(/\((?=\d+\)$)/,'\u2060(')}</span><span class="dawn-r">${esc(s.r)}</span><span class="dawn-b"><span>${esc(s.p||PASTOR)}</span><span>${+s.d.slice(5,7)}.${+s.d.slice(8)}</span></span></span></span>`;
 const face=(s,q='mq')=>s.v?`<img src="https://i.ytimg.com/vi/${s.v}/${q}default.jpg" alt="" loading="lazy" data-yt="${s.d}">`:isPast(s)?dawn(s):`<span class="audio-face">${ic('calendar3')}예정</span>`;
 /* 영상 그림을 못 받으면(오프라인 등) 새벽 하늘 그림으로 바꿉니다 */
 document.addEventListener('error',e=>{const d=e.target.dataset?.yt,s=d&&sermonOf(d);if(s)e.target.outerHTML=dawn(s)},true);
@@ -770,14 +786,14 @@ const sRow=s=>`<a class="srow" href="#/word/${s.d}"><span class="thumb">${face(s
 
 /* ===== 음성 설교 재생: 다른 화면으로 가도 이어집니다 ===== */
 const au=new Audio();au.preload='none';
-const RATES=[1,1.25,1.5,.8],AKEY='sejongworld.listen';let cur=null,rate=1,heard={};
+const RATES=[.75,1,1.25,1.5,2],AKEY='sejongworld.listen',lens=new Map();let cur=null,rate=1,heard={};
 try{heard=JSON.parse(localStorage.getItem(AKEY)||'{}')||{}}catch{}
 const mmss=t=>{t=Math.max(0,Math.floor(t||0));const h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=String(t%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${s}`:`${m}:${s}`};
 const keepPos=()=>{if(!cur||!au.currentTime)return;heard[cur.d]=au.ended||au.duration-au.currentTime<20?0:Math.floor(au.currentTime);try{localStorage.setItem(AKEY,JSON.stringify(heard))}catch{}};
 function listen(s){
   if(cur?.d!==s.d){keepPos();cur=s;au.src=s.a;const p=heard[s.d];if(p)au.addEventListener('loadedmetadata',()=>{au.currentTime=p},{once:true});
-    if('mediaSession'in navigator&&window.MediaMetadata){const M=navigator.mediaSession;M.metadata=new MediaMetadata({title:s.t,artist:'세종월드교회',album:s.s,artwork:[{src:new URL('icons/icon-512.png',location.href.split('#')[0]).href,sizes:'512x512',type:'image/png'}]});
-      for(const[k,f]of[['play',()=>au.play()],['pause',()=>au.pause()],['seekbackward',()=>skip(-15)],['seekforward',()=>skip(30)]])try{M.setActionHandler(k,f)}catch{}}}
+    if('mediaSession'in navigator&&window.MediaMetadata){const M=navigator.mediaSession;M.metadata=new MediaMetadata({title:s.t,artist:`${s.p||PASTOR}, 세종월드교회`,album:s.s,artwork:[{src:new URL('icons/icon-512.png',location.href.split('#')[0]).href,sizes:'512x512',type:'image/png'}]});
+      for(const[k,f]of[['play',()=>au.play()],['pause',()=>au.pause()],['seekbackward',()=>skip(-10)],['seekforward',()=>skip(10)]])try{M.setActionHandler(k,f)}catch{}}}
   if(au.paused){au.playbackRate=au.defaultPlaybackRate=rate;au.play().catch(e=>{if(e.name!=='AbortError')toast(navigator.onLine?'재생하지 못했습니다. 잠시 뒤 다시 눌러 주세요.':'인터넷에 연결한 뒤 다시 눌러 주세요')})}else au.pause();
   drawAudio();
 }
@@ -790,18 +806,27 @@ function drawAudio(){
     const b=$('[data-a=pp]',mini);if(b.dataset.on!==String(on)){b.dataset.on=on;b.innerHTML=ic(on?'pause-fill':'play-fill');b.setAttribute('aria-label',on?'잠시 멈춤':'재생')}}
   const p=$('.player',view);if(!p)return;
   const b=$('.pp',p),o=!!(mine&&on);if(b.dataset.on!==String(o)){b.dataset.on=o;b.innerHTML=ic(o?'pause-fill':'play-fill');b.setAttribute('aria-label',o?'잠시 멈춤':'재생')}
-  const r=$('input',p),t=mine?au.currentTime||0:heard[here]||0,len=mine&&isFinite(au.duration)?au.duration:0;
-  r.disabled=!len;r.max=len||1;if(document.activeElement!==r||!r.dataset.drag)r.value=len?t:0;r.setAttribute('aria-valuetext',mmss(t));
-  $('[data-t=now]',p).textContent=mmss(t);$('[data-t=len]',p).textContent=len?mmss(len):t?'이어서 듣기':'';
-  $('[data-a=rate]',p).textContent=rate+'배';
+  if(mine&&isFinite(au.duration)&&au.duration>0)lens.set(here,au.duration);
+  const r=$('input',p),len=lens.get(here)||0,t=mine?au.currentTime||0:Math.min(heard[here]||0,len||1/0),drag=r.dataset.drag;
+  r.disabled=!len;r.max=Math.floor(len)||1;if(!drag)r.value=len?t:0;const now=drag?+r.value:t;r.setAttribute('aria-valuetext',mmss(now));
+  $('output',p).textContent=`${mmss(now)} / ${len?mmss(len):'--:--'}`;
+  $('select',p).value=rate;
 }
 for(const t of['play','pause','timeupdate','loadedmetadata','ended'])au.addEventListener(t,drawAudio);
 au.addEventListener('pause',keepPos);let lastKeep=0;au.addEventListener('timeupdate',()=>{if(Date.now()-lastKeep>5e3){lastKeep=Date.now();keepPos()}});
 $('#mini').onclick=e=>{const k=e.target.closest('[data-a]')?.dataset.a;if(k==='pp')listen(cur);else if(k==='x')stopAudio()};
-const playerHtml=`<div class="player"><input type="range" min="0" max="1" step="1" value="0" aria-label="재생 위치" disabled><div class="tm"><span data-t="now">0:00</span><span data-t="len"></span></div><div class="ctl"><button data-a="rate" aria-label="재생 속도 바꾸기"></button><button data-a="b" aria-label="15초 뒤로">15초 전</button><button class="pp" data-a="pp"></button><button data-a="f" aria-label="30초 앞으로">30초 뒤</button></div></div>`;
+const jump=(n,l)=>`<button class="jb" data-j="${n}" aria-label="${Math.abs(n)}초 ${n<0?'전':'후'}">${l}</button>`;
+const playerHtml=`<div class="player" role="group" aria-label="음성 설교 재생기"><button class="pp" data-a="pp"></button><div class="jp">${jump(-10,'↶10')}${jump(10,'10↷')}<button class="jb" data-a="more" aria-expanded="false" aria-controls="jmore" aria-label="30초, 60초 이동">도구</button></div><input type="range" min="0" max="1" step="1" value="0" aria-label="재생 위치" disabled><output>0:00 / --:--</output><select aria-label="재생 속도">${RATES.map(x=>`<option value="${x}">${x}×</option>`).join('')}</select><div class="more" id="jmore" hidden>${jump(-30,'↶ 30초')}${jump(-60,'↶ 60초')}${jump(30,'30초 ↷')}${jump(60,'60초 ↷')}</div></div>`;
+/* 재생하기 전에도 전체 길이를 보여 주고 위치를 고를 수 있게 합니다 */
+function learnLen(s){if(s.n&&!lens.has(s.d))lens.set(s.d,s.n);if(lens.has(s.d)||!navigator.onLine)return;const x=new Audio();x.preload='metadata';x.onloadedmetadata=()=>{if(isFinite(x.duration))lens.set(s.d,x.duration);x.removeAttribute('src');drawAudio()};x.src=s.a}
 function initPlayer(s){const p=$('.player',view);if(!p)return;
-  p.onclick=e=>{const k=e.target.closest('[data-a]')?.dataset.a,mine=cur?.d===s.d;if(k==='pp')listen(s);else if(k==='rate'){rate=RATES[(RATES.indexOf(rate)+1)%RATES.length];au.playbackRate=rate;drawAudio()}else if(k==='b'&&mine)skip(-15);else if(k==='f'&&mine)skip(30);};
-  const r=$('input',p);r.oninput=()=>{r.dataset.drag=1;$('[data-t=now]',p).textContent=mmss(r.value)};r.onchange=()=>{delete r.dataset.drag;if(cur?.d===s.d)au.currentTime=+r.value};drawAudio()}
+  const seek=t=>{if(cur?.d===s.d)au.currentTime=t;else{heard[s.d]=Math.max(0,Math.floor(t));try{localStorage.setItem(AKEY,JSON.stringify(heard))}catch{}}drawAudio()};
+  p.onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.j;
+    if(b.dataset.a==='pp')listen(s);
+    else if(b.dataset.a==='more'){const m=$('#jmore');m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)}
+    else if(n){const len=lens.get(s.d);if(len)seek(Math.min(len,Math.max(0,(cur?.d===s.d?au.currentTime:heard[s.d]||0)+n)))}};
+  $('select',p).onchange=e=>{rate=+e.target.value;au.playbackRate=au.defaultPlaybackRate=rate};
+  const r=$('input',p);r.oninput=()=>{r.dataset.drag=1;drawAudio()};r.onchange=()=>{delete r.dataset.drag;seek(+r.value)};learnLen(s);drawAudio()}
 
 /* ===== 관리자가 올린 내용: Firebase(Firestore)에서 읽기만 합니다 ===== */
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&sessionStorage.emu;
@@ -817,7 +842,7 @@ async function syncChurch(){
   const [b,i]=await Promise.allSettled([fsGet('bulletins','&orderBy=date%20desc&pageSize=60'),fsGet('site/info')]);
   if(shown)return;
   if(b.status==='fulfilled'){bulletins=(b.value?.documents||[]).map(doc).filter(x=>okDate(x.date));bulErr=false}else bulErr=true;
-  if(i.status==='fulfilled'&&i.value?.fields){const x=doc(i.value);for(const k of['services','groups'])if(Array.isArray(x[k])&&x[k].length)D[k]=x[k]}
+  if(i.status==='fulfilled'&&i.value?.fields){const x=doc(i.value);for(const k of['services','groups'])if(Array.isArray(x[k])&&x[k].length)D[k]=x[k];posted=x.sermons&&typeof x.sermons==='object'&&!Array.isArray(x.sermons)?x.sermons:{};mix()}
   if(['home','bulletin','worship','groups'].includes(route()[0]))render(true);
 }
 /* 주보 그림은 문서 하나에 한 쪽씩 있습니다 */
@@ -921,7 +946,7 @@ P.word=d=>{
 function sermonPage(d){
   const s=sermonOf(d);if(!s)return P.none();
   return{title:'설교',html:`<div class="page"><div class="thumb mb-3" id="vid">${s.v?`<button class="thumb" id="playV" aria-label="${esc(s.t)} 영상 재생"><img src="https://i.ytimg.com/vi/${s.v}/hqdefault.jpg" alt=""><span class="play">${ic('play-fill')}</span></button>`:face(s)}</div>${s.a&&!s.v?playerHtml:''}
-  <h1 tabindex="-1">${esc(s.t)}</h1><p class="lead">${esc(s.r)}<br>${dS(s.d)} ${esc(s.s)}, 임헌규 담임목사</p>
+  <h1 tabindex="-1">${esc(s.t)}</h1><p class="lead">${esc(s.r)}<br>${dS(s.d)} ${esc(s.s)}, ${esc(s.p||PASTOR)}</p>
   <button class="btn btn-sub" id="share">${ic('share')}공유하기</button>
   <div id="scr"></div>
   <ul class="rows mt-4">${s.v?rowA('https://www.youtube.com/watch?v='+s.v,'youtube','유튜브에서 보기','',1):''}${okId(s.f)?rowA('https://www.youtube.com/watch?v='+s.f,'collection-play','예배 전체 영상 보기','',1):''}${isPast(s)?rowA(D.qtnote+(s.q?'#/sermon/'+encodeURIComponent(s.q):''),'journal-text','큐티노트에서 말씀 보며 큐티 쓰기','',1):''}</ul></div>`,
@@ -1051,7 +1076,7 @@ async function copy(t){try{await navigator.clipboard.writeText(t);toast('복사�
 async function share(title,url,text){if(navigator.share){try{await navigator.share({title,...(url&&{url}),...(text&&{text})})}catch(e){if(e.name!=='AbortError')copy(text||url)}}else copy(text||url)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copy(b.dataset.copy)});
 /* 글자를 입력할 때는 하단 메뉴가 키보드 위로 올라오지 않게 숨깁니다 */
-const typing=e=>e.target.matches?.('input:not([type=file]),textarea');
+const typing=e=>e.target.matches?.('input:not([type=file],[type=range]),textarea');
 document.addEventListener('focusin',e=>{if(typing(e)&&matchMedia('(pointer:coarse)').matches)document.body.classList.add('kb')});
 document.addEventListener('focusout',e=>{if(typing(e))document.body.classList.remove('kb')});
 addEventListener('pagehide',()=>keepPos());

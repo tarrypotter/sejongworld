@@ -1,5 +1,5 @@
 /* 관리자 앱: 화면 파일만 저장합니다. 로그인과 주보 자료(Firebase)는 여기서 저장하지 않습니다. */
-const CACHE = 'sejong-admin-v2';
+const CACHE = 'sejong-admin-v3';
 const SHELL = ['./', './read.js', './manifest.webmanifest', './icons/icon-32.png', './icons/icon-192.png', './icons/apple-touch-icon.png', '../index.html'];
 const FB = 'https://www.gstatic.com/firebasejs/', CDN = 'https://cdn.jsdelivr.net/';
 const LIBS = [

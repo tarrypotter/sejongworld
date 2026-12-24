@@ -132,6 +132,14 @@ main{max-width:46rem;margin:auto;padding:.5rem 1.25rem calc(var(--tab) + var(--s
 .ac{display:grid;grid-template-columns:7rem 1fr 9rem 2.25rem;gap:.375rem;margin-bottom:.625rem}.ac input{padding:.5rem .625rem;min-width:0;border-radius:.625rem;min-height:2.875rem}.ac [data-f=v]{font-variant-numeric:tabular-nums}.ac button{border:0;background:none;color:var(--sub);padding:0}
 @media(max-width:560px){.ac{grid-template-columns:6.5rem 1fr 2.25rem}.ac [data-f=by]{grid-row:2;grid-column:2}.ac button{grid-row:1;grid-column:3}}
 .chk,.or input.chk{background:#fff6dc;border-color:#e9c765}
+/* 설교 */
+.kick.two{grid-template-columns:1fr 1fr}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:.25rem;background:var(--soft);border-radius:99px;padding:.25rem;margin-top:1rem}
+.pick button{border:0;background:none;border-radius:99px;min-height:2.75rem;font-weight:700;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:.4rem}.pick [aria-pressed=true]{background:var(--g);color:#fff}
+.yt{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:1.25rem;margin-top:.75rem;background:var(--soft)}
+.clip{background:var(--soft);border-radius:1.25rem;padding:1rem 1.25rem;margin-top:.75rem}.clip b{display:block;overflow-wrap:anywhere}.clip audio{width:100%;margin-top:.75rem;display:block}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.list .row1 .th{width:5.5rem;aspect-ratio:16/9;border-radius:.625rem;overflow:hidden;flex:none;background:linear-gradient(140deg,#273a71,#192752);color:#f3dca4;display:grid;place-items:center;font-size:1.25rem;margin-right:.875rem}.list .row1 .th img{width:100%;height:100%;object-fit:cover}
 /* 예배 시간 */
 .tb{display:grid;grid-template-columns:8.5rem 10rem 1fr;gap:.5rem;align-items:center;padding:.625rem 0;border-bottom:1px solid var(--line)}
 @media(max-width:560px){.tb{grid-template-columns:9.75rem 1fr}.tb>b{grid-column:1/-1}}
@@ -242,6 +250,28 @@ dialog::backdrop{background:rgba(13,42,32,.55)}dialog p{color:var(--sub);margin:
     </form>
   </section>
 
+  <section id="t-word" hidden>
+    <h1 tabindex="-1">설교</h1><p class="sub mt-2 mb-0">큐티노트에 올린 설교는 홈페이지에 저절로 나옵니다. 큐티노트에 없는 설교만 여기서 올리면 됩니다.</p>
+    <h2 class="sec2">새 설교 올리기</h2>
+    <div class="kick two"><button data-talk="v"><i class="bi bi-youtube" aria-hidden="true"></i><span>유튜브<small>영상 주소 붙여넣기</small></span></button><button data-talk="a"><i class="bi bi-mic" aria-hidden="true"></i><span>음성<small>녹음 파일 고르기</small></span></button></div>
+    <h2 class="sec2">여기서 올린 설교</h2><ul class="list" id="talkList"><li class="sk"></li><li class="sk"></li></ul>
+  </section>
+
+  <section id="t-talk" hidden><form id="talkForm">
+    <h1 id="talkTitle" tabindex="-1">새 설교</h1>
+    <div class="pick" role="group" aria-label="설교 방식"><button type="button" data-kind="v"><i class="bi bi-youtube" aria-hidden="true"></i>유튜브</button><button type="button" data-kind="a"><i class="bi bi-mic" aria-hidden="true"></i>음성</button></div>
+    <div id="kv"><label class="form-label mt-4" for="tv">유튜브 주소</label><input class="form-control" id="tv" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="https://youtu.be/..."><img class="yt" id="tvImg" alt="유튜브 영상 그림" hidden></div>
+    <div id="ka"><label class="drop mt-4" id="taDrop"><i class="bi bi-mic fs-3" aria-hidden="true"></i><br><b>녹음 파일 고르기</b><br><span class="sub small">m4a, mp3, wav, aac 파일, 95MB까지</span><input type="file" id="taFile" accept="audio/*,.m4a,.mp3,.wav,.aac" class="visually-hidden"></label>
+      <p class="msg" id="taOff" hidden>파일 올리기는 아직 준비 중입니다. 지금은 아래에 음성 주소를 넣어 주세요.</p>
+      <div class="clip" id="taClip" hidden><b></b><span class="sub"></span><audio controls preload="metadata"></audio></div>
+      <details class="mt-3" id="taMore"><summary class="lnk d-inline-block">음성 주소로 넣기</summary><input class="form-control" id="ta" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="500" placeholder="https://로 시작하고 m4a나 mp3로 끝나는 주소" aria-label="음성 주소"></details></div>
+    <label class="form-label mt-4" for="td">예배 날짜</label><input class="form-control" type="date" id="td" required><p class="sub small mt-1 mb-0" id="tdHint"></p>
+    <label class="form-label mt-3" for="tt">설교 제목</label><input class="form-control" id="tt" maxlength="80" required>
+    <label class="form-label mt-3" for="tr">본문 말씀</label><input class="form-control" id="tr" maxlength="60" placeholder="마태복음 25:31-46">
+    <div class="duo mt-3"><div><label class="form-label" for="ts">예배 이름</label><input class="form-control" id="ts" maxlength="20" required></div><div><label class="form-label" for="tp">설교자</label><input class="form-control" id="tp" maxlength="30" required></div></div>
+    <div class="act"><div class="flex-wrap"><p class="msg w-100 mt-0" id="talkMsg" role="alert"></p><button class="btn btn-m flex-fill" id="saveTalk">홈페이지에 올리기</button></div></div>
+  </form></section>
+
   <form id="t-time" hidden>
     <h1 tabindex="-1">예배 시간</h1><p class="sub mt-2">평소 시간과 장소입니다. 한 주만 바뀔 때는 그 주 주보에 적으면 됩니다.</p><div id="svc"></div>
     <h2 class="sec2">부서 예배</h2><div id="gw"></div><h2 class="sec2">부서 모임</h2><div id="gm"></div>
@@ -262,7 +292,7 @@ dialog::backdrop{background:rgba(13,42,32,.55)}dialog p{color:var(--sub);margin:
     </ul>
   </section>
 </main>
-<nav class="nav3" aria-label="관리자 메뉴"><a href="#/" data-s="home"><i class="bi bi-file-text off" aria-hidden="true"></i><i class="bi bi-file-text-fill on" aria-hidden="true"></i>주보</a><a href="#/time" data-s="time"><i class="bi bi-clock off" aria-hidden="true"></i><i class="bi bi-clock-fill on" aria-hidden="true"></i>예배 시간</a><a href="#/set" data-s="set"><i class="bi bi-gear off" aria-hidden="true"></i><i class="bi bi-gear-fill on" aria-hidden="true"></i>설정</a></nav>
+<nav class="nav3" aria-label="관리자 메뉴"><a href="#/" data-s="home"><i class="bi bi-file-text off" aria-hidden="true"></i><i class="bi bi-file-text-fill on" aria-hidden="true"></i>주보</a><a href="#/word" data-s="word"><i class="bi bi-play-btn off" aria-hidden="true"></i><i class="bi bi-play-btn-fill on" aria-hidden="true"></i>설교</a><a href="#/time" data-s="time"><i class="bi bi-clock off" aria-hidden="true"></i><i class="bi bi-clock-fill on" aria-hidden="true"></i>예배 시간</a><a href="#/set" data-s="set"><i class="bi bi-gear off" aria-hidden="true"></i><i class="bi bi-gear-fill on" aria-hidden="true"></i>설정</a></nav>
 
 <div id="crop" class="full" hidden role="dialog" aria-modal="true" aria-label="사진 다듬기"><p class="mb-0 mt-3 text-center fw-bold fs-5">점 네 개를 주보의 모서리에 맞춰 주세요</p><div class="st"><canvas></canvas></div><div class="bar"><button type="button" class="btn btn-o" id="cropNo">건너뛰기</button><button type="button" class="btn btn-y" id="cropYes">다듬기</button></div></div>
 <div id="scan" class="full" hidden role="status"><div class="paper"></div><h2>주보를 읽고 있습니다</h2><p></p></div>
@@ -274,7 +304,7 @@ dialog::backdrop{background:rgba(13,42,32,.55)}dialog p{color:var(--sub);margin:
 import * as Read from './read.js';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js';
 import {getAuth,connectAuthEmulator,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js';
-import {getFirestore,connectFirestoreEmulator,doc,getDoc,getDocs,setDoc,deleteDoc,collection,query,orderBy,limit,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore-lite.js';
+import {getFirestore,connectFirestoreEmulator,doc,getDoc,getDocs,setDoc,updateDoc,deleteField,FieldPath,deleteDoc,collection,query,orderBy,limit,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore-lite.js';
 const app=initializeApp({apiKey:'AIzaSyCvBd9XHyWfGCFZcPPbpt4lvFnRh3it8Q4',authDomain:'sejongworld-church.firebaseapp.com',projectId:'sejongworld-church',appId:'1:632161463305:web:27c20481121a21be5a9cd8'});
 const auth=getAuth(app),db=getFirestore(app);
 if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&sessionStorage.emu){connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});connectFirestoreEmulator(db,'127.0.0.1',8180)}
@@ -289,15 +319,15 @@ const sure=(t,p,yes,bad)=>new Promise(r=>{const d=$('#ask');d.querySelector('h2'
 const idb=new Promise((r,j)=>{const q=indexedDB.open('sejong-admin',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)});idb.catch(()=>{});
 const kv=(f,...a)=>idb.then(d=>new Promise((r,j)=>{const q=d.transaction('kv',f==='get'?'readonly':'readwrite').objectStore('kv')[f](...a);q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)})).catch(()=>undefined);
 /* 화면: 주소 뒤 #로 나눠서 뒤로 가기가 됩니다 */
-const DEEP={home:0,time:0,set:0,edit:1};let cur=null;
+const DEEP={home:0,word:0,time:0,set:0,edit:1,talk:1};let cur=null;
 const scr=()=>{const h=location.hash.slice(2);return h in DEEP?h:'home'};
 const nav=h=>{const x=h==='home'?'#/':'#/'+h;if((location.hash||'#/')!==x)location.hash=x;else route()};
-function paint(n){cur=n;for(const x in DEEP)$('#t-'+x).hidden=x!==n;document.body.classList.toggle('editing',n==='edit');$$('.nav3 a').forEach(a=>a.dataset.s===n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  $('#brand').hidden=$('#site').hidden=n==='edit';$('#back').hidden=$('#topT').hidden=$('#saved').hidden=n!=='edit';if(n==='home')drawHome();if(n==='set')drawIns();if(n!=='edit')refShow(false);scrollTo({top:0,behavior:'instant'})}
+function paint(n){cur=n;const sub=DEEP[n]===1;for(const x in DEEP)$('#t-'+x).hidden=x!==n;document.body.classList.toggle('editing',sub);$$('.nav3 a').forEach(a=>a.dataset.s===n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('#brand').hidden=$('#site').hidden=sub;$('#back').hidden=$('#topT').hidden=!sub;$('#saved').hidden=n!=='edit';if(n==='home')drawHome();if(n==='word')drawTalks();if(n==='edit')title();if(n==='talk'){if(!talk)newTalk('v');talkHead()}else $('#taClip audio').pause();if(n==='set')drawIns();if(n!=='edit')refShow(false);scrollTo({top:0,behavior:'instant'})}
 function route(){const n=scr();if(n===cur)return;const old=cur;document.documentElement.dataset.dir=DEEP[n]>DEEP[old]?'in':DEEP[n]<DEEP[old]?'out':'side';
   const after=()=>{if(old)$('#t-'+n+' h1')?.focus({preventScroll:true})};if(old&&document.startViewTransition&&!calm.matches&&document.visibilityState==='visible'){const v=document.startViewTransition(()=>paint(n));v.updateCallbackDone.then(after,()=>{});v.ready.catch(()=>{});v.finished.catch(()=>{})}else{paint(n);after()}}
 addEventListener('hashchange',()=>{if(!$('#app').hidden){closePre();route()}});
-$('#back').onclick=()=>nav('home');
+$('#back').onclick=()=>nav(cur==='talk'?'word':'home');
 addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>4),{passive:true});
 const net=()=>{$('#net').hidden=navigator.onLine;$('#saveBul').disabled=!navigator.onLine||$('#auto').getAttribute('aria-busy')==='true'};addEventListener('online',()=>{net();if(auth.currentUser&&stale)start()});addEventListener('offline',net);
 $('#eye').onclick=()=>{const i=$('#upw'),on=i.type==='password';i.type=on?'text':'password';$('#eye').setAttribute('aria-pressed',on);$('#eye i').className='bi bi-eye'+(on?'-slash':'')};
@@ -324,7 +354,7 @@ $('#login').onsubmit=async e=>{e.preventDefault();const id=$('#uid').value.trim(
     if(pw===FIRST)localStorage[WEAK]='1';else delete localStorage[WEAK];$('#weak').hidden=pw!==FIRST;$('#upw').value='';
   }catch(x){ask=false;wrong(/invalid|user-not-found|wrong-password/.test(x.code)?'아이디나 비밀번호가 맞지 않습니다.':errKo(x))}
   b.disabled=false;b.textContent='로그인'};
-$('#out').onclick=async()=>{if(!await sure('로그아웃할까요?',dirty?'쓰던 주보도 이 기기에서 지워집니다.':'','로그아웃'))return;resetForm();await kv('delete','list');location.hash='#/';cur=null;await signOut(auth)};
+$('#out').onclick=async()=>{if(!await sure('로그아웃할까요?',dirty?'쓰던 주보도 이 기기에서 지워집니다.':'','로그아웃'))return;resetForm();talk=null;await kv('delete','list');location.hash='#/';cur=null;await signOut(auth)};
 const openPw=()=>{show('app');nav('set');$('#pwBox').open=true;setTimeout(()=>{$('#pwBox').scrollIntoView({block:'center'});$('#p0').focus({preventScroll:true})},350)};
 $('#nowBtn').onclick=$('#weakBtn').onclick=openPw;$('#laterBtn').onclick=()=>show('app');
 $('#t-pw').onsubmit=async e=>{e.preventDefault();const a=$('#p0').value,n=$('#p1').value,m=$('#pwMsg');m.textContent='';
@@ -462,7 +492,7 @@ $('#pasteGo').onclick=()=>{const out=[];for(const l of $('#paste').value.split('
 /* 빈 양식은 언제나 평소 예배와 장소로 시작합니다. 한 주만 바뀐 장소나 성탄절예배는 이어받지 않습니다 */
 const template=()=>BASE;
 let serm=new Map();
-async function loadSerm(){for(const u of['https://tarrypotter.github.io/QT/captions/index.json','https://qt-life-sermon-20261109.web.app/captions/index.json','https://tarrypotter.github.io/recite/verses.json'])try{const j=await(await fetch(u)).json();for(const x of(Array.isArray(j)?j:j.items||j.videos||j.sermons||[]))if(/^\d{4}-\d\d-\d\d$/.test(x.date)&&(!u.includes('recite')||!serm.has(x.date)))serm.set(x.date,{t:String(x.title||'').replace(/\s+[ivx]+\s*(?=\(\d+\)$)/i,''),r:String(x.passage||x.ref||'')})}catch(e){console.warn(e)}fillSerm()}
+async function loadSerm(){for(const u of['https://tarrypotter.github.io/QT/captions/index.json','https://qt-life-sermon-20261109.web.app/captions/index.json','https://tarrypotter.github.io/recite/verses.json'])try{const j=await(await fetch(u)).json();for(const x of(Array.isArray(j)?j:j.items||j.videos||j.sermons||[]))if(/^\d{4}-\d\d-\d\d$/.test(x.date)&&(!u.includes('recite')||!serm.has(x.date)))serm.set(x.date,{t:String(x.title||'').replace(/\s+[ivx]+\s*(?=\(\d+\)$)/i,''),r:String(x.passage||x.ref||''),s:(String(x.worship||'').match(/\S*예배$/)||[''])[0],k:x.source_type==='youtube'?'v':x.media_url?'a':''})}catch(e){console.warn(e)}fillSerm();if(talk)talkDay()}
 const plus=(d,n)=>iso(new Date(Date.parse(d)+n*864e5));
 function fillSerm(){const d=$('#day').value;if(!d)return;const s=serm.get(d),w='일월화수목금토'[new Date(d+'T00:00Z').getUTCDay()];
   $('#dayHint').innerHTML=(w==='일'?'':`<b style="color:var(--coral)">${w}요일입니다. 주일 날짜인지 확인해 주세요.</b> `)+(s?`이날 설교: <b>${esc(s.t)}</b>. 주보의 설교 제목과 같은지 확인해 주세요.`:'이날 설교는 아직 앱에 없습니다.');
@@ -510,10 +540,64 @@ $('#bulList').onclick=$('#now').onclick=async e=>{const b=e.target.closest('butt
   if(b.dataset.kill){if(!await sure(`${sh(x.date)} 주보를 삭제할까요?`,'홈페이지에서도 사라지고 되돌릴 수 없습니다.','삭제',true))return;try{await deleteDoc(doc(db,'bulletins',x.date));await Promise.allSettled(Array.from({length:x.count},(_,i)=>deleteDoc(pdoc(x,i))));if(editing===x.date)resetForm();const li=b.closest('li');if(li?.animate&&!calm.matches){li.style.overflow='hidden';await li.animate([{height:li.offsetHeight+'px',opacity:1},{height:0,opacity:0}],{duration:220,easing:'ease-out'}).finished}toast('삭제했습니다');await loadList();if(!editing&&!dirty)resetForm()}catch(y){toast(errKo(y))}return}
   if(editing===x.date&&dirty)return nav('edit');if(!await fresh())return;b.disabled=true;try{const ps=await Promise.all(Array.from({length:x.count},(_,i)=>getDoc(pdoc(x,i))));resetForm();editing=x.date;pages=ps.map(p=>p.data()?.data).filter(Boolean);drawPages();setNews(x.news.length||x.meets?x.news:newsFor(x.date));setMeets(x.meets||MEETS);setAccts(x.accts||lastAccts());setOrds(x.orders?.length?x.orders:template());$('#day').value=x.date;fillSerm();title();$('#saveBul').textContent='고친 내용 올리기';if(thin(x)&&pages.length)$('#autoMsg').textContent='사진만 올라가 있는 주보입니다. 올린 사진에서 글자를 읽어 채울 수 있습니다.';dirty=false;clearTimeout(touch.t);nav('edit')}catch(y){toast(errKo(y))}b.disabled=false};
 
+/* ---- 설교: 날짜마다 하나씩 site/info의 sermons에 둡니다. 음성 파일은 audio-worker가 R2에 저장합니다 ---- */
+const UP='https://sejongworld-audio.albajangbu-xh16.workers.dev/',PASTOR='임헌규 담임목사',MB=1048576;
+let talks=null,talk=null,upOk=null;
+const ytId=u=>{u=String(u||'').trim();if(/^[\w-]{11}$/.test(u))return u;try{const x=new URL(/^https?:/.test(u)?u:'https://'+u),h=x.hostname.replace(/^(www|m|music)\./,''),v=h==='youtu.be'?x.pathname.slice(1).split('/')[0]:/^youtube(-nocookie)?\.com$/.test(h)?x.searchParams.get('v')||(x.pathname.match(/^\/(?:live|shorts|embed|v)\/([^/]+)/)||[])[1]:'';return/^[\w-]{11}$/.test(v||'')?v:''}catch{return''}};
+const AUDIO=/^https:\/\/[\w.-]+\/[^\s"'<>]+\.(m4a|mp3|aac|wav|mp4)$/i;
+const len=t=>{t=Math.round(t||0);const h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=t%60;return h?`${h}시간 ${m}분`:m?`${m}분 ${s}초`:`${s}초`};
+const svcOf=d=>serm.get(d)?.s||(d.endsWith('12-25')?'성탄절예배':d.endsWith('12-31')?'송구영신예배':['주일','월요','화요','수요','목요','금요','토요'][new Date(d+'T00:00Z').getUTCDay()]+'예배');
+function talkHead(){$('#talkTitle').textContent=$('#topT').textContent=talk.old?`${sh(talk.old)} 설교 고치기`:'새 설교';$('#saveTalk').textContent=talk.old?'고친 내용 올리기':'홈페이지에 올리기'}
+function setKind(k){talk.k=k;$$('.pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===k));$('#kv').hidden=k!=='v';$('#ka').hidden=k!=='a';$('#talkMsg').textContent='';if(k==='a')ready();else $('#taClip audio').pause()}
+/* 음성을 받아 둘 서버가 켜져 있는지 봅니다 */
+async function ready(){if(!upOk)try{upOk=(await(await fetch(UP,{signal:AbortSignal.timeout(8000)})).json()).ok===true}catch{upOk=false}$('#taDrop').hidden=!upOk;$('#taOff').hidden=upOk||!navigator.onLine;if(!upOk)$('#taMore').open=true}
+function setClip(src,name,file){const c=$('#taClip'),a=c.querySelector('audio');if(talk.blob)URL.revokeObjectURL(talk.blob);talk.blob=null;talk.file=file||null;talk.url=file?'':src||'';talk.n=0;talk.bad=false;c.hidden=!src&&!file;if(c.hidden){a.removeAttribute('src');a.load();return}
+  c.querySelector('b').textContent=name;const s=c.querySelector('span'),z=file?`${(file.size/MB).toFixed(1)}MB`:'';s.textContent=z||'확인하고 있습니다';const t=talk;
+  a.onloadedmetadata=()=>{if(t!==talk)return;t.n=isFinite(a.duration)?Math.round(a.duration):0;s.textContent=[t.n?len(t.n):'',z].filter(Boolean).join(', ')};
+  a.onerror=()=>{if(t!==talk||!a.getAttribute('src'))return;t.bad=true;s.textContent='이 음성은 재생할 수 없습니다. 다른 파일이나 주소를 넣어 주세요.'};
+  a.src=file?talk.blob=URL.createObjectURL(file):src}
+/* 날짜를 고르면 말씀 암송과 큐티노트에 있는 제목과 본문으로 빈칸을 채웁니다 */
+function talkDay(){const d=$('#td').value;if(!d)return $('#tdHint').textContent='';const s=serm.get(d),up=talks?.[d];
+  for(const[id,v]of[['tt',s?.t],['tr',s?.r],['ts',svcOf(d)]]){const i=$('#'+id);if(!i.value||i.dataset.auto){i.value=v||'';if(v)i.dataset.auto=1;else delete i.dataset.auto}}
+  $('#tdHint').textContent=up&&talk.old!==d?`이날은 여기서 올린 ‘${up.t}’ 설교가 있습니다. 올리면 바뀝니다.`:!up&&s?.k?`이날은 큐티노트의 ‘${s.t}’ ${s.k==='v'?'유튜브':'음성'} 설교가 홈페이지에 나오고 있습니다. 여기서 올리면 바뀝니다.`:''}
+function newTalk(k,d){const x=d&&talks[d];if(talk?.blob)URL.revokeObjectURL(talk.blob);talk={old:x?d:null,k};$('#talkForm').reset();for(const i of['tt','tr','ts'])delete $('#'+i).dataset.auto;$('#taMore').open=false;$('#taFile').value='';setClip();$('#tvImg').hidden=true;
+  $('#td').value=d||iso(kst());$('#tp').value=x?.p||PASTOR;
+  if(x){$('#tt').value=x.t;$('#tr').value=x.r;$('#ts').value=x.s;if(x.v){$('#tv').value='https://youtu.be/'+x.v;$('#tv').oninput()}else{setClip(x.a,'지금 올라가 있는 음성');talk.n=x.n||0}}
+  setKind(x?x.v?'v':'a':k);talkDay()}
+$$('[data-talk]').forEach(b=>b.onclick=()=>{newTalk(b.dataset.talk);nav('talk')});
+$$('.pick button').forEach(b=>b.onclick=()=>setKind(b.dataset.kind));
+$('#tv').oninput=()=>{const v=ytId($('#tv').value),i=$('#tvImg');i.hidden=!v;if(v)i.src=`https://i.ytimg.com/vi/${v}/hqdefault.jpg`;$('#talkMsg').textContent=''};
+$('#td').onchange=talkDay;for(const i of['tt','tr','ts'])$('#'+i).oninput=e=>{delete e.target.dataset.auto};
+const takeAudio=f=>{if(!f)return;const m=$('#talkMsg');m.textContent='';if(!/\.(m4a|mp3|aac|wav|mp4)$/i.test(f.name))return m.textContent='m4a, mp3, wav, aac 파일만 올릴 수 있습니다.';if(f.size>95*MB)return m.textContent=`파일이 ${(f.size/MB).toFixed(0)}MB입니다. 95MB까지 올릴 수 있습니다.`;$('#ta').value='';setClip('',f.name,f)};
+$('#taFile').onchange=e=>takeAudio(e.target.files[0]);
+$('#taDrop').ondragover=e=>{e.preventDefault();$('#taDrop').classList.add('on')};$('#taDrop').ondragleave=()=>$('#taDrop').classList.remove('on');$('#taDrop').ondrop=e=>{e.preventDefault();$('#taDrop').classList.remove('on');takeAudio(e.dataTransfer.files[0])};
+$('#ta').onchange=()=>{const u=$('#ta').value.trim(),m=$('#talkMsg');m.textContent='';if(!u)return setClip();if(!AUDIO.test(u))return m.textContent='https://로 시작하고 m4a나 mp3로 끝나는 주소를 넣어 주세요.';setClip(u,decodeURIComponent(u.split('/').pop()).slice(0,80))};
+const sendAudio=async(f,d,step)=>{const token=await auth.currentUser.getIdToken();return new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open('PUT',`${UP}${d}.${f.name.split('.').pop().toLowerCase()}`);x.setRequestHeader('Authorization','Bearer '+token);x.upload.onprogress=e=>e.lengthComputable&&step(e.loaded/e.total);x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch{}if(x.status===200&&AUDIO.test(j.url))ok(j.url);else no({code:x.status===401?'permission-denied':'upload'})};x.onerror=()=>no({code:'auth/network-request-failed'});x.send(f)})};
+const dropAudio=async u=>{const k=/\/(sejongworld\/[\w.-]+)$/.exec(u||'')?.[1];if(k)try{await fetch(UP+k,{method:'DELETE',headers:{Authorization:'Bearer '+await auth.currentUser.getIdToken()}})}catch(e){console.warn(e)}};
+$('#talkForm').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||e.target.tagName!=='INPUT')return;e.preventDefault();const l=$$('#talkForm input:not([type=file])').filter(x=>x.offsetParent);l[l.indexOf(e.target)+1]?.focus()});
+let sending=false;addEventListener('beforeunload',e=>{if(sending)e.preventDefault()});
+$('#talkForm').onsubmit=async e=>{e.preventDefault();const m=$('#talkMsg'),b=$('#saveTalk'),d=$('#td').value,t=talk;m.textContent='';if(!talks)return m.textContent='올린 설교를 아직 불러오지 못했습니다. 인터넷을 확인하고 다시 열어 주세요.';
+  if(t.k==='a'&&$('#ta').value.trim()&&!t.file&&$('#ta').value.trim()!==t.url){$('#ta').onchange();if(m.textContent)return}
+  const v=t.k==='v'?ytId($('#tv').value):'';if(t.k==='v'&&!v)return m.textContent='유튜브 주소를 확인해 주세요.';if(t.k==='a'&&!t.file&&!t.url)return m.textContent='음성 파일을 골라 주세요.';if(t.k==='a'&&t.bad)return m.textContent='재생할 수 없는 음성입니다. 다른 파일이나 주소를 넣어 주세요.';
+  const was=talks[d],moved=t.old&&t.old!==d?talks[t.old]:null;if(was&&t.old!==d&&!await sure(`${sh(d)} 설교가 이미 있습니다`,`‘${was.t}’ 설교를 지금 쓴 것으로 바꿀까요?`,'바꾸기'))return;
+  b.disabled=sending=true;const P=$('#pub'),ph=(h,p,n)=>{P.querySelector('h2').textContent=h;P.querySelector('p').textContent=p;P.querySelector('.fg').style.setProperty('--p',n)};P.className='full';P.hidden=false;ph('올리고 있습니다','화면을 닫지 말아 주세요.',4);
+  try{if(t.k==='a'&&t.file){t.url=await sendAudio(t.file,d,p=>ph('음성을 올리고 있습니다',`${Math.floor(p*100)}%, 화면을 닫지 말아 주세요.`,4+p*90));t.file=null}
+    const g=i=>$('#'+i).value.trim(),x={t:g('tt'),r:g('tr'),s:g('ts'),p:g('tp'),...(v?{v}:{a:t.url,...(t.n&&{n:t.n})})},ref=doc(db,'site/info');
+    await setDoc(ref,{sermons:{[d]:x}},{mergeFields:[new FieldPath('sermons',d)]});
+    talks[d]=x;if(moved){await updateDoc(ref,new FieldPath('sermons',t.old),deleteField());delete talks[t.old]}
+    for(const o of[was,moved])if(o?.a&&o.a!==x.a)dropAudio(o.a);
+    ph(`${sh(d)} 설교를 올렸습니다`,'홈페이지에서 바로 볼 수 있습니다.',100);P.classList.add('done');navigator.vibrate?.(12);$('#pubSee').href='../#/word/'+d;$('#pubOk').focus();newTalk('v');nav('word')}
+  catch(y){console.error(y);P.hidden=true;m.textContent=y?.code==='upload'?'음성을 올리지 못했습니다. 잠시 뒤 다시 눌러 주세요.':errKo(y)}b.disabled=sending=false};
+function drawTalks(){if(!talks)return;const l=Object.keys(talks).sort().reverse();$('#talkList').innerHTML=l.length?l.map(d=>{const x=talks[d];return`<li><button class="row1 d-flex align-items-center" data-edit="${esc(d)}" aria-label="${sh(d)} 설교 고치기"><span class="th">${ytId(x.v)?`<img src="https://i.ytimg.com/vi/${ytId(x.v)}/mqdefault.jpg" alt="" loading="lazy">`:'<i class="bi bi-mic-fill" aria-hidden="true"></i>'}</span><div style="min-width:0"><b>${esc(x.t)}</b><span>${sh(d)} ${esc(x.s)}, ${x.v?'유튜브':'음성'}</span></div></button><button class="ib" data-kill="${esc(d)}" aria-label="${sh(d)} 설교 삭제"><i class="bi bi-trash3" aria-hidden="true"></i></button></li>`}).join(''):'<li class="py-4 sub">아직 여기서 올린 설교가 없습니다.</li>'}
+$('#talkList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.edit||b.dataset.kill,x=talks[d];if(!x)return;if(b.dataset.edit){newTalk(null,d);return nav('talk')}
+  if(!await sure(`‘${x.t}’ 설교를 삭제할까요?`,`${serm.get(d)?.k?'홈페이지에는 큐티노트의 설교가 다시 나옵니다.':'홈페이지에서도 사라집니다.'}${/\/sejongworld\//.test(x.a)?' 올린 음성 파일도 지워지고 되돌릴 수 없습니다.':''}`,'삭제',true))return;
+  try{await updateDoc(doc(db,'site/info'),new FieldPath('sermons',d),deleteField());delete talks[d];dropAudio(x.a);if(talk?.old===d)newTalk('v');drawTalks();toast('삭제했습니다')}catch(y){toast(errKo(y))}};
+
 /* ---- 예배와 부서 시간: 기본값은 홈페이지(index.html)의 JSON에서 읽습니다 ---- */
 let info=null;const W=['주일','월','화','수','목','금','토'];
 const line=(label,x,k)=>`<div class="tb"><b>${esc(label)}</b><input class="form-control" type="time" required data-k="${k}.time" value="${esc(x.time)}" aria-label="${esc(label)} 시간"><input class="form-control" required maxlength="40" data-k="${k}.place" value="${esc(x.place)}" aria-label="${esc(label)} 장소"></div>`;
 async function loadInfo(){const t=await(await fetch('../index.html')).text(),j=JSON.parse(new DOMParser().parseFromString(t,'text/html').getElementById('data').textContent),s=await getDoc(doc(db,'site/info')),x=s.exists()?s.data():{};
+  talks=x.sermons||{};if(cur==='word')drawTalks();
   info={services:x.services||j.services,groups:x.groups||j.groups};Object.defineProperty(info,'people',{value:(j.people||[]).flatMap(p=>String(p[1]).replace(/\(.*?\)/g,'').split(/[\s,]+/)),enumerable:false});
   $('#svc').innerHTML=info.services.map((v,i)=>line(`${v.name}${v.days.length>1?'':` (${W[v.days[0]]})`}`,v,`services.${i}`)).join('');
   $('#gw').innerHTML=info.groups.map((g,i)=>g.worship?line(`${g.name} (${W[g.worship.day]})`,g.worship,`groups.${i}.worship`):'').join('');
@@ -521,7 +605,7 @@ async function loadInfo(){const t=await(await fetch('../index.html')).text(),j=J
 const ROOM={'중층예배실':4,'유아실 1':4,'유아실 2':4,'대예배실':3,'디올실':2,'몽블랑실':2,'구찌실':2,'에르메스실':2,'샤넬실':2,'입생로랑실':2};
 $('#t-time').onsubmit=async e=>{e.preventDefault();if(!info)return;const b=$('#saveTime');b.disabled=true;b.textContent='저장하고 있습니다';$('#timeMsg').textContent='';
   $$('#t-time [data-k]').forEach(i=>{const p=i.dataset.k.split('.'),f=p.pop(),o=p.reduce((a,k)=>a[k],info);o[f]=i.value.trim();if(f==='place'&&p[0]==='groups'){if(ROOM[o.place])o.floor=ROOM[o.place];else delete o.floor}});
-  try{await setDoc(doc(db,'site/info'),info);b.textContent='저장했습니다';navigator.vibrate?.(12);toast('홈페이지에 반영했습니다')}catch(x){$('#timeMsg').textContent=errKo(x);b.disabled=false;b.textContent='저장하기'}};
+  try{await setDoc(doc(db,'site/info'),info,{mergeFields:['services','groups']});b.textContent='저장했습니다';navigator.vibrate?.(12);toast('홈페이지에 반영했습니다')}catch(x){$('#timeMsg').textContent=errKo(x);b.disabled=false;b.textContent='저장하기'}};
 $('#t-time').oninput=()=>{const b=$('#saveTime');b.disabled=false;b.textContent='저장하기'};
 let begun=false;
 async function start(){if(begun&&!stale)return;const again=begun;begun=true;stale=false;
@@ -529,7 +613,7 @@ async function start(){if(begun&&!stale)return;const again=begun;begun=true;stal
   if(!again){const d=await kv('get','draft');if(d&&!dirty){resetForm();kv('put',d,'draft');editing=d.editing;pages=d.pages||[];drawPages();setNews(d.news);setOrds(d.orders);setMeets(d.meets||MEETS);setAccts(d.accts||BANKS);marked().forEach((i,n)=>{if(d.marks[n]==='c')i.classList.add('chk');if(d.marks[n]==='a')i.dataset.auto=1});$('#day').value=d.day;dirty=true;title();tally();drawHome()}else if(!dirty)resetForm();
     if(location.hash==='#/new'){history.replaceState(null,'','#/');nav('edit')}}
   loadSerm().then(drawHome);
-  loadInfo().catch(e=>{console.error(e);$('#timeMsg').textContent='시간을 불러오지 못했습니다. 인터넷을 확인하고 다시 열어 주세요.'})}
+  loadInfo().catch(e=>{console.error(e);if(!talks)$('#talkList').innerHTML='<li class="py-4 sub">올린 설교를 불러오지 못했습니다. 인터넷을 확인하고 다시 열어 주세요.</li>';$('#timeMsg').textContent='시간을 불러오지 못했습니다. 인터넷을 확인하고 다시 열어 주세요.'})}
 
 /* ---- 앱으로 설치 (PWA) ---- */
 let ins=null;const isApp=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;

@@ -1,0 +1,12 @@
+# 세종월드교회 음성 설교 올리기 (비밀 값 없음, 공개 저장소에 있어도 됩니다)
+name = "sejongworld-audio"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+PUBLIC_URL = "https://pub-0fa831302f294a109e0cb575024dbce3.r2.dev"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "sermon-audio"
