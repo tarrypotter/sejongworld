@@ -1,0 +1,29 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>비교 시험</title><style>iframe{position:fixed;left:-9999px;top:0;border:0}pre{white-space:pre-wrap;font:13px/1.5 monospace}</style></head><body><pre id="out">시작</pre><div id="f" aria-hidden="true"></div>
+<script>
+/* 예전 화면과 새 화면의 글, 링크, 단추가 같은지, 넘치거나 작은 곳이 없는지 봅니다 */
+const q=new URLSearchParams(location.search),mode=q.get('m')||'same',out=document.getElementById('out'),L=t=>out.textContent+='\n'+t,wait=ms=>new Promise(r=>setTimeout(r,ms));
+const R=['/home','/about','/worship','/word','/word/2026-12-23','/word/2026-12-17','/word/2026-12-25','/word/1999-01-01','/bulletin','/bulletin/2026-12-20','/groups','/train','/mission','/visit','/campus','/floors/1','/floors/2','/floors/3','/floors/4','/floors/5','/more','/search','/install','/zzz'];
+async function open(b,w,h,hash){const i=document.createElement('iframe');i.style.width=w+'px';i.style.height=h+'px';i.src=(b==='old'?'../index.html':'./index.html')+'?c='+Math.random()+'#'+hash;document.getElementById('f').append(i);await new Promise(r=>i.onload=r);return i}
+const sig=d=>{const v=d.getElementById('view');return{text:d.body.querySelector('#app').innerText.replace(/\s+/g,' ').trim(),tc:v.textContent.replace(/\s+/g,' ').trim(),links:[...d.querySelectorAll('#app a')].map(a=>a.getAttribute('href')+'|'+(a.target||'')+'|'+(a.getAttribute('aria-label')||a.textContent.trim().replace(/\s+/g,' '))).join('\n'),btn:[...d.querySelectorAll('#app button,#app input,#app select')].map(a=>a.outerHTML.replace(/ (style|disabled|max|value|aria-valuetext)="[^"]*"/g,'')).join('\n'),title:d.title,vis:[...d.querySelectorAll('#app a,#app button,#app h1,#app h2,#app h3,#app nav')].map(e=>e.getClientRects().length?1:0).join('')}};
+const lum=c=>{const f=c.map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*f[0]+.7152*f[1]+.0722*f[2]},rgb=s=>(s.match(/[\d.]+/g)||[]).map(Number);
+function look(i){const d=i.contentDocument,W=i.contentWindow,v=d.getElementById('view'),r=[];
+  if(v.scrollWidth>v.clientWidth+1)r.push('가로 넘침 '+v.scrollWidth+'>'+v.clientWidth);
+  for(const e of d.querySelectorAll('#app *')){const b=e.getBoundingClientRect();if(!b.width||!b.height||e.closest('.shelf,.hero .globe,.orbit,.dawn,svg,.skl'))continue;
+    if(b.right>W.innerWidth+1&&!e.closest('.bulletin'))r.push('밖으로 '+e.tagName+'.'+e.className+' '+Math.round(b.right));
+    if(e.matches('a,button,select')&&!e.closest('p,dd,.grp')&&(b.height<43||b.width<40))r.push('작은 누름칸 '+e.textContent.trim().slice(0,12)+' '+Math.round(b.width)+'x'+Math.round(b.height));
+    const own=[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim());if(!own||e.closest('.sr-only,.visually-hidden'))continue;const cs=W.getComputedStyle(e);
+    if(parseFloat(cs.fontSize)<13&&!e.closest('.led'))r.push('작은 글자 '+e.textContent.trim().slice(0,12)+' '+cs.fontSize);
+    if(e.scrollWidth>e.clientWidth+2&&cs.overflow!=='hidden'&&cs.display!=='inline')r.push('글자 넘침 '+e.className+' '+e.textContent.trim().slice(0,14));
+    if(+cs.opacity===0)continue;let p=e,bg;while(p){const c=rgb(W.getComputedStyle(p).backgroundColor);if(c.length&&(c[3]??1)>.9){bg=c;break}if(W.getComputedStyle(p).backgroundImage!=='none')break;p=p.parentElement}
+    if(bg){const a=lum(rgb(cs.color)),z=lum(bg),k=(Math.max(a,z)+.05)/(Math.min(a,z)+.05),big=parseFloat(cs.fontSize)>=24;if(k<(big?3:4.5)&&!e.closest(':disabled'))r.push('대비 '+k.toFixed(2)+' '+e.className+' '+e.textContent.trim().slice(0,12))}}
+  return[...new Set(r)]}
+(async()=>{let bad=0;
+ if(mode==='same')for(const w of[390,1280]){const o=await open('old',w,844,'/home'),n=await open('new',w,844,'/home');await wait(7000);
+  for(const h of R){o.contentWindow.location.hash=h;n.contentWindow.location.hash=h;await wait(h.startsWith('/word/')?900:420);const a=sig(o.contentDocument),b=sig(n.contentDocument);
+   for(const k in a)if(a[k]!==b[k]){bad++;let x=0;while(a[k][x]===b[k][x])x++;L(`다름 ${w} ${h} ${k}: "${a[k].slice(Math.max(0,x-30),x+60)}" / "${b[k].slice(Math.max(0,x-30),x+60)}"`)}}
+  L(`${w}px: 화면 ${R.length}개 비교함`)}
+ else{const S=(q.get('s')||'320x640,360x740,390x844,382x580,594x368,669x867,951x585').split(','),fs=(q.get('fs')||'1').split(',');
+  await Promise.all(S.flatMap(s=>fs.map(async f=>{const[w,H]=s.split('x').map(Number),i=await open(q.get('b')||'new',w,H,'/home');await wait(5000);i.contentDocument.documentElement.dataset.size=f;
+   for(const h of R){i.contentWindow.location.hash=h;await wait(700);if(i.contentDocument.getElementById('view').querySelector('#jmore'))i.contentDocument.querySelector('[data-a=more]').click();for(const r of look(i)){bad++;L(`${s} 글자${f} ${h}: ${r}`)}}})));L(`크기 ${S.join(' ')} 글자 ${fs} 확인함`)}
+ L('끝. 문제 '+bad+'건');document.title='끝 '+bad})();
+</script></body></html>

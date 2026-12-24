@@ -150,14 +150,14 @@ a[href^="tel:"]{white-space:nowrap}
 
 /* ---------- 한 주 예배 ---------- */
 .wk{list-style:none;margin:0;padding:0}
-.wk li{--place:var(--green);display:grid;grid-template-columns:2.625rem 5.875rem 1fr;align-items:center;gap:.5rem;padding:.9375rem 1rem;border-bottom:1px solid var(--line)}
+.wk li{--place:var(--green);display:grid;grid-template-columns:2.625rem 6.25rem 1fr;align-items:center;gap:.5rem;padding:.9375rem 1rem;border-bottom:1px solid var(--line)}
 .wk .d{font-weight:700;line-height:1.4}.wk b{font-size:1.25rem;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
 .wk .p{line-height:1.45;font-size:1rem;font-weight:600}
 .wk .p>span{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
 .wk .jaseong{--place:var(--coral)}
 .wk .sejong:not(.sun) .p>span::before,.wk .jaseong:not(.sun) .p>span::before{content:"";display:inline-block;width:.4375rem;height:.4375rem;border-radius:50%;background:var(--place);margin-right:.375rem;vertical-align:.1em}
 .wk .sun{background:var(--navy);color:#fff;border:0;border-radius:var(--r-box);padding-top:1.625rem;padding-bottom:1.625rem}
-.wk .sun b{font-size:1.625rem}.wk .sun .p>span{color:#cfe0d6}
+.wk .sun b{font-size:1.5rem}.wk .sun .p>span{color:#cfe0d6}
 .wk .dawnonly{color:var(--sub);padding-top:.75rem;padding-bottom:.75rem}
 .wk .dawnonly b{font-size:1.0625rem;font-weight:600}.wk .dawnonly .p{font-weight:500}
 .wk .now .d::after{content:"오늘";display:block;width:max-content;font-size:.8125rem;line-height:1.4;font-weight:700;background:var(--ginkgo);color:#2a2005;border-radius:.375rem;padding:.0625rem .375rem;margin-top:.125rem}
@@ -226,7 +226,8 @@ a[href^="tel:"]{white-space:nowrap}
 .steps li{position:relative;padding:.125rem 0 1.75rem 3.25rem;counter-increment:s}
 .steps li:last-child{padding-bottom:0}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:2.125rem;height:2.125rem;border-radius:50%;border:1px solid var(--green);color:var(--green);font-weight:700;font-variant-numeric:tabular-nums;display:grid;place-items:center}
-.steps li:not(:last-child)::after{content:"";position:absolute;left:1.0625rem;top:2.625rem;bottom:.375rem;width:1px;background:var(--edge)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:1.0625rem;top:2.5rem;bottom:.25rem;width:1px;background:var(--edge)}
+.steps p{text-wrap:wrap}
 /* 부서 시간표 */
 .grp{list-style:none;margin:0;padding:0}
 .grp li{display:grid;grid-template-columns:4.75rem 1fr;gap:.5rem;padding:1.125rem 0;border-top:1px solid var(--line)}
