@@ -12,4 +12,4 @@
 - `firestore.rules`: 누구나 읽고, 관리자 계정 하나만 쓸 수 있습니다. 고친 뒤 `firebase deploy --only firestore`로 반영합니다.
 - `manifest.webmanifest`, `sw.js`, `icons/`: 앱 설치(PWA)와 오프라인용입니다. `icons/` 그림이나 라이브러리 버전을 바꾸면 `sw.js`의 `CACHE` 번호를 올리세요.
 - 관리자 화면 시험: `firebase emulators:start`를 켜고, localhost에서 `sessionStorage.emu=1`을 넣은 뒤 새로 고칩니다.
-- 시작 화면: 앱으로 열면 아이콘이 있는 초록 화면이 잠깐 떴다가 걷힙니다(`index.html`의 `#launch`, 한 번 켤 때 한 번). 아이폰과 아이패드는 `splash/` 그림을 먼저 그립니다. 색은 `manifest.webmanifest`의 `background_color`, `#launch`, `splash/` 그림 세 곳이 같아야 합니다. 브라우저에서 보려면 주소에 `?splash`를 붙입니다.
+- 시작 화면: 앱으로 열면 아이콘이 있는 초록 화면이 잠깐 떴다가 걷힙니다(`index.html`의 `#launch`, 한 번 켤 때 한 번). 아이폰과 아이패드는 `splash/` 그림을 먼저 그립니다. 색은 `manifest.webmanifest`의 `background_color`, `#launch`, `splash/` 그림 세 곳이 같아야 합니다. 브라우저에서 보려면 주소에 `?splash`를 붙입니다(누르면 걷힘).
