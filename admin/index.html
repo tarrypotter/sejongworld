@@ -251,9 +251,9 @@ dialog::backdrop{background:rgba(13,42,32,.55)}dialog p{color:var(--sub);margin:
   </section>
 
   <section id="t-word" hidden>
-    <h1 tabindex="-1">설교</h1><p class="sub mt-2 mb-0">큐티노트에 올린 설교는 홈페이지에 저절로 나옵니다. 큐티노트에 없는 설교만 여기서 올리면 됩니다.</p>
+    <h1 tabindex="-1">설교</h1><p class="sub mt-2 mb-0">큐티노트에 올린 유튜브와 음성 설교는 홈페이지에 저절로 나옵니다. 큐티노트에 없는 설교만 여기서 주소로 넣으면 됩니다.</p>
     <h2 class="sec2">새 설교 올리기</h2>
-    <div class="kick two"><button data-talk="v"><i class="bi bi-youtube" aria-hidden="true"></i><span>유튜브<small>영상 주소 붙여넣기</small></span></button><button data-talk="a"><i class="bi bi-mic" aria-hidden="true"></i><span>음성<small>녹음 파일 고르기</small></span></button></div>
+    <div class="kick two"><button data-talk="v"><i class="bi bi-youtube" aria-hidden="true"></i><span>유튜브<small>영상 주소 붙여넣기</small></span></button><button data-talk="a"><i class="bi bi-mic" aria-hidden="true"></i><span>음성<small>음성 주소 붙여넣기</small></span></button></div>
     <h2 class="sec2">여기서 올린 설교</h2><ul class="list" id="talkList"><li class="sk"></li><li class="sk"></li></ul>
   </section>
 
@@ -261,10 +261,8 @@ dialog::backdrop{background:rgba(13,42,32,.55)}dialog p{color:var(--sub);margin:
     <h1 id="talkTitle" tabindex="-1">새 설교</h1>
     <div class="pick" role="group" aria-label="설교 방식"><button type="button" data-kind="v"><i class="bi bi-youtube" aria-hidden="true"></i>유튜브</button><button type="button" data-kind="a"><i class="bi bi-mic" aria-hidden="true"></i>음성</button></div>
     <div id="kv"><label class="form-label mt-4" for="tv">유튜브 주소</label><input class="form-control" id="tv" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="https://youtu.be/..."><img class="yt" id="tvImg" alt="유튜브 영상 그림" hidden></div>
-    <div id="ka"><label class="drop mt-4" id="taDrop"><i class="bi bi-mic fs-3" aria-hidden="true"></i><br><b>녹음 파일 고르기</b><br><span class="sub small">m4a, mp3, wav, aac 파일, 95MB까지</span><input type="file" id="taFile" accept="audio/*,.m4a,.mp3,.wav,.aac" class="visually-hidden"></label>
-      <p class="msg" id="taOff" hidden>파일 올리기는 아직 준비 중입니다. 지금은 아래에 음성 주소를 넣어 주세요.</p>
-      <div class="clip" id="taClip" hidden><b></b><span class="sub"></span><audio controls preload="metadata"></audio></div>
-      <details class="mt-3" id="taMore"><summary class="lnk d-inline-block">음성 주소로 넣기</summary><input class="form-control" id="ta" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="500" placeholder="https://로 시작하고 m4a나 mp3로 끝나는 주소" aria-label="음성 주소"></details></div>
+    <div id="ka"><label class="form-label mt-4" for="ta">음성 주소</label><input class="form-control" id="ta" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="500" placeholder="https://로 시작하고 m4a나 mp3로 끝나는 주소"><p class="sub small mt-1 mb-0">녹음 파일은 큐티노트에 음성 설교로 등록하면 여기 넣지 않아도 나옵니다.</p>
+      <div class="clip" id="taClip" hidden><b></b><span class="sub"></span><audio controls preload="metadata"></audio></div></div>
     <label class="form-label mt-4" for="td">예배 날짜</label><input class="form-control" type="date" id="td" required><p class="sub small mt-1 mb-0" id="tdHint"></p>
     <label class="form-label mt-3" for="tt">설교 제목</label><input class="form-control" id="tt" maxlength="80" required>
     <label class="form-label mt-3" for="tr">본문 말씀</label><input class="form-control" id="tr" maxlength="60" placeholder="마태복음 25:31-46">
@@ -540,58 +538,48 @@ $('#bulList').onclick=$('#now').onclick=async e=>{const b=e.target.closest('butt
   if(b.dataset.kill){if(!await sure(`${sh(x.date)} 주보를 삭제할까요?`,'홈페이지에서도 사라지고 되돌릴 수 없습니다.','삭제',true))return;try{await deleteDoc(doc(db,'bulletins',x.date));await Promise.allSettled(Array.from({length:x.count},(_,i)=>deleteDoc(pdoc(x,i))));if(editing===x.date)resetForm();const li=b.closest('li');if(li?.animate&&!calm.matches){li.style.overflow='hidden';await li.animate([{height:li.offsetHeight+'px',opacity:1},{height:0,opacity:0}],{duration:220,easing:'ease-out'}).finished}toast('삭제했습니다');await loadList();if(!editing&&!dirty)resetForm()}catch(y){toast(errKo(y))}return}
   if(editing===x.date&&dirty)return nav('edit');if(!await fresh())return;b.disabled=true;try{const ps=await Promise.all(Array.from({length:x.count},(_,i)=>getDoc(pdoc(x,i))));resetForm();editing=x.date;pages=ps.map(p=>p.data()?.data).filter(Boolean);drawPages();setNews(x.news.length||x.meets?x.news:newsFor(x.date));setMeets(x.meets||MEETS);setAccts(x.accts||lastAccts());setOrds(x.orders?.length?x.orders:template());$('#day').value=x.date;fillSerm();title();$('#saveBul').textContent='고친 내용 올리기';if(thin(x)&&pages.length)$('#autoMsg').textContent='사진만 올라가 있는 주보입니다. 올린 사진에서 글자를 읽어 채울 수 있습니다.';dirty=false;clearTimeout(touch.t);nav('edit')}catch(y){toast(errKo(y))}b.disabled=false};
 
-/* ---- 설교: 날짜마다 하나씩 site/info의 sermons에 둡니다. 음성 파일은 audio-worker가 R2에 저장합니다 ---- */
-const UP='https://sejongworld-audio.albajangbu-xh16.workers.dev/',PASTOR='임헌규 담임목사',MB=1048576;
-let talks=null,talk=null,upOk=null;
+/* ---- 설교: 날짜마다 하나씩 site/info의 sermons에 둡니다. 음성은 주소만 둡니다 ---- */
+const PASTOR='임헌규 담임목사';
+let talks=null,talk=null;
 const ytId=u=>{u=String(u||'').trim();if(/^[\w-]{11}$/.test(u))return u;try{const x=new URL(/^https?:/.test(u)?u:'https://'+u),h=x.hostname.replace(/^(www|m|music)\./,''),v=h==='youtu.be'?x.pathname.slice(1).split('/')[0]:/^youtube(-nocookie)?\.com$/.test(h)?x.searchParams.get('v')||(x.pathname.match(/^\/(?:live|shorts|embed|v)\/([^/]+)/)||[])[1]:'';return/^[\w-]{11}$/.test(v||'')?v:''}catch{return''}};
 const AUDIO=/^https:\/\/[\w.-]+\/[^\s"'<>]+\.(m4a|mp3|aac|wav|mp4)$/i;
 const len=t=>{t=Math.round(t||0);const h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=t%60;return h?`${h}시간 ${m}분`:m?`${m}분 ${s}초`:`${s}초`};
 const svcOf=d=>serm.get(d)?.s||(d.endsWith('12-25')?'성탄절예배':d.endsWith('12-31')?'송구영신예배':['주일','월요','화요','수요','목요','금요','토요'][new Date(d+'T00:00Z').getUTCDay()]+'예배');
 function talkHead(){$('#talkTitle').textContent=$('#topT').textContent=talk.old?`${sh(talk.old)} 설교 고치기`:'새 설교';$('#saveTalk').textContent=talk.old?'고친 내용 올리기':'홈페이지에 올리기'}
-function setKind(k){talk.k=k;$$('.pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===k));$('#kv').hidden=k!=='v';$('#ka').hidden=k!=='a';$('#talkMsg').textContent='';if(k==='a')ready();else $('#taClip audio').pause()}
-/* 음성을 받아 둘 서버가 켜져 있는지 봅니다 */
-async function ready(){if(!upOk)try{upOk=(await(await fetch(UP,{signal:AbortSignal.timeout(8000)})).json()).ok===true}catch{upOk=false}$('#taDrop').hidden=!upOk;$('#taOff').hidden=upOk||!navigator.onLine;if(!upOk)$('#taMore').open=true}
-function setClip(src,name,file){const c=$('#taClip'),a=c.querySelector('audio');if(talk.blob)URL.revokeObjectURL(talk.blob);talk.blob=null;talk.file=file||null;talk.url=file?'':src||'';talk.n=0;talk.bad=false;c.hidden=!src&&!file;if(c.hidden){a.removeAttribute('src');a.load();return}
-  c.querySelector('b').textContent=name;const s=c.querySelector('span'),z=file?`${(file.size/MB).toFixed(1)}MB`:'';s.textContent=z||'확인하고 있습니다';const t=talk;
-  a.onloadedmetadata=()=>{if(t!==talk)return;t.n=isFinite(a.duration)?Math.round(a.duration):0;s.textContent=[t.n?len(t.n):'',z].filter(Boolean).join(', ')};
-  a.onerror=()=>{if(t!==talk||!a.getAttribute('src'))return;t.bad=true;s.textContent='이 음성은 재생할 수 없습니다. 다른 파일이나 주소를 넣어 주세요.'};
-  a.src=file?talk.blob=URL.createObjectURL(file):src}
+function setKind(k){talk.k=k;$$('.pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===k));$('#kv').hidden=k!=='v';$('#ka').hidden=k!=='a';$('#talkMsg').textContent='';if(k!=='a')$('#taClip audio').pause()}
+function setClip(src,name){const c=$('#taClip'),a=c.querySelector('audio'),t=talk;t.url=src||'';t.n=0;t.bad=false;c.hidden=!src;if(!src){a.removeAttribute('src');a.load();return}
+  c.querySelector('b').textContent=name;const s=c.querySelector('span');s.textContent='확인하고 있습니다';
+  a.onloadedmetadata=()=>{if(t!==talk)return;t.n=isFinite(a.duration)?Math.round(a.duration):0;s.textContent=t.n?len(t.n):''};
+  a.onerror=()=>{if(t!==talk||!a.getAttribute('src'))return;t.bad=true;s.textContent='이 주소의 음성은 재생할 수 없습니다. 주소를 확인해 주세요.'};
+  a.src=src}
 /* 날짜를 고르면 말씀 암송과 큐티노트에 있는 제목과 본문으로 빈칸을 채웁니다 */
 function talkDay(){const d=$('#td').value;if(!d)return $('#tdHint').textContent='';const s=serm.get(d),up=talks?.[d];
   for(const[id,v]of[['tt',s?.t],['tr',s?.r],['ts',svcOf(d)]]){const i=$('#'+id);if(!i.value||i.dataset.auto){i.value=v||'';if(v)i.dataset.auto=1;else delete i.dataset.auto}}
   $('#tdHint').textContent=up&&talk.old!==d?`이날은 여기서 올린 ‘${up.t}’ 설교가 있습니다. 올리면 바뀝니다.`:!up&&s?.k?`이날은 큐티노트의 ‘${s.t}’ ${s.k==='v'?'유튜브':'음성'} 설교가 홈페이지에 나오고 있습니다. 여기서 올리면 바뀝니다.`:''}
-function newTalk(k,d){const x=d&&talks[d];if(talk?.blob)URL.revokeObjectURL(talk.blob);talk={old:x?d:null,k};$('#talkForm').reset();for(const i of['tt','tr','ts'])delete $('#'+i).dataset.auto;$('#taMore').open=false;$('#taFile').value='';setClip();$('#tvImg').hidden=true;
+function newTalk(k,d){const x=d&&talks[d];talk={old:x?d:null,k};$('#talkForm').reset();for(const i of['tt','tr','ts'])delete $('#'+i).dataset.auto;setClip();$('#tvImg').hidden=true;
   $('#td').value=d||iso(kst());$('#tp').value=x?.p||PASTOR;
-  if(x){$('#tt').value=x.t;$('#tr').value=x.r;$('#ts').value=x.s;if(x.v){$('#tv').value='https://youtu.be/'+x.v;$('#tv').oninput()}else{setClip(x.a,'지금 올라가 있는 음성');talk.n=x.n||0}}
+  if(x){$('#tt').value=x.t;$('#tr').value=x.r;$('#ts').value=x.s;if(x.v){$('#tv').value='https://youtu.be/'+x.v;$('#tv').oninput()}else{$('#ta').value=x.a;setClip(x.a,'지금 올라가 있는 음성');talk.n=x.n||0}}
   setKind(x?x.v?'v':'a':k);talkDay()}
 $$('[data-talk]').forEach(b=>b.onclick=()=>{newTalk(b.dataset.talk);nav('talk')});
 $$('.pick button').forEach(b=>b.onclick=()=>setKind(b.dataset.kind));
 $('#tv').oninput=()=>{const v=ytId($('#tv').value),i=$('#tvImg');i.hidden=!v;if(v)i.src=`https://i.ytimg.com/vi/${v}/hqdefault.jpg`;$('#talkMsg').textContent=''};
 $('#td').onchange=talkDay;for(const i of['tt','tr','ts'])$('#'+i).oninput=e=>{delete e.target.dataset.auto};
-const takeAudio=f=>{if(!f)return;const m=$('#talkMsg');m.textContent='';if(!/\.(m4a|mp3|aac|wav|mp4)$/i.test(f.name))return m.textContent='m4a, mp3, wav, aac 파일만 올릴 수 있습니다.';if(f.size>95*MB)return m.textContent=`파일이 ${(f.size/MB).toFixed(0)}MB입니다. 95MB까지 올릴 수 있습니다.`;$('#ta').value='';setClip('',f.name,f)};
-$('#taFile').onchange=e=>takeAudio(e.target.files[0]);
-$('#taDrop').ondragover=e=>{e.preventDefault();$('#taDrop').classList.add('on')};$('#taDrop').ondragleave=()=>$('#taDrop').classList.remove('on');$('#taDrop').ondrop=e=>{e.preventDefault();$('#taDrop').classList.remove('on');takeAudio(e.dataTransfer.files[0])};
 $('#ta').onchange=()=>{const u=$('#ta').value.trim(),m=$('#talkMsg');m.textContent='';if(!u)return setClip();if(!AUDIO.test(u))return m.textContent='https://로 시작하고 m4a나 mp3로 끝나는 주소를 넣어 주세요.';setClip(u,decodeURIComponent(u.split('/').pop()).slice(0,80))};
-const sendAudio=async(f,d,step)=>{const token=await auth.currentUser.getIdToken();return new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open('PUT',`${UP}${d}.${f.name.split('.').pop().toLowerCase()}`);x.setRequestHeader('Authorization','Bearer '+token);x.upload.onprogress=e=>e.lengthComputable&&step(e.loaded/e.total);x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch{}if(x.status===200&&AUDIO.test(j.url))ok(j.url);else no({code:x.status===401?'permission-denied':'upload'})};x.onerror=()=>no({code:'auth/network-request-failed'});x.send(f)})};
-const dropAudio=async u=>{const k=/\/(sejongworld\/[\w.-]+)$/.exec(u||'')?.[1];if(k)try{await fetch(UP+k,{method:'DELETE',headers:{Authorization:'Bearer '+await auth.currentUser.getIdToken()}})}catch(e){console.warn(e)}};
 $('#talkForm').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||e.target.tagName!=='INPUT')return;e.preventDefault();const l=$$('#talkForm input:not([type=file])').filter(x=>x.offsetParent);l[l.indexOf(e.target)+1]?.focus()});
-let sending=false;addEventListener('beforeunload',e=>{if(sending)e.preventDefault()});
 $('#talkForm').onsubmit=async e=>{e.preventDefault();const m=$('#talkMsg'),b=$('#saveTalk'),d=$('#td').value,t=talk;m.textContent='';if(!talks)return m.textContent='올린 설교를 아직 불러오지 못했습니다. 인터넷을 확인하고 다시 열어 주세요.';
-  if(t.k==='a'&&$('#ta').value.trim()&&!t.file&&$('#ta').value.trim()!==t.url){$('#ta').onchange();if(m.textContent)return}
-  const v=t.k==='v'?ytId($('#tv').value):'';if(t.k==='v'&&!v)return m.textContent='유튜브 주소를 확인해 주세요.';if(t.k==='a'&&!t.file&&!t.url)return m.textContent='음성 파일을 골라 주세요.';if(t.k==='a'&&t.bad)return m.textContent='재생할 수 없는 음성입니다. 다른 파일이나 주소를 넣어 주세요.';
+  if(t.k==='a'&&$('#ta').value.trim()!==t.url){$('#ta').onchange();if(m.textContent)return}
+  const v=t.k==='v'?ytId($('#tv').value):'';if(t.k==='v'&&!v)return m.textContent='유튜브 주소를 확인해 주세요.';if(t.k==='a'&&!t.url)return m.textContent='음성 주소를 넣어 주세요.';if(t.k==='a'&&t.bad)return m.textContent='재생할 수 없는 음성입니다. 주소를 확인해 주세요.';
   const was=talks[d],moved=t.old&&t.old!==d?talks[t.old]:null;if(was&&t.old!==d&&!await sure(`${sh(d)} 설교가 이미 있습니다`,`‘${was.t}’ 설교를 지금 쓴 것으로 바꿀까요?`,'바꾸기'))return;
-  b.disabled=sending=true;const P=$('#pub'),ph=(h,p,n)=>{P.querySelector('h2').textContent=h;P.querySelector('p').textContent=p;P.querySelector('.fg').style.setProperty('--p',n)};P.className='full';P.hidden=false;ph('올리고 있습니다','화면을 닫지 말아 주세요.',4);
-  try{if(t.k==='a'&&t.file){t.url=await sendAudio(t.file,d,p=>ph('음성을 올리고 있습니다',`${Math.floor(p*100)}%, 화면을 닫지 말아 주세요.`,4+p*90));t.file=null}
-    const g=i=>$('#'+i).value.trim(),x={t:g('tt'),r:g('tr'),s:g('ts'),p:g('tp'),...(v?{v}:{a:t.url,...(t.n&&{n:t.n})})},ref=doc(db,'site/info');
+  b.disabled=true;const P=$('#pub'),ph=(h,p,n)=>{P.querySelector('h2').textContent=h;P.querySelector('p').textContent=p;P.querySelector('.fg').style.setProperty('--p',n)};P.className='full';P.hidden=false;ph('올리고 있습니다','화면을 닫지 말아 주세요.',4);
+  try{const g=i=>$('#'+i).value.trim(),x={t:g('tt'),r:g('tr'),s:g('ts'),p:g('tp'),...(v?{v}:{a:t.url,...(t.n&&{n:t.n})})},ref=doc(db,'site/info');
     await setDoc(ref,{sermons:{[d]:x}},{mergeFields:[new FieldPath('sermons',d)]});
     talks[d]=x;if(moved){await updateDoc(ref,new FieldPath('sermons',t.old),deleteField());delete talks[t.old]}
-    for(const o of[was,moved])if(o?.a&&o.a!==x.a)dropAudio(o.a);
     ph(`${sh(d)} 설교를 올렸습니다`,'홈페이지에서 바로 볼 수 있습니다.',100);P.classList.add('done');navigator.vibrate?.(12);$('#pubSee').href='../#/word/'+d;$('#pubOk').focus();newTalk('v');nav('word')}
-  catch(y){console.error(y);P.hidden=true;m.textContent=y?.code==='upload'?'음성을 올리지 못했습니다. 잠시 뒤 다시 눌러 주세요.':errKo(y)}b.disabled=sending=false};
+  catch(y){console.error(y);P.hidden=true;m.textContent=errKo(y)}b.disabled=false};
 function drawTalks(){if(!talks)return;const l=Object.keys(talks).sort().reverse();$('#talkList').innerHTML=l.length?l.map(d=>{const x=talks[d];return`<li><button class="row1 d-flex align-items-center" data-edit="${esc(d)}" aria-label="${sh(d)} 설교 고치기"><span class="th">${ytId(x.v)?`<img src="https://i.ytimg.com/vi/${ytId(x.v)}/mqdefault.jpg" alt="" loading="lazy">`:'<i class="bi bi-mic-fill" aria-hidden="true"></i>'}</span><div style="min-width:0"><b>${esc(x.t)}</b><span>${sh(d)} ${esc(x.s)}, ${x.v?'유튜브':'음성'}</span></div></button><button class="ib" data-kill="${esc(d)}" aria-label="${sh(d)} 설교 삭제"><i class="bi bi-trash3" aria-hidden="true"></i></button></li>`}).join(''):'<li class="py-4 sub">아직 여기서 올린 설교가 없습니다.</li>'}
 $('#talkList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.edit||b.dataset.kill,x=talks[d];if(!x)return;if(b.dataset.edit){newTalk(null,d);return nav('talk')}
-  if(!await sure(`‘${x.t}’ 설교를 삭제할까요?`,`${serm.get(d)?.k?'홈페이지에는 큐티노트의 설교가 다시 나옵니다.':'홈페이지에서도 사라집니다.'}${/\/sejongworld\//.test(x.a)?' 올린 음성 파일도 지워지고 되돌릴 수 없습니다.':''}`,'삭제',true))return;
-  try{await updateDoc(doc(db,'site/info'),new FieldPath('sermons',d),deleteField());delete talks[d];dropAudio(x.a);if(talk?.old===d)newTalk('v');drawTalks();toast('삭제했습니다')}catch(y){toast(errKo(y))}};
+  if(!await sure(`‘${x.t}’ 설교를 삭제할까요?`,`${serm.get(d)?.k?'홈페이지에는 큐티노트의 설교가 다시 나옵니다.':'홈페이지에서도 사라집니다.'}`,'삭제',true))return;
+  try{await updateDoc(doc(db,'site/info'),new FieldPath('sermons',d),deleteField());delete talks[d];if(talk?.old===d)newTalk('v');drawTalks();toast('삭제했습니다')}catch(y){toast(errKo(y))}};
 
 /* ---- 예배와 부서 시간: 기본값은 홈페이지(index.html)의 JSON에서 읽습니다 ---- */
 let info=null;const W=['주일','월','화','수','목','금','토'];
