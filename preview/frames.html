@@ -8,5 +8,5 @@ setTimeout(()=>{for(const b of(q.get('b')||'new').split(','))for(const h of(q.ge
   const[w,H]=s.split('x').map(Number),g=document.createElement('figure');g.innerHTML='<figcaption>'+[b,h,s,y].join(' ').replace(/</g,'')+'</figcaption>';
   const i=document.createElement('iframe');i.style.cssText=`width:${w}px;height:${H}px;zoom:${z}`;i.src=src(b)+'?f='+Math.random()+'#'+h;g.append(i);F.append(g);
   i.onload=()=>{const go=()=>{try{const d=i.contentDocument;if(q.get('fs'))d.documentElement.dataset.size=q.get('fs');d.getElementById('view').scrollTop=+y}catch(e){}};for(const t of[300,1200,2500,4000])setTimeout(go,t)};
-}},+(q.get('w')||1500));
+}},+(q.get('w')||5000));
 </script></body></html>
