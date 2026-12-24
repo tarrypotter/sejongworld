@@ -65,7 +65,7 @@ a[href^="tel:"]{white-space:nowrap}
 .appbar-in{height:var(--bar);display:flex;align-items:center;gap:.25rem;max-width:72rem;margin:auto;padding:0 .5rem}
 .icon-btn{width:2.75rem;height:2.75rem;border:0;background:none;color:var(--ink);display:grid;place-items:center;font-size:1.25rem;border-radius:50%;text-decoration:none;flex:none;transition:transform .12s var(--ease),background .12s}
 .icon-btn:active{background:var(--press);transform:scale(.94)}
-.brand{display:flex;padding:0 .75rem;text-decoration:none;color:var(--brand);line-height:1;flex-direction:column;align-items:center}
+.brand{display:flex;padding:0 .75rem;text-decoration:none;color:var(--brand);line-height:1;flex-direction:column;align-items:center;justify-content:center;min-height:2.75rem}
 .brand b{font-family:Paperlogy,var(--sans);font-weight:800;font-size:1.25rem;letter-spacing:-.035em}
 .brand svg{width:100%;height:.4rem;margin-top:.05rem}
 .bar-title{font-weight:700;font-size:1.0625rem;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:.125rem;opacity:0;transform:translateY(.25rem);transition:opacity .18s,transform .18s var(--ease)}
@@ -361,10 +361,10 @@ a[href^="tel:"]{white-space:nowrap}
 }
 
 /* ---------- 넓은 화면: 접는 폰을 편 크기부터 ---------- */
-@media(min-width:600px){
+@media(min-width:560px){
   :root{--gut:1.75rem}
   .hero-in{min-height:min(36rem,calc(100vh - 9rem));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:2.5rem;padding-bottom:2.5rem}
-  .hero h1 .martys{font-size:clamp(4.5rem,10.6vw,9.75rem)}
+  .hero h1 .martys{font-size:clamp(4.25rem,12.4vw,9.75rem)}
   .hero p.verse{max-width:min(21em,45vw)}
   .globe{--d:min(42vw,20rem,66vh);position:absolute;right:max(3vw,calc(50% - 36rem));top:50%;translate:0 -44%;height:var(--d);margin:0}
   .wk li{grid-template-columns:4rem 9rem 1fr;padding-left:1.5rem;padding-right:1.5rem}

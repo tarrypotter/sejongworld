@@ -17,7 +17,7 @@ function look(i){const d=i.contentDocument,W=i.contentWindow,v=d.getElementById(
     if(+cs.opacity===0)continue;let p=e,bg;while(p){const c=rgb(W.getComputedStyle(p).backgroundColor);if(c.length&&(c[3]??1)>.9){bg=c;break}if(W.getComputedStyle(p).backgroundImage!=='none')break;p=p.parentElement}
     if(bg){const a=lum(rgb(cs.color)),z=lum(bg),k=(Math.max(a,z)+.05)/(Math.min(a,z)+.05),big=parseFloat(cs.fontSize)>=24;if(k<(big?3:4.5)&&!e.closest(':disabled'))r.push('대비 '+k.toFixed(2)+' '+e.className+' '+e.textContent.trim().slice(0,12))}}
   return[...new Set(r)]}
-(async()=>{let bad=0;
+(async()=>{let bad=0;await wait(4000);
  if(mode==='same')for(const w of[390,1280]){const o=await open('old',w,844,'/home'),n=await open('new',w,844,'/home');await wait(7000);
   for(const h of R){o.contentWindow.location.hash=h;n.contentWindow.location.hash=h;await wait(h.startsWith('/word/')?900:420);const a=sig(o.contentDocument),b=sig(n.contentDocument);
    for(const k in a)if(a[k]!==b[k]){bad++;let x=0;while(a[k][x]===b[k][x])x++;L(`다름 ${w} ${h} ${k}: "${a[k].slice(Math.max(0,x-30),x+60)}" / "${b[k].slice(Math.max(0,x-30),x+60)}"`)}}
