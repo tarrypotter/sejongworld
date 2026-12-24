@@ -870,8 +870,8 @@ const telBtn=(cls='btn-main')=>`<a class="btn ${cls}" href="tel:${D.tel}">${ic('
 const ORBIT='<div class="orbit" aria-hidden="true">'+[0,1,2,3,4].map(n=>`<i style="--n:${n}"></i>`).join('')+'</div>';
 /* 한 주 예배: 요일마다 언제 어디서 예배하는지. 초록은 세종, 분홍은 대전 */
 const isDawn=s=>s.days.length>1;
-/* 이번 주만 바뀐 예배: 이번 주 주보에 적힌 시간과 장소, 그리고 data의 changes를 평소와 비교합니다 */
-const changeOn=(date,s)=>{const b=bulletins?.find(thisWeek),o=(b&&orders(b).find(o=>orderDay(o,b)===date))||(D.changes||[]).find(c=>c.date===date),m=o&&String(o.info).match(/(오전|오후)\s*(\d{1,2}):(\d\d)\s*(.*)$/);if(!m)return null;
+/* 이번 주만 바뀐 예배: data의 changes와 이번 주 주보에 적힌 시간과 장소를 평소와 비교합니다. 둘이 다르면 날짜를 정해 적은 changes를 따릅니다 */
+const changeOn=(date,s)=>{const b=bulletins?.find(thisWeek),o=(D.changes||[]).find(c=>c.date===date)||(b&&orders(b).find(o=>orderDay(o,b)===date)),m=o&&String(o.info).match(/(오전|오후)\s*(\d{1,2}):(\d\d)\s*(.*)$/);if(!m)return null;
   const time=String(+m[2]%12+(m[1]==='오후'?12:0)).padStart(2,'0')+':'+m[3],campus=/세종/.test(m[4])?'sejong':/자성|대전/.test(m[4])?'jaseong':s?.campus;
   return s&&s.time.padStart(5,'0')===time&&s.campus===campus?null:{name:o.name,time,campus,place:m[4]||s?.place||''}};
 const week=()=>{const t=kst().getUTCDay(),sun=addD(today(),-t),dawn=D.services.find(isDawn),ch=[];return `<ul class="wk">${[0,1,2,3,4,5,6].map(n=>{const s=D.services.find(x=>!isDawn(x)&&x.days.includes(n)),c=changeOn(addD(sun,n),s),x=c||s||dawn;if(!x)return'';if(c)ch.push(`${dS(addD(sun,n))} ${c.name}는 ${tKo(c.time)}, ${c.place}에서 드립니다.`);
