@@ -431,7 +431,6 @@ a[href^="tel:"]{white-space:nowrap}
   .wk .p{min-height:4.75rem}
   .wk .sun{padding:1.25rem 1.5rem;border:0}.wk .sun b{font-size:2.5rem;letter-spacing:-.045em}.wk .sun .p{min-height:3.75rem}
   .wk .dawnonly{--place:var(--line);padding:1.125rem 0 0}.wk .dawnonly b{font-size:1.125rem;line-height:1.7}
-  .wk .p .now-b{display:block;width:max-content;margin:.125rem 0}
   .shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem 1.5rem;overflow:visible;margin:0;padding:0}
   .shelf a{width:auto}.shelf a:first-child{grid-area:span 2/span 2}
   .shelf a:first-child .thumb{border-radius:var(--r-box)}
@@ -672,11 +671,6 @@ a[href^="tel:"]{white-space:nowrap}
   "projectId": "sejongworld-church",
   "apiKey": "AIzaSyCvBd9XHyWfGCFZcPPbpt4lvFnRh3it8Q4"
  },
- "changes":[
-  {"date": "2026-12-24", "name": "목요예배", "info": "오후 7:00 세종성전"},
-  {"date": "2026-12-25", "name": "성탄절예배", "info": "오전 11:00 세종성전"},
-  {"date": "2026-12-31", "name": "송구영신예배", "info": "오후 7:00 세종성전"}
- ],
  "services":[
   {"name": "주일예배", "campus": "sejong", "days": [0], "time": "11:00", "len": 90, "place": "3층 대예배실", "note": "찬양은 15분 전에 시작합니다"},
   {"name": "수요예배", "campus": "sejong", "days": [3], "time": "19:00", "len": 90, "place": "3층 대예배실"},
@@ -908,12 +902,8 @@ const telBtn=(cls='btn-main')=>`<a class="btn ${cls}" href="tel:${D.tel}">${ic('
 const ORBIT='<div class="orbit" aria-hidden="true">'+[0,1,2,3,4].map(n=>`<i style="--n:${n}"></i>`).join('')+'</div>';
 /* 한 주 예배: 요일마다 언제 어디서 예배하는지. 초록은 세종, 분홍은 대전 */
 const isDawn=s=>s.days.length>1;
-/* 이번 주만 바뀐 예배: data의 changes와 이번 주 주보에 적힌 시간과 장소를 평소와 비교합니다. 둘이 다르면 날짜를 정해 적은 changes를 따릅니다 */
-const changeOn=(date,s)=>{const b=bulletins?.find(thisWeek),o=(D.changes||[]).find(c=>c.date===date)||(b&&orders(b).find(o=>orderDay(o,b)===date)),m=o&&String(o.info).match(/(오전|오후)\s*(\d{1,2}):(\d\d)\s*(.*)$/);if(!m)return null;
-  const time=String(+m[2]%12+(m[1]==='오후'?12:0)).padStart(2,'0')+':'+m[3],campus=/세종/.test(m[4])?'sejong':/자성|대전/.test(m[4])?'jaseong':s?.campus;
-  return s&&s.time.padStart(5,'0')===time&&s.campus===campus?null:{name:o.name,time,campus,place:m[4]||s?.place||''}};
-const week=()=>{const t=kst().getUTCDay(),sun=addD(today(),-t),dawn=D.services.find(isDawn),ch=[];return `<ul class="wk">${[0,1,2,3,4,5,6].map(n=>{const s=D.services.find(x=>!isDawn(x)&&x.days.includes(n)),c=changeOn(addD(sun,n),s),x=c||s||dawn;if(!x)return'';if(c)ch.push(`${dS(addD(sun,n))} ${c.name}는 ${tKo(c.time)}, ${c.place}에서 드립니다.`);
-  return `<li class="${(c||s)?.campus||'dawnonly'} ${n?'':'sun'} ${n===t?'now':''}"><span class="d">${n?W1[n]:'주일'}</span><b>${tKo(x.time)}</b><span class="p">${esc(x.name)}${c?' <em class="now-b">이번 주만</em>':''}<span>${c?esc(c.place):(s?.campus==='sejong'?'세종성전 ':'')+esc(x.place)}</span></span></li>`}).join('')}</ul>${ch.length?`<p class="mt-3 mb-0"><b>이번 주 안내</b><br>${ch.map(esc).join('<br>')}</p>`:''}${dawn?`<p class="sub mt-3">${esc(dawn.name)}는 월요일부터 토요일까지 ${tKo(dawn.time)}, ${esc(dawn.place)}에서 드립니다.</p>`:''}`};
+const week=()=>{const t=kst().getUTCDay(),dawn=D.services.find(isDawn);return `<ul class="wk">${[0,1,2,3,4,5,6].map(n=>{const s=D.services.find(x=>!isDawn(x)&&x.days.includes(n)),x=s||dawn;if(!x)return'';
+  return `<li class="${s?.campus||'dawnonly'} ${n?'':'sun'} ${n===t?'now':''}"><span class="d">${n?W1[n]:'주일'}</span><b>${tKo(x.time)}</b><span class="p">${esc(x.name)}<span>${(s?.campus==='sejong'?'세종성전 ':'')+esc(x.place)}</span></span></li>`}).join('')}</ul>${dawn?`<p class="sub mt-3">${esc(dawn.name)}는 월요일부터 토요일까지 ${tKo(dawn.time)}, ${esc(dawn.place)}에서 드립니다.</p>`:''}`};
 const gRow=(k,x)=>x?`<dt>${k}</dt><dd><b>${W1[x.day]} ${tNum(x.time)}</b> ${x.floor?`<a href="#/floors/${x.floor}">${x.floor}층 ${esc(x.place)}</a>`:esc(x.place)}</dd>`:'';
 const gHtml=g=>`<li><div><h3>${esc(g.name)}</h3>${g.age?`<span class="sub small">${esc(g.age)}</span>`:''}</div><dl>${gRow('예배',g.worship)}${gRow('모임',g.meet)}</dl></li>`;
 const VISION=[['성부 하나님','주권을 인정하는 공동체'],['성자 예수 그리스도','십자가의 보혈을 선포하는 공동체'],['성령 하나님','거룩하심을 닮아 이웃과 사회를 변화시키는 공동체']];
