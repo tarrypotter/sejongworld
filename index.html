@@ -490,7 +490,7 @@ a[href^="tel:"]{white-space:nowrap}
 </style>
 <style>
 /* 앱으로 열 때 잠깐 뜨는 시작 화면. 휴대폰이 먼저 그리는 첫 화면(manifest 배경색, splash/ 그림)과 색·아이콘 자리가 같아야 이어져 보입니다 */
-#launch{display:none;position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:#14392c;box-shadow:0 0 0 160px #14392c;color:#ffffff;font-family:"SUIT Variable",SUIT,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-align:center;-webkit-user-select:none;user-select:none}
+#launch{display:none;position:fixed;inset:0;z-index:2147483600;overflow:hidden;background:#14392c;box-shadow:0 0 0 160px #14392c;color:#ffffff;font-family:"SUIT Variable",SUIT,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-align:center;-webkit-user-select:none;user-select:none}
 #launch.on{display:block}
 #launch.off{opacity:0;pointer-events:none;transition:opacity .32s ease}
 #launch>div{position:absolute;inset:0;transform:translateY(var(--y,0px))}
