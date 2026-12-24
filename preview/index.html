@@ -124,8 +124,8 @@ a[href^="tel:"]{white-space:nowrap}
 .hero-in{position:relative;padding-top:2rem}
 .hero h1{position:relative;z-index:2;color:var(--navy);line-height:1}
 .hero h1 .yr{display:block;font-size:1.125rem;font-weight:700;letter-spacing:-.02em;line-height:1.4}
-.martys{font-family:"GFS Didot","Times New Roman",Times,serif;font-weight:400;letter-spacing:-.02em;line-height:1}
-.hero h1 .martys{display:block;font-size:clamp(4.75rem,25vw,7rem);margin:.125rem 0 0 -.03em}
+.martys{font-family:"GFS Didot","Times New Roman",Times,serif;font-weight:400;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.hero h1 .martys{display:block;font-size:clamp(60px,22.5vw,112px);margin:.125rem 0 0 -.03em}
 .verse{font-family:var(--serif);font-size:1.1875rem;line-height:1.8;letter-spacing:-.02em;max-width:22em}
 .hero p{position:relative;z-index:2}
 .hero p.verse{margin-top:.875rem}
@@ -256,7 +256,7 @@ a[href^="tel:"]{white-space:nowrap}
 .bulletin{position:relative;background:var(--navy);color:#fff;overflow:hidden}
 .bulletin .wrap{position:relative;padding-top:4rem;padding-bottom:4.5rem}.bulletin .wrap>*{position:relative}
 .bulletin h2{font-size:1.125rem}
-.bulletin .martys{font-size:clamp(4.75rem,25vw,6.5rem);margin:.25rem 0 1.25rem -.03em}
+.bulletin .martys{font-size:clamp(60px,22.5vw,104px);margin:.25rem 0 1.25rem -.03em}
 .bulletin .orbit{position:absolute;right:-9rem;top:0;translate:0 -42%;width:26rem;height:26rem;pointer-events:none}
 .bulletin .orbit i{position:absolute;inset:calc(var(--n)*2.6rem);border-radius:50%;border:1px solid var(--coral);opacity:.6}
 .bulletin .orbit i:last-child{inset:calc(50% - .4375rem);border:0;background:var(--coral);opacity:1}
@@ -364,7 +364,7 @@ a[href^="tel:"]{white-space:nowrap}
 @media(min-width:560px){
   :root{--gut:1.75rem}
   .hero-in{min-height:min(36rem,calc(100vh - 9rem));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:2.5rem;padding-bottom:2.5rem}
-  .hero h1 .martys{font-size:clamp(4.25rem,12.4vw,9.75rem)}
+  .hero h1 .martys{font-size:clamp(60px,12.4vw,156px)}
   .hero p.verse{max-width:min(21em,45vw)}
   .globe{--d:min(42vw,20rem,66vh);position:absolute;right:max(3vw,calc(50% - 36rem));top:50%;translate:0 -44%;height:var(--d);margin:0}
   .wk li{grid-template-columns:4rem 9rem 1fr;padding-left:1.5rem;padding-right:1.5rem}
