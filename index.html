@@ -536,7 +536,8 @@ a[href^="tel:"]{white-space:nowrap}
       '-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);box-shadow:0 6px 18px -8px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.08);' +
       'cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:width .35s cubic-bezier(.32,.72,0,1),padding .35s cubic-bezier(.32,.72,0,1),transform .15s,opacity .2s;overflow:hidden;white-space:nowrap;max-width:120px}' +
       '#sjBack svg{width:18px;height:18px;flex:none}#sjBack:active{transform:scale(.94)}' +
-      '#sjBack.mini{height:52px;padding:0;max-width:11px;justify-content:center;border-radius:0 8px 8px 0;opacity:.85}#sjBack.mini svg{width:10px;height:10px;margin-left:-1px}#sjBack.mini span{display:none}#sjBack span{transition:opacity .2s}' +
+      '#sjBack.mini{height:52px;padding:0;max-width:11px;justify-content:center;border-radius:0 8px 8px 0;opacity:.85}#sjBack.mini svg{width:10px;height:10px;margin-left:-1px}#sjBack.mini span{display:none}#sjBack{animation:sjPeek .6s cubic-bezier(.32,.72,0,1) .3s both}@keyframes sjPeek{0%{transform:translateX(-100%)}60%{transform:translateX(6px)}100%{transform:none}}' +
+      '@media (hover:hover){#sjBack.mini:hover{height:40px;max-width:120px;padding:0 12px 0 6px;border-radius:0 20px 20px 0;opacity:1}#sjBack.mini:hover svg{width:18px;height:18px}#sjBack.mini:hover span{display:inline}}#sjBack span{transition:opacity .2s}' +
       '@media print{#sjBack{display:none}}';
     document.head.appendChild(st);
     var b = document.createElement('button');
@@ -544,7 +545,7 @@ a[href^="tel:"]{white-space:nowrap}
     b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>앱 모음</span>';
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); leave(); });
     document.body.appendChild(b);
-    setTimeout(function () { b.classList.add('mini'); }, 2600);
+    b.classList.add('mini');
     if (window.MutationObserver) new MutationObserver(function () { if (!document.getElementById('sjBack')) { document.body.appendChild(b); } }).observe(document.body, {childList: true});
   }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
