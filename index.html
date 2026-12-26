@@ -392,6 +392,7 @@ a[href^="tel:"]{white-space:nowrap}
 /* 고른 칸 뒤의 배경과 눌림: 앱 모음과 같은 움직임 (아래 FX) */
 .fx-s{position:absolute;left:0;top:0;z-index:0;pointer-events:none;opacity:0;transition:transform .42s cubic-bezier(.32,.72,0,1),width .42s cubic-bezier(.32,.72,0,1),height .42s cubic-bezier(.32,.72,0,1)}
 .tabbar,.seg{position:relative}.tabbar .fx-s{border-radius:1.125rem;background:rgba(128,128,128,0.11);background:color-mix(in srgb,var(--navy) 11%,transparent)}
+@supports not (color:color-mix(in srgb,red,red)){.tabbar .fx-s{background:rgba(128,128,128,0.11)}}
 .tabbar a{z-index:1;transition:color .2s,transform .2s cubic-bezier(.32,.72,0,1)}.tabbar a:active{transform:scale(.9)}.tabbar a:active i{transform:none}
 .tabbar i{transition:transform .3s cubic-bezier(.32,.72,0,1)}.tabbar [aria-current] i,.tabbar [aria-current]:active i{transform:translateY(-1px) scale(1.06)}
 .seg button{position:relative;z-index:1;transition:color .2s,transform .2s cubic-bezier(.32,.72,0,1)}.seg button:active{transform:scale(.95)}
