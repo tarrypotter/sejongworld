@@ -89,7 +89,7 @@ html{font-size:16px}
 html[data-size="2"]{font-size:18px}
 html[data-size="3"]{font-size:20px}
 /* 화면 자체는 고정하고 #view 안에서만 스크롤합니다. 위아래 메뉴가 움직이지 않습니다. */
-html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+html,body{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 *{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 #app{height:100%;display:flex;flex-direction:column}
@@ -155,7 +155,7 @@ a[href^="tel:"]{white-space:nowrap}
 .btn-ring:active{background:var(--tint)!important}
 .form-control,.form-control:focus{font-size:1.0625rem;background:var(--bg);border:1px solid var(--edge);color:var(--ink);border-radius:var(--r-ctl);padding:.8125rem .875rem;box-shadow:none}
 .form-control:focus{border-color:var(--green);box-shadow:0 0 0 1px var(--green);outline:0}
-.search-in{position:relative;margin-bottom:1.5rem}.search-in i{position:absolute;left:1rem;top:50%;translate:0 -50%;color:var(--sub)}.search-in input,.search-in input:focus{padding-left:2.75rem}
+.search-in{position:relative;margin-bottom:1.5rem}.search-in i{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--sub)}.search-in input,.search-in input:focus{padding-left:2.75rem}
 /* 고르기 단추 */
 .seg{display:flex;gap:.125rem;border:1px solid var(--edge);padding:.1875rem;border-radius:99px;margin-bottom:1.25rem}
 .seg button{flex:1;border:0;background:none;color:var(--sub);font-weight:600;min-height:2.75rem;border-radius:99px;font-size:1rem;padding:0 .125rem;letter-spacing:-.02em;transition:background .18s,color .18s}
@@ -179,7 +179,7 @@ a[href^="tel:"]{white-space:nowrap}
 .ring{position:absolute;left:calc(var(--d)*var(--k)/-2);top:calc(var(--d)*var(--k)/-2);width:calc(var(--d)*var(--k));height:calc(var(--d)*var(--k));border-radius:50%;border:1px solid var(--coral);opacity:var(--o);animation:ripple 1.4s var(--ease) both;animation-delay:calc(var(--n)*.12s)}
 @keyframes ripple{from{transform:scale(.7);opacity:0}}
 .disc{position:absolute;left:0;top:0;width:var(--d);height:var(--d);border-radius:50%;overflow:hidden;background:var(--panel)}
-.disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.disc img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 /* 성전 이름: 원 위의 점과 글자. 점의 가운데가 정확히 원에 놓입니다 */
 .pin{--dot:.625rem;position:absolute;left:calc(cos(var(--a))*var(--d)*var(--k)/2);top:calc(sin(var(--a))*var(--d)*var(--k)/2);width:0;height:0;color:var(--ink);font-weight:700;font-size:.9375rem;line-height:1.5rem;white-space:nowrap;display:flex;align-items:center;justify-content:flex-end}
 .pin::after{content:"";flex:none;width:var(--dot);height:var(--dot);margin:0 calc(var(--dot)/-2) 0 .375rem;border-radius:50%;background:var(--coral-deep);box-shadow:0 0 0 .25rem var(--blush)}
@@ -207,34 +207,34 @@ a[href^="tel:"]{white-space:nowrap}
 
 /* ---------- 설교 ---------- */
 .thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r-pic);overflow:hidden;background:var(--press);width:100%;border:0;padding:0;color:var(--ink)}
-.thumb::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(12,38,29,.1);pointer-events:none}
+.thumb::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(12,38,29,.1);pointer-events:none}
 .thumb img{width:100%;height:100%;object-fit:cover}
-.thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.thumb iframe{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;border:0}
 #vid{border-radius:var(--r-box)}#vid .thumb{border-radius:0}
 .play{position:absolute;right:1rem;bottom:1rem;width:3.75rem;height:3.75rem;border-radius:50%;background:rgba(255,255,255,.94);color:#14392c;display:grid;place-items:center;font-size:2.125rem;padding-left:.2rem;box-shadow:0 6px 24px rgba(12,38,29,.28);transition:transform .16s var(--ease)}
 .thumb:active .play{transform:scale(.94)}
-.audio-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;font-size:.9375rem;color:var(--navy)}
+.audio-face{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;font-size:.9375rem;color:var(--navy)}
 .audio-face i{font-size:1.125rem;line-height:1}
 /* 음성 설교 그림: 큐티노트의 '새벽 하늘' */
-.dawn{position:absolute;inset:0;container-type:inline-size;overflow:hidden;color:#fff;text-align:left;background:
+.dawn{position:absolute;top:0;right:0;bottom:0;left:0;container-type:inline-size;overflow:hidden;color:#fff;text-align:left;background:
   radial-gradient(1.2px 1.2px at 18% 22%,#fff 99%,transparent),radial-gradient(1px 1px at 34% 12%,rgba(255,255,255,.8) 99%,transparent),
   radial-gradient(1.4px 1.4px at 62% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 78% 30%,rgba(255,255,255,.7) 99%,transparent),
   radial-gradient(1px 1px at 88% 10%,rgba(255,255,255,.85) 99%,transparent),radial-gradient(1px 1px at 48% 34%,rgba(255,255,255,.55) 99%,transparent),
   radial-gradient(130% 90% at 50% 125%,#f0c36a 0,#c98b4e 22%,#6b4f78 42%,#2b3a74 64%,#172452 100%)}
-.dawn::before{content:"";position:absolute;left:82%;bottom:-34%;width:44%;aspect-ratio:1;translate:-50% 0;border-radius:50%;opacity:.8;background:radial-gradient(circle,#ffe7a8 0,#f2c46a 55%,rgba(242,196,106,0) 72%)}
-.dawn::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,24,58,.72),rgba(16,24,58,.35) 62%,transparent)}
-.dawn-in{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:flex-start;padding:4cqw 6cqw;line-height:1.18;gap:1cqw}.dawn-in>*{flex:none}
-.dawn-svc{font-size:6cqw;font-weight:700;color:#f3dca4}
-.dawn-t.long{font-size:9.8cqw!important}
-.dawn-t{font-size:12.5cqw;font-weight:900;letter-spacing:-.03em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.35)}
-.dawn-r{font-size:5.8cqw;font-weight:600;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.dawn-b{margin-top:auto;display:flex;gap:2cqw;font-size:5.4cqw;font-weight:700;width:100%}
-.dawn-b span{padding:.6cqw 2.8cqw;border-radius:99px;white-space:nowrap;background:rgba(243,220,164,.94);color:#1c2a5e}
+.dawn::before{content:"";position:absolute;left:82%;bottom:-34%;width:44%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;opacity:.8;background:radial-gradient(circle,#ffe7a8 0,#f2c46a 55%,rgba(242,196,106,0) 72%)}
+.dawn::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,rgba(16,24,58,.72),rgba(16,24,58,.35) 62%,transparent)}
+.dawn-in{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;display:flex;flex-direction:column;align-items:flex-start;padding:calc(var(--q,1cqw)*4) calc(var(--q,1cqw)*6);line-height:1.18;gap:calc(var(--q,1cqw)*1)}.dawn-in>*{flex:none}
+.dawn-svc{font-size:calc(var(--q,1cqw)*6);font-weight:700;color:#f3dca4}
+.dawn-t.long{font-size:calc(var(--q,1cqw)*9.8)!important}
+.dawn-t{font-size:calc(var(--q,1cqw)*12.5);font-weight:900;letter-spacing:-.03em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.dawn-r{font-size:calc(var(--q,1cqw)*5.8);font-weight:600;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dawn-b{margin-top:auto;display:flex;gap:calc(var(--q,1cqw)*2);font-size:calc(var(--q,1cqw)*5.4);font-weight:700;width:100%}
+.dawn-b span{padding:calc(var(--q,1cqw)*.6) calc(var(--q,1cqw)*2.8);border-radius:99px;white-space:nowrap;background:rgba(243,220,164,.94);color:#1c2a5e}
 .dawn-b span+span{background:rgba(16,24,58,.7);color:#fff}
 /* 음성 재생기: 큐티노트의 모양과 색 */
 .player{--qn:#213266;--ql:#c9d2e4;--qm:#5b6072;display:grid;grid-template:"pp seek tm" "jp jp rt" / auto 1fr auto;gap:.5rem .75rem;align-items:center;margin-bottom:1.75rem}
 .player .pp{grid-area:pp;width:3.25rem;height:3.25rem;border:0;border-radius:50%;background:var(--qn);color:#fff;font-size:1.625rem;display:grid;place-items:center;transition:transform .12s var(--ease)}
-.player .pp:active{transform:scale(.94)}.player .pp .bi-play-fill{translate:.08em 0}
+.player .pp:active{transform:scale(.94)}.player .pp .bi-play-fill{transform:translateX(.08em)}
 .player input{grid-area:seek;width:100%;min-width:0;height:2.75rem;margin:0;accent-color:var(--qn);display:block;touch-action:none}
 .player output{grid-area:tm;font-size:.875rem;color:var(--qm);font-variant-numeric:tabular-nums;white-space:nowrap}
 .player .jp{grid-area:jp;display:flex;gap:.375rem}
@@ -300,9 +300,9 @@ a[href^="tel:"]{white-space:nowrap}
 .bulletin .wrap{position:relative;padding-top:4rem;padding-bottom:4.5rem}.bulletin .wrap>*{position:relative}
 .bulletin h2{font-size:1.125rem}
 .bulletin .martys{font-size:clamp(60px,22.5vw,104px);margin:.25rem 0 1.25rem -.03em}
-.bulletin .orbit{position:absolute;right:-9rem;top:0;translate:0 -42%;width:26rem;height:26rem;pointer-events:none}
-.bulletin .orbit i{position:absolute;inset:calc(var(--n)*2.6rem);border-radius:50%;border:1px solid var(--coral);opacity:.6}
-.bulletin .orbit i:last-child{inset:calc(50% - .4375rem);border:0;background:var(--coral);opacity:1}
+.bulletin .orbit{position:absolute;right:-9rem;top:0;transform:translateY(-42%);width:26rem;height:26rem;pointer-events:none}
+.bulletin .orbit i{position:absolute;top:calc(var(--n)*2.6rem);right:calc(var(--n)*2.6rem);bottom:calc(var(--n)*2.6rem);left:calc(var(--n)*2.6rem);border-radius:50%;border:1px solid var(--coral);opacity:.6}
+.bulletin .orbit i:last-child{top:calc(50% - .4375rem);right:calc(50% - .4375rem);bottom:calc(50% - .4375rem);left:calc(50% - .4375rem);border:0;background:var(--coral);opacity:1}
 
 /* ---------- 주보 ---------- */
 .bul{display:grid;gap:2rem}
@@ -333,7 +333,7 @@ a[href^="tel:"]{white-space:nowrap}
 /* 불러오는 동안 */
 .skl{border-top:1px solid var(--navy);margin-top:1.5rem}.skl i{display:block;height:4.5rem;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--soft) 30%,var(--press) 50%,var(--soft) 70%) 0/300% 1.125rem no-repeat;background-position-y:center;animation:skl 1.6s linear infinite}@keyframes skl{from{background-position-x:100%}to{background-position-x:0}}
 /* 크게 보기 */
-.viewer{position:fixed;inset:0;z-index:1100;background:#0a1a14;display:flex;flex-direction:column;padding-top:var(--sat);padding-bottom:var(--sab)}
+.viewer{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1100;background:#0a1a14;display:flex;flex-direction:column;padding-top:var(--sat);padding-bottom:var(--sab)}
 .viewer-bar{display:flex;align-items:center;color:#fff;padding:.25rem .5rem .25rem 1.25rem;flex:none}.viewer-bar .icon-btn{color:#fff}.viewer-bar .icon-btn:active{background:rgba(255,255,255,.15)}.viewer-bar .icon-btn:disabled{opacity:.35}
 .viewer-in{flex:1;overflow:auto;touch-action:pan-x pan-y;overscroll-behavior:contain;text-align:center}
 .viewer-in img{display:block;margin:0 auto;height:auto;max-width:none}
@@ -391,7 +391,7 @@ a[href^="tel:"]{white-space:nowrap}
 ::view-transition-old(tabs){display:none}::view-transition-new(tabs){animation:none}
 /* 고른 칸 뒤의 배경과 눌림: 앱 모음과 같은 움직임 (아래 FX) */
 .fx-s{position:absolute;left:0;top:0;z-index:0;pointer-events:none;opacity:0;transition:transform .42s cubic-bezier(.32,.72,0,1),width .42s cubic-bezier(.32,.72,0,1),height .42s cubic-bezier(.32,.72,0,1)}
-.tabbar,.seg{position:relative}.tabbar .fx-s{border-radius:1.125rem;background:color-mix(in srgb,var(--navy) 11%,transparent)}
+.tabbar,.seg{position:relative}.tabbar .fx-s{border-radius:1.125rem;background:rgba(128,128,128,0.11);background:color-mix(in srgb,var(--navy) 11%,transparent)}
 .tabbar a{z-index:1;transition:color .2s,transform .2s cubic-bezier(.32,.72,0,1)}.tabbar a:active{transform:scale(.9)}.tabbar a:active i{transform:none}
 .tabbar i{transition:transform .3s cubic-bezier(.32,.72,0,1)}.tabbar [aria-current] i,.tabbar [aria-current]:active i{transform:translateY(-1px) scale(1.06)}
 .seg button{position:relative;z-index:1;transition:color .2s,transform .2s cubic-bezier(.32,.72,0,1)}.seg button:active{transform:scale(.95)}
@@ -423,7 +423,7 @@ a[href^="tel:"]{white-space:nowrap}
   .hero-in{min-height:min(36rem,calc(100vh - 9rem));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:2.5rem;padding-bottom:2.5rem}
   .hero h1 .martys{font-size:clamp(60px,12.4vw,156px)}
   .hero p.verse{max-width:min(21em,45vw)}
-  .globe{--d:min(42vw,20rem,66vh);position:absolute;right:max(3vw,calc(50% - 36rem));top:50%;translate:0 -44%;height:var(--d);margin:0}
+  .globe{--d:min(42vw,20rem,66vh);position:absolute;right:max(3vw,calc(50% - 36rem));top:50%;transform:translateY(-44%);height:var(--d);margin:0}
   .wk li{grid-template-columns:4rem 9rem 1fr;padding-left:1.5rem;padding-right:1.5rem}
   .srow{grid-template-columns:11rem 1fr;gap:1.5rem}.srow h3{font-size:1.1875rem}
   .campus .act{margin-top:1.25rem}
@@ -462,8 +462,16 @@ a[href^="tel:"]{white-space:nowrap}
   .lift{gap:3rem}
   .bulletin .wrap{padding-top:6.5rem;padding-bottom:6.5rem}.bulletin h2{font-size:1.375rem}
   .bulletin .martys{font-size:9.5rem;margin-bottom:1.75rem}.bulletin .verse{font-size:1.5rem}
-  .bulletin .orbit{right:-2rem;top:50%;translate:0 -50%;width:40rem;height:40rem}.bulletin .orbit i{inset:calc(var(--n)*3.1rem)}.bulletin .orbit i:last-child{inset:calc(50% - .5rem)}
+  .bulletin .orbit{right:-2rem;top:50%;transform:translateY(-50%);width:40rem;height:40rem}.bulletin .orbit i{top:calc(var(--n)*3.1rem);right:calc(var(--n)*3.1rem);bottom:calc(var(--n)*3.1rem);left:calc(var(--n)*3.1rem)}.bulletin .orbit i:last-child{top:calc(50% - .5rem);right:calc(50% - .5rem);bottom:calc(50% - .5rem);left:calc(50% - .5rem)}
   .foot{padding:4rem 0}
+}
+/* 가로로 든 태블릿과 펼친 폰: 설교와 부서를 두 줄로 놓아 한 화면에 더 많이 보이게 합니다 */
+@media(min-width:900px){
+  .page.mid{max-width:64rem}.mid .seg{max-width:40rem}
+  .mid #wl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3rem}.mid #wl .empty{grid-column:1/-1}
+  .mid #wl .srow{grid-template-columns:10rem minmax(0,1fr);gap:1.25rem}.mid #wl .srow+.srow{border-top:0}.mid #wl .srow{border-bottom:1px solid var(--line)}
+  .mid .grp{column-count:2;column-gap:3.5rem}.mid .grp li{break-inside:avoid;border-top:0;border-bottom:1px solid var(--line)}
+  .mid>p:last-child .btn{max-width:24rem}
 }
 @media(min-width:992px){
   :root{--bar:4.75rem}
@@ -476,7 +484,7 @@ a[href^="tel:"]{white-space:nowrap}
   .topnav{display:flex}
   .topnav a{padding:.75rem .9rem;white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:-.02em;position:relative;border-radius:var(--r-ctl)}
   /* 고른 메뉴 밑의 호는 교회 간판 글씨 아래의 그 호입니다 */
-  .topnav svg{position:absolute;left:50%;translate:-50% 0;bottom:.25rem;width:2rem;height:.4rem;color:var(--brand);opacity:0;transform:scaleX(.4);transition:transform .24s var(--ease),opacity .16s}
+  .topnav svg{position:absolute;left:calc(50% - 1rem);bottom:.25rem;width:2rem;height:.4rem;color:var(--brand);opacity:0;transform:scaleX(.4);transition:transform .24s var(--ease),opacity .16s}
   .topnav a:hover svg{opacity:.35;transform:none}
   .topnav [aria-current]{color:var(--brand);font-weight:800}.topnav [aria-current] svg,.topnav [aria-current]:hover svg{opacity:1;transform:none}
   .hero-in{min-height:min(46rem,calc(100vh - 8rem))}
@@ -507,9 +515,23 @@ a[href^="tel:"]{white-space:nowrap}
   [data-size="3"] .wk li{grid-template-columns:2.25rem 1fr}[data-size="3"] .wk b{font-size:1.125rem}[data-size="3"] .seg{padding:.125rem;gap:0}
 }
 @media(max-width:350px){.m-apps{grid-template-columns:repeat(3,1fr);row-gap:1rem}.m-list a{font-size:1.0625rem}}
+/* 높이가 낮은 가로 화면(눕힌 폰, 접는 폰): 설교 그림이 화면을 다 차지하지 않게 왼쪽에 두고, 재생기와 제목은 오른쪽에 */
+@media(max-height:620px) and (min-width:560px){
+  .page.ser{max-width:64rem;padding-top:1.25rem;display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);column-gap:1.75rem;align-items:start;align-content:start}
+  .ser>*{grid-column:2;min-width:0}.ser>#vid{grid-column:1;grid-row:1/span 30}
+  .ser .player{grid-template:"pp seek tm" "jp jp rt" / auto 1fr auto}
+  .ser>.btn{justify-self:start}.page{padding-top:1.25rem}
+}
+@media(max-height:460px) and (min-width:560px){.page{padding-top:.75rem}.page>h1{font-size:1.5rem;margin-bottom:.25rem}.page>.lead{font-size:.9375rem;margin-bottom:1rem}.page .seg{margin-bottom:.75rem}}
 /* 가로로 눕힌 휴대폰 */
 @media(max-height:460px) and (max-width:991px){:root{--bar:3rem;--tab:3.125rem}.tabbar a{gap:.125rem}.tabbar i{font-size:1.25rem}.hero-in{padding-top:1.25rem;padding-bottom:1.25rem;min-height:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* ---------- 가로세로 비율(aspect-ratio)을 모르는 예전 브라우저 ---------- */
+@supports not (aspect-ratio:1/1){
+  .thumb::before{content:"";display:block;padding-top:56.25%}.thumb img{position:absolute;top:0;left:0}
+  .dawn::before{height:0;padding-bottom:44%}
+}
 
 /* ---------- 어두운 화면 (더보기 → 화면 모드) ---------- */
 html[data-theme="dark"]{
@@ -530,10 +552,10 @@ html[data-theme="dark"]{
 </style>
 <style>
 /* 앱으로 열 때 잠깐 뜨는 시작 화면. 휴대폰이 먼저 그리는 첫 화면(manifest 배경색, splash/ 그림)과 색·아이콘 자리가 같아야 이어져 보입니다 */
-#launch{display:none;position:fixed;inset:0;z-index:2147483600;overflow:hidden;background:#14392c;box-shadow:0 0 0 160px #14392c;color:#ffffff;font-family:"SUIT Variable",SUIT,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-align:center;-webkit-user-select:none;user-select:none}
+#launch{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483600;overflow:hidden;background:#14392c;box-shadow:0 0 0 160px #14392c;color:#ffffff;font-family:"SUIT Variable",SUIT,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-align:center;-webkit-user-select:none;user-select:none}
 #launch.on{display:block}
 #launch.off{opacity:0;pointer-events:none;transition:opacity .32s ease}
-#launch>div{position:absolute;inset:0;transform:translateY(var(--y,0px))}
+#launch>div{position:absolute;top:0;right:0;bottom:0;left:0;transform:translateY(var(--y,0px))}
 #launch img{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px}
 #launch p{position:absolute;left:0;right:0;top:calc(50% + 78px);margin:0;font-size:22px;font-weight:700;line-height:1.35;letter-spacing:-.02em;animation:launchName .5s .08s both}
 #launch small{display:block;margin-bottom:2px;font-size:13px;font-weight:500;letter-spacing:0;color:#c4d3ca}
@@ -1028,6 +1050,8 @@ async function syncSermons(){
 const isPast=s=>s.v||s.a||s.d<iso(kst());
 const past=()=>sermons.filter(isPast);
 const sermonOf=d=>sermons.find(s=>s.d===d);
+/* 예전 브라우저(컨테이너 단위 cqw를 모름): 그림 폭을 재서 글자 크기의 기준(--q)으로 넣어 줍니다 */
+if(!(window.CSS&&CSS.supports('width','1cqw'))&&window.ResizeObserver){const ro=new ResizeObserver(l=>l.forEach(e=>{e.target.style.setProperty('--q',e.contentRect.width/100+'px')}));new MutationObserver(()=>document.querySelectorAll('.dawn:not([data-q])').forEach(e=>{e.dataset.q=1;ro.observe(e)})).observe(document.body,{childList:true,subtree:true})}
 const dawn=s=>`<span class="dawn" aria-hidden="true"><span class="dawn-in"><span class="dawn-svc">${ic('mic-fill')} ${esc(s.s)}</span><span class="dawn-t ${s.t.length>8?'long':''}">${esc(s.t).replace(/\((?=\d+\)$)/,'\u2060(')}</span><span class="dawn-r">${esc(s.r)}</span><span class="dawn-b"><span>${esc(s.p||PASTOR)}</span><span>${+s.d.slice(5,7)}.${+s.d.slice(8)}</span></span></span></span>`;
 const face=(s,q='mq')=>s.v?`<img src="https://i.ytimg.com/vi/${s.v}/${q}default.jpg" alt="" loading="lazy" data-yt="${s.d}">`:isPast(s)?dawn(s):`<span class="audio-face">${ic('calendar3')}예정</span>`;
 /* 영상 그림을 못 받으면(오프라인 등) 새벽 하늘 그림으로 바꿉니다 */
@@ -1097,8 +1121,8 @@ const redraw=()=>{const f=document.activeElement?.tagName==='H1';render(true).th
 const onBul=d=>{const[p,x]=route();return p==='bulletin'&&(x||'')===d};
 /* 최근 주보: 다음 주 것을 미리 올려 두었어도 오늘까지의 주보가 하나는 나올 때까지 읽습니다 */
 async function newest(){const n=Math.max(FIRST,bulletins?.length||0),r=await fsGet('bulletins',`&orderBy=date%20desc&pageSize=${n}`),l=(r?.documents||[]).map(doc).filter(x=>okDate(x.date));let m=!!r?.nextPageToken||l.length>=n;
-  while(m&&l.length&&!l.some(b=>b.date<=today())){const x=await bulBy('LESS_THAN',l.at(-1).date,FIRST);l.push(...x);m=x.length===FIRST}return[l,m]}
-function pull(n){if(pulling||!more||shown)return pulling;const l=bulletins;return pulling=bulBy('LESS_THAN',l.at(-1).date,n).then(x=>{if(bulletins!==l)return;bulletins=l.concat(x);more=x.length===n;pullErr=false},()=>{pullErr=true}).finally(()=>{pulling=null})}
+  while(m&&l.length&&!l.some(b=>b.date<=today())){const x=await bulBy('LESS_THAN',l[l.length-1].date,FIRST);l.push(...x);m=x.length===FIRST}return[l,m]}
+function pull(n){if(pulling||!more||shown)return pulling;const l=bulletins;return pulling=bulBy('LESS_THAN',l[l.length-1].date,n).then(x=>{if(bulletins!==l)return;bulletins=l.concat(x);more=x.length===n;pullErr=false},()=>{pullErr=true}).finally(()=>{pulling=null})}
 async function pick(d){if(busy.has(d)||shown)return;busy.add(d);try{const r=await fsGet('bulletins/'+d);old.set(d,r?doc(r):null)}catch{old.set(d,false)}busy.delete(d);if(onBul(d))redraw()}
 /* 따로 연 지난 주보의 앞뒤 주: 날짜만 하나씩 묻습니다 */
 async function sides(d){if(near.has(d)||shown)return;near.set(d,{});try{const[[older],[newer]]=await Promise.all(['LESS_THAN','GREATER_THAN'].map(op=>bulBy(op,d,1,{fields:[DATE]})));near.set(d,{older,newer});if((older||newer)&&onBul(d))redraw()}catch{near.delete(d)}}
@@ -1154,7 +1178,7 @@ const ordHtml=(o,b)=>{const t=ordRows(o),d=b&&orderDay(o,b);return t?`<section c
 /* 주보는 주일부터 토요일까지 한 주의 정보입니다 */
 const addD=(d,n)=>iso(new Date(Date.parse(d)+n*DAY)),today=()=>iso(kst());
 const thisWeek=b=>b.date<=today()&&today()<=addD(b.date,6);
-const nowBul=()=>bulletins?.find(b=>b.date<=today())||bulletins?.at(-1);
+const nowBul=()=>bulletins?.find(b=>b.date<=today())||(bulletins&&bulletins[bulletins.length-1]);
 const orderDay=(o,b)=>{const n=o.name,f=/주일/.test(n)?0:/수요/.test(n)?3:/목요/.test(n)?4:/금요/.test(n)?5:/토요|대학처/.test(n)?6:/성탄/.test(n)?[0,1,2,3,4,5,6].find(i=>addD(b.date,i).endsWith('12-25')):/송구영신|송년/.test(n)?[0,1,2,3,4,5,6].find(i=>addD(b.date,i).endsWith('12-31')):null;return f==null?null:addD(b.date,f)};
 /* 목회 일정: 일(3)은 셋째 주일 */
 const when=v=>String(v).replace(/^일\((\d)\)/,(m,n)=>`${['','첫째','둘째','셋째','넷째','다섯째'][n]||n+'번째'} 주일`).replace(/^일(?=\s)/,'주일').replace(/^월-토/,'월~토').replace(/^([월화수목금토])(?=\s)/,'$1요일');
@@ -1203,14 +1227,14 @@ P.word=d=>{
   if(d)return sermonPage(d);
   const kinds=['전체','주일','수요','목요','금요','토요'],soon=sermons.filter(s=>!isPast(s)).reverse();
   const list=()=>{const l=past().filter(s=>wordFilter==='전체'||s.s.startsWith(wordFilter));return l.length?l.map(sRow).join(''):`<div class="empty"><h3>${wordFilter}예배 설교가 아직 없습니다</h3><p class="sub">다른 요일을 골라 보세요.</p></div>`};
-  return{title:'설교',html:`<div class="page"><h1 tabindex="-1">설교</h1><p class="lead">주일, 수요, 금요 설교는 영상으로, 목요와 토요 설교는 음성으로 듣습니다.</p>
+  return{title:'설교',html:`<div class="page mid"><h1 tabindex="-1">설교</h1><p class="lead">주일, 수요, 금요 설교는 영상으로, 목요와 토요 설교는 음성으로 듣습니다.</p>
   <div class="seg" role="group" aria-label="예배 요일 고르기">${kinds.map(k=>`<button data-k="${k}" aria-pressed="${k===wordFilter}">${k}</button>`).join('')}</div>
   <div id="wl">${list()}</div>${soon.length?`<h2>다가오는 말씀</h2>${soon.map(sRow).join('')}`:''}<p class="mt-4"><a class="btn btn-sub w-100" href="${D.youtube}" target="_blank" rel="noopener">${ic('youtube')}유튜브 채널에서 더 보기</a></p></div>`,
   init(){$$('.seg button',view).forEach(b=>b.onclick=()=>{wordFilter=b.dataset.k;$$('.seg button',view).forEach(x=>x.setAttribute('aria-pressed',x===b));$('#wl').innerHTML=list()})}};
 };
 function sermonPage(d){
   const s=sermonOf(d);if(!s)return P.none();
-  return{title:'설교',html:`<div class="page"><div class="thumb mb-3" id="vid">${s.v?`<button class="thumb" id="playV" aria-label="${esc(s.t)} 영상 재생"><img src="https://i.ytimg.com/vi/${s.v}/hqdefault.jpg" alt=""><span class="play">${ic('play-fill')}</span></button>`:face(s)}</div>${s.a&&!s.v?playerHtml:''}
+  return{title:'설교',html:`<div class="page ser"><div class="thumb mb-3" id="vid">${s.v?`<button class="thumb" id="playV" aria-label="${esc(s.t)} 영상 재생"><img src="https://i.ytimg.com/vi/${s.v}/hqdefault.jpg" alt=""><span class="play">${ic('play-fill')}</span></button>`:face(s)}</div>${s.a&&!s.v?playerHtml:''}
   <h1 tabindex="-1">${esc(s.t)}</h1><p class="lead">${esc(s.r)}<br>${dS(s.d)} ${esc(s.s)}, ${esc(s.p||PASTOR)}</p>
   <button class="btn btn-sub" id="share">${ic('share')}공유하기</button>
   <div id="scr"></div>
@@ -1240,11 +1264,11 @@ P.bulletin=d=>{
 const bulState=(t,s=bulletins?'none':bulErr?'err':'load')=>s==='load'?'<div class="skl" role="status" aria-label="주보를 불러오는 중입니다"><i></i><i></i><i></i><i></i></div>':`<div class="empty mt-3"><h3>${s==='none'?t:'주보를 불러오지 못했습니다'}</h3><p class="sub">${s==='none'?'새 주보가 올라오면 이곳에서 바로 볼 수 있습니다.':'인터넷 연결을 확인하고 다시 불러와 주세요.'}</p>${s==='err'?'<button class="btn btn-sub" id="bulAgain">다시 불러오기</button>':''}</div>`;
 const bulAgain=()=>$('#bulAgain',view)?.addEventListener('click',()=>{const d=route()[1];if(d)old.delete(d);if(!bulletins){bulErr=false;syncChurch()}render(true)});
 /* 게시판: 한 주에 한 줄 */
-const board=()=>{const l=bulletins||[],n=more?total:l.length,lack=more&&l.length<Math.min(boardN,total||boardN),wait=lack&&!pullErr;return{title:'주보',html:`<div class="page"><h1 tabindex="-1">주보</h1><p class="lead">한 주의 예배 순서와 교회 소식입니다.</p>${l.length?`<div class="bd"><div class="bd-h" aria-hidden="true"><span>번호</span><span>제목</span><span>주일 설교</span><span>날짜</span></div><ol>${l.slice(0,boardN).map((b,i)=>`<li><a href="#/bulletin/${b.date}"><span class="no">${n?n-i:''}</span><b>${dS(b.date)} 주보${thisWeek(b)?' <em class="now-b">이번 주</em>':''}</b><span class="se">${esc(sermonIn(b))}</span><time datetime="${b.date}">${b.date.replaceAll('-','.')}</time></a></li>`).join('')}</ol></div>${l.length>boardN||more&&(n==null||n>boardN||lack)?`<button class="btn btn-sub w-100 mt-3" id="bdMore"${wait?' disabled':''}>${wait?'지난 주보를 불러오는 중입니다':'더 보기'}</button>`:''}`:bulState('주보를 준비하고 있습니다')}</div>`,init(){bulAgain();
+const board=()=>{const l=bulletins||[],n=more?total:l.length,lack=more&&l.length<Math.min(boardN,total||boardN),wait=lack&&!pullErr;return{title:'주보',html:`<div class="page"><h1 tabindex="-1">주보</h1><p class="lead">한 주의 예배 순서와 교회 소식입니다.</p>${l.length?`<div class="bd"><div class="bd-h" aria-hidden="true"><span>번호</span><span>제목</span><span>주일 설교</span><span>날짜</span></div><ol>${l.slice(0,boardN).map((b,i)=>`<li><a href="#/bulletin/${b.date}"><span class="no">${n?n-i:''}</span><b>${dS(b.date)} 주보${thisWeek(b)?' <em class="now-b">이번 주</em>':''}</b><span class="se">${esc(sermonIn(b))}</span><time datetime="${b.date}">${b.date.replace(/-/g,'.')}</time></a></li>`).join('')}</ol></div>${l.length>boardN||more&&(n==null||n>boardN||lack)?`<button class="btn btn-sub w-100 mt-3" id="bdMore"${wait?' disabled':''}>${wait?'지난 주보를 불러오는 중입니다':'더 보기'}</button>`:''}`:bulState('주보를 준비하고 있습니다')}</div>`,init(){bulAgain();
   $('#bdMore')?.addEventListener('click',()=>{if(lack)pullErr=false;else boardN+=20;render(true)});
   if(wait||more&&!counted)Promise.all([wait&&pull(boardN-l.length),countAll()]).then(()=>{if(!onBul(''))return;if(wait&&pullErr)toast('지난 주보를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.');redraw()})}}};
 
-P.groups=()=>({title:'부서 안내',html:`<div class="page"><h1 tabindex="-1">부서 안내</h1><p class="lead">유아부터 어르신까지 부서별로 예배하고 모입니다.</p><ul class="grp">${D.groups.map(gHtml).join('')}</ul>
+P.groups=()=>({title:'부서 안내',html:`<div class="page mid"><h1 tabindex="-1">부서 안내</h1><p class="lead">유아부터 어르신까지 부서별로 예배하고 모입니다.</p><ul class="grp">${D.groups.map(gHtml).join('')}</ul>
   <h2>교회학교</h2><ul class="rows">${[['유치부','5세부터 7세까지입니다. 아이들 눈높이에 맞춰 함께 만들며 하나님을 알아갑니다.'],['유초등부','찬양과 율동, 공과 교육으로 예배하고, 매주 큐티지로 가정예배를 돕습니다.'],['청소년부','예수 그리스도의 사랑받는 제자로 자라도록 돕습니다.'],['청년대학부','강한 영성과 탁월한 지성으로 세상 속에서 신앙을 실천합니다.']].map(x=>`<li class="py-3"><h3>${x[0]}</h3><p class="sub">${x[1]}</p></li>`).join('')}</ul>
   <ul class="rows mt-3">${rowA('#/train','mortarboard','교육과 훈련','새가족반, 제자훈련, 사역훈련')}</ul></div>`});
 
@@ -1300,7 +1324,7 @@ let stack=[],pos=[],seq=0;
 const go=(h,replace)=>{if(replace){location.replace('#'+h)}else location.hash=h};
 
 async function render(keep){
-  const my=++seq,[name,arg]=route(),fn=Object.hasOwn(P,name)&&name!=='none'?P[name]:P.none;
+  const my=++seq,[name,arg]=route(),fn=({}).hasOwnProperty.call(P,name)&&name!=='none'?P[name]:P.none;
   const pg=await fn(arg||undefined);if(my!==seq)return;
   const y=view.scrollTop;view.classList.toggle('still',!!keep);view.innerHTML=pg.html;if(keep)view.scrollTop=y;
   const root=TABS.some(t=>t[0]===name)&&!(['word','bulletin'].includes(name)&&arg);
@@ -1342,7 +1366,7 @@ FX.slide($('#tabbar'),[['','[aria-current]',{x:4,y:4}]]);FX.slide(view,[['.seg',
 /* ===== 알림과 공유 ===== */
 let toastO;
 function toast(m,act){$('#toastMsg').textContent=m;const b=$('#toastAct');b.hidden=!act;if(act){b.textContent=act[0];b.onclick=()=>{toastO?.hide();act[1]()}}
-  if(window.bootstrap){toastO||=new bootstrap.Toast('#toast',{delay:4000});toastO.show()}}
+  if(window.bootstrap){toastO=toastO||new bootstrap.Toast('#toast',{delay:4000});toastO.show()}}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('복사했습니다')}catch{toast('복사하지 못했습니다. 길게 눌러 복사해 주세요.')}}
 async function share(title,url,text){if(navigator.share){try{await navigator.share({title,...(url&&{url}),...(text&&{text})})}catch(e){if(e.name!=='AbortError')copy(text||url)}}else copy(text||url)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copy(b.dataset.copy)});
